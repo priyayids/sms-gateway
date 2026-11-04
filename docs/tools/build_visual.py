@@ -329,6 +329,7 @@ ROUTES = [
         ("POST", "/settings", "Save configuration (database tested first)"),
         ("GET", "/settings/browse?path=", "Folder picker: the server's folder names, never files"),
         ("POST", "/settings/test-sms", "Queue a plain test SMS"),
+        ("POST", "/settings/sim-credit", "Ask the operator for the SIM credit (fixed USSD code)"),
         ("POST", "/test-alarm", "Fake alarm raise / normal, really sent"),
         ("POST", "/account/password", "Change own password"),
     ]),

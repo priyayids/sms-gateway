@@ -562,6 +562,18 @@ async def save_settings(request: Request, u: str = Depends(user)):
     return back("/settings", "Settings saved" + (". Restart the service to use the new web port." if port_changed else ""))
 
 
+@router.post("/settings/sim-credit")
+def sim_credit(request: Request, u: str = Depends(user)):
+    # a fixed code from settings, not user input: other USSD codes can spend credit or buy packages
+    try:
+        reply = " ".join(_router_client(request).ussd(settings.balance_ussd).split())
+    except RouterError as e:
+        return back("/settings", f"Couldn't check the credit: {e}", error=True)
+    if not reply:
+        return back("/settings", "Couldn't check the credit: no reply from the operator", error=True)
+    return back("/settings", f"SIM credit ({settings.balance_ussd}): {reply}")
+
+
 @router.post("/settings/test-sms")
 def test_sms(request: Request, phone: str = Form(), text: str = Form("Test from SMS gateway"), u: str = Depends(user),
              s: Session = Depends(db)):

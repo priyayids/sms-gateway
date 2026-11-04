@@ -50,6 +50,7 @@ class Settings(BaseSettings):
     tick_interval_s: float = 10.0
     send_interval_s: float = 5.0
     max_send_attempts: int = 6
+    balance_ussd: str = "*888#"  # Telkomsel; other operators use another code
     run_workers: bool = True  # tests turn this off
 
     @classmethod

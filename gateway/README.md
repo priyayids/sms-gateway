@@ -158,6 +158,7 @@ Two format rules if you edit by hand:
 | `flood_threshold` | `10` | More new alarms than this at once sends one summary per person | File only |
 | `web_host` | `0.0.0.0` | Network address the console listens on | File only |
 | `session_secret` | Generated on first start | Signs console logins. Changing it signs everyone out | File only |
+| `balance_ussd` | `*888#` | USSD code behind **Settings → SIM credit**. `*888#` is Telkomsel; change it for another operator | File only |
 | `watch_interval_s`, `tick_interval_s`, `send_interval_s`, `max_send_attempts` | `1`, `10`, `5`, `6` | Fine tuning. Rarely needed | File only |
 
 ## Database: query and backup
@@ -212,6 +213,7 @@ Tables are described in [PROJECT.md](../docs/PROJECT.md#4-data-model).
 | `/healthz` returns 503 and Overview says `Searching` | The modem isn't registered, so SMS can't go out. Check the antennas and router position, then try the SIM in a phone |
 | SMS late, or stuck on `queued` with `The read operation timed out` | The router didn't answer within 15 s, usually a weak signal. The gateway retries after 30 s, 1, 2, 5 and 10 min, then marks it `failed`. Check the antennas and position |
 | The same SMS arrives twice | A send can time out on the gateway's side and still go out from the router, and then the retry sends it again. Fix the signal first |
+| **Check credit** times out | Same cause as SMS timeouts: the router isn't getting an answer from the mobile network. Check the signal, then try the SIM in a phone and dial the code there |
 | SMS `sent` but not received | The router accepted it. Check the SIM's credit and the phone number |
 | Can't open the console from another PC | Check the firewall rule with `Get-NetFirewallRule -DisplayName "SMS Gateway"`, or rerun `install-service.ps1` |
 | Forgot the admin password | Stop the gateway. Open the **live** `smsgw.db` in DB Browser, run `DELETE FROM users;`, press **Write Changes** and close it. Start the gateway: `admin / admin123` is created again |
@@ -247,6 +249,7 @@ Health: `GET /api/modems/status` once a minute.
 | Is it working? | Overview page, or `GET /healthz` (200 = OK, 503 = alarm folder, watcher, router or mobile network problem) |
 | Why didn't someone get an SMS? | Messages page: status, attempts, router error. Failed messages can be retried |
 | Received SMS | **Messages → Inbox**: live from the router's SIM. Delete one message or all of them, after a confirmation; it can't be undone |
+| SIM credit | **Settings → SIM credit → Check credit**, or put the SIM in a phone and dial `*888#` (Telkomsel) |
 | Reports | **Incidents**: filter by status and date, then *Export Excel*. Each incident has a *PDF report* |
 | Logs | `logs\gateway.log` next to the exe |
 

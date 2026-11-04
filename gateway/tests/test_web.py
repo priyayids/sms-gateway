@@ -12,6 +12,7 @@ from sqlalchemy import select
 
 from app.main import app
 from app.models import Incident, Message, User
+from app.settings import settings
 from app.web import hasher
 
 
@@ -627,3 +628,54 @@ def test_browse_top_level(client, monkeypatch):
 def test_settings_page_has_browse(client):
     login(client)
     assert 'id="browse-open"' in client.get("/settings").text
+
+
+# SIM credit button (USSD through the router)
+
+ROUTER_URL = "https://router.test"
+
+
+@pytest.fixture
+def router_url(monkeypatch):
+    monkeypatch.setattr(settings, "rut_url", ROUTER_URL)
+    monkeypatch.setattr(settings, "rut_modem", "1-1")
+    respx.post(f"{ROUTER_URL}/api/login").mock(return_value=httpx.Response(200, json={"success": True, "data": {"token": "t"}}))
+
+
+def test_sim_credit_needs_login(client):
+    assert client.post("/settings/sim-credit", follow_redirects=False).headers["location"] == "/login"
+
+
+@respx.mock
+def test_sim_credit_shows_the_operator_reply(client, router_url, monkeypatch):
+    route = respx.post(f"{ROUTER_URL}/api/modems/1-1/actions/send_ussd").mock(return_value=httpx.Response(
+        200, json={"success": True, "data": {"response": "Sisa pulsa\r\nRp 12.500 <b>"}}))
+    login(client)
+    page = client.post("/settings/sim-credit").text
+    assert json.loads(route.calls[0].request.content) == {"data": {"ussd": "*888#"}}
+    assert "Sisa pulsa Rp 12.500 &lt;b&gt;" in page and "<b>" not in page.split("Sisa pulsa")[1][:30]
+    monkeypatch.setattr(settings, "balance_ussd", "*123#")
+    client.post("/settings/sim-credit", data={"ussd": "*999*1#"})  # the code comes from settings, never the request
+    assert json.loads(route.calls[1].request.content) == {"data": {"ussd": "*123#"}}
+
+
+@respx.mock
+def test_sim_credit_explains_a_timeout(client, router_url):
+    respx.post(f"{ROUTER_URL}/api/modems/1-1/actions/send_ussd").mock(side_effect=httpx.ReadTimeout("timed out"))
+    login(client)
+    r = client.post("/settings/sim-credit", follow_redirects=False)
+    assert r.status_code == 303 and "err=1" in r.headers["location"] and "timed%20out" in r.headers["location"]
+
+
+@respx.mock
+def test_sim_credit_empty_reply(client, router_url):
+    respx.post(f"{ROUTER_URL}/api/modems/1-1/actions/send_ussd").mock(return_value=httpx.Response(200, json={"success": True, "data": {}}))
+    login(client)
+    r = client.post("/settings/sim-credit", follow_redirects=False)
+    assert "err=1" in r.headers["location"] and "no%20reply" in r.headers["location"]
+
+
+def test_settings_page_has_credit_button(client):
+    login(client)
+    page = client.get("/settings").text
+    assert 'action="/settings/sim-credit"' in page and "*888#" in page

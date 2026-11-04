@@ -436,6 +436,7 @@ All pages need a signed-in session (cookie, `SameSite=Strict`, 12 h). Forms use 
 | `/messages/inbox/delete` | Delete received SMS from the SIM, after a browser confirmation. Only messages the page showed; can't be undone |
 | `/settings` | Save configuration |
 | `/settings/test-sms` | Queue a plain test SMS |
+| `/settings/sim-credit` | Ask the operator for the SIM credit, using the fixed code `balance_ussd`. The reply is shown, not stored |
 | `/test-alarm` | Fake alarm raise / normal through the real engine |
 | `/account/password` | Change own password |
 
@@ -463,6 +464,7 @@ All pages need a signed-in session (cookie, `SameSite=Strict`, 12 h). Forms use 
 | `GET /api/modems/status` | once a minute, for the health panel |
 | `GET /api/messages/status` | when *Messages → Inbox* opens: `id`, `sender`, `message`, `modem_id`, `status`, `date` |
 | `GET /api/messages/storage/status` | when *Messages → Inbox* opens: `used`, `total` SIM slots |
+| `POST /api/modems/1-1/actions/send_ussd` `{"data": {"ussd": "*888#"}}` → `data.response` | **Check credit** on Settings. Waits up to 70 s. Not yet confirmed on the real router: on 4 Nov it timed out at 90 s, as SMS did |
 | `POST /api/messages/actions/remove_messages` `{"data": {"modem_id": "1-1", "sms_id": [1, 0]}}` | Delete or Delete all on *Messages → Inbox* |
 
 ---
@@ -493,6 +495,7 @@ Changes apply immediately, except the web port (restart).
 | `session_secret` | generated on first start | — | |
 | `web_host` | `0.0.0.0` | — | |
 | `watch_interval_s`, `tick_interval_s`, `send_interval_s`, `max_send_attempts` | 1 / 10 / 5 / 6 | — | Tuning, file only |
+| `balance_ussd` | `*888#` | — | USSD code for the SIM credit button (Telkomsel), file only |
 | `demo_login` | — | — | Development only: pre-fills the sign-in form |
 
 `config.json` holds the router password and the session secret, and `smsgw.db` holds phone numbers: **keep it private** (only Administrators/SYSTEM should read the folder).
@@ -583,7 +586,7 @@ sms-gateway/
 cd gateway
 uv sync
 uv run python run.py                       # http://localhost:8000
-uv run pytest -q                           # 89 tests, uses a temporary database
+uv run pytest -q                           # 94 tests, uses a temporary database
 uv run python -m app.cli simulate rT2 "T2 Hi Alarm DC lama"   # writes a fake line into the alarm folder
 ```
 
@@ -598,7 +601,7 @@ uv run python -m app.cli simulate rT2 "T2 Hi Alarm DC lama"   # writes a fake li
 ## 11. Open items
 
 - [ ] **Deploy (planned 2026-11-05):** follow [DEPLOY-WINDOWS.md](DEPLOY-WINDOWS.md). Watch the router network path and signal, the first Windows build, and the old gateway.
-- [ ] **Sends time out at the current signal:** on 4 Nov, SMS #12 failed all 6 attempts and never arrived, and a direct send got no answer in 120 s, while the modem showed `Registered` on 4G (RSRP -116, RSRQ -17, SINR 0). Login and status answered normally. Fix the signal or modem before go-live.
+- [ ] **Sends time out at the current signal:** on 4 Nov, SMS #12 failed all 6 attempts and never arrived, and a direct send got no answer in 120 s, while the modem showed `Registered` on 4G (RSRP -116, RSRQ -17, SINR 0). Login, status and an AT query answered normally, but a USSD credit check also got no answer in 90 s, so the hang is in what needs a reply from the mobile network. Fix the signal, or check the SIM and operator, before go-live.
 - [ ] `/healthz` reports OK while the modem is `Registered` but has no usable service, or sends are failing (it did during SMS #12).
 - [ ] No automatic database backup: see the README.
 - [ ] Decide on HI to LO: AVEVA logs two alarms, so the gateway sends Normalise, then LO about 11 s later.

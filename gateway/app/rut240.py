@@ -57,6 +57,11 @@ class Rut240:
             json={"data": {"number": number, "message": text, "modem": self.modem}},
         )
 
+    def ussd(self, code: str) -> str:
+        """Ask the operator something, e.g. the SIM credit. The reply can take up to a minute."""
+        return self._call("POST", f"/api/modems/{self.modem}/actions/send_ussd",
+                          json={"data": {"ussd": code}}, timeout=70)["data"].get("response", "")
+
     def inbox(self) -> dict:
         """Messages on the SIM, newest first, and how full its storage is."""
         messages = [m for m in self._call("GET", "/api/messages/status")["data"] if m.get("modem_id") == self.modem]

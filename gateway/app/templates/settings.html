@@ -95,6 +95,15 @@
       </form>
     </section>
 
+    <section class="card" id="sim-credit">
+      <div class="card-head"><h2>SIM credit</h2></div>
+      <form method="post" action="/settings/sim-credit" class="card-body" style="display:grid;gap:16px"
+            onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = 'Asking the operator…'">
+        <p class="section-desc" style="margin:0">Asks the operator with <code>{{ settings.balance_ussd }}</code> through the router. The reply can take up to a minute.</p>
+        <button class="btn btn-secondary">Check credit</button>
+      </form>
+    </section>
+
     <section class="card" id="account">
       <div class="card-head"><h2>Account</h2><span class="sub">{{ user }}</span></div>
       <form method="post" action="/account/password" class="card-body" style="display:grid;gap:16px">

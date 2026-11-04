@@ -137,7 +137,8 @@ h3{font-size:15px;font-weight:600;margin:0 0 8px}.note{background:var(--surface)
 <tr><td><code>GET /api/messages/status</code></td><td>The page opens</td><td>List of <code>id</code>, <code>sender</code>, <code>message</code>, <code>modem_id</code>, <code>status</code>, <code>date</code></td></tr>
 <tr><td><code>GET /api/messages/storage/status</code></td><td>The page opens</td><td><code>used</code> and <code>total</code> SIM slots. The page warns at 80% full, because the router may delete old messages to make room</td></tr>
 <tr><td><code>POST /api/messages/actions/remove_messages</code></td><td>Delete or Delete all, after a confirmation</td><td><code>{"data":{"modem_id":"1-1","sms_id":[1,0]}}</code>. It can't be undone</td></tr>
-</tbody></table></section>
+</tbody></table>
+<h3 style="margin-top:22px">SIM credit</h3><p><b>Settings → SIM credit</b> sends the fixed code from <code>balance_ussd</code> with <code>POST /api/modems/1-1/actions/send_ussd</code> and the body <code>{"data":{"ussd":"*888#"}}</code>. The operator's reply comes back in <code>data.response</code>, and can take up to a minute.</p></section>
 <footer><span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span><span>Router firmware RUT2_R_00.07.06.15 · Modem EC25-EC · Captured 4 Nov 2026</span></footer>
 </div></body></html>"""
 C1 = code("Log in: request", ("req","REQUEST"), 'POST /api/login HTTP/1.1\nHost: 192.168.1.1\nContent-Type: application/json\nContent-Length: 37\n\n{"username":"USER","password":"PASS"}')
