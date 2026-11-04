@@ -551,7 +551,7 @@ sms-gateway/
     project-visual.html     visual version (diagrams); printed to ~/Documents/SMS-Alarm-Gateway-Reference.pdf
     tools/build_visual.py   regenerates project-visual.html (python3 docs/tools/build_visual.py docs/project-visual.html)
     tools/make_pdf.py       prints it to PDF (cd gateway && uv run --with playwright python ../docs/tools/make_pdf.py)
-    tools/build_protocol.py regenerates the protocol guide (~/Documents/SMS-Gateway-Protocol.html)
+    tools/build_protocol.py regenerates the protocol guide (~/Documents/SMS-Gateway-Protocol.html); print_protocol.py prints it to PDF
     samples/                real .alh files (test data)
   gateway/                  ← the service
     run.py                  entry point (python run.py / the .exe)
@@ -577,6 +577,7 @@ sms-gateway/
       sms-gateway.spec      PyInstaller build
       build.bat             builds ..\deploy\sms-gateway.exe on Windows
       smoke-test.ps1        installs and exercises the deploy folder on Windows (GitHub build)
+      wine/                 builds the exe on Linux with Wine in Docker
   deploy/                   ← what goes to the server
     sms-gateway.exe         built, not stored in git
     install-service.ps1     Scheduled Task at boot + firewall rule

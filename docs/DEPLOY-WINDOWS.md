@@ -12,7 +12,8 @@ The install steps are in [gateway/README.md](../gateway/README.md#install-on-win
 | Packaged app on Linux: fresh database, Sync from the real project folder, real-format alarm line | Passed |
 | Flood under load, abrupt kill, backup and restore (packaged app, Linux) | Passed |
 | Real SMS through SQLite | **Not reliable yet.** The router accepted #10 and #11 at 14:22, on the last retry, about 19 minutes late. Test SMS #12 at 15:44 timed out on all 6 attempts and is `failed`, while the modem showed `Registered` on 4G with RSRP about -118. None of its attempts reached the phone. A direct send at 17:30 got no answer in 120 s, while login and modem status answered in under a second (RSRP -116, RSRQ -17, SINR 0). A USSD credit check also got no answer in 90 s, while the modem answered an AT query in 0.3 s. So the hang is in what needs a reply from the mobile network, and a longer timeout won't fix it. **Resolve this first:** see section 2 |
-| **Exe build, Scheduled Task, firewall, `icacls` and PowerShell backup on Windows** | **Not yet run: allow time for these** |
+| Exe built under Wine on Linux, from commit `6428a74` | Built. Under Wine it ran the console and reports and turned a real-format alarm line into an incident. It only started with a terminal attached; with none it stopped with `can't initialize sys standard streams`, which may be a Wine quirk |
+| **Exe on real Windows, Scheduled Task, firewall, `icacls` and PowerShell backup** | **Not yet run. First check after install: the console opens, because the Scheduled Task runs it with no visible terminal** |
 
 ## 1. Prepare
 

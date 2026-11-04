@@ -1,0 +1,18 @@
+# Run the built exe under Wine with a dead router address: it can't send SMS.
+set -u
+H=/tmp/run; mkdir -p $H/alarm; cp /work/out/sms-gateway.exe $H/; cd $H
+echo '{"alarm_dir":"Z:\\tmp\\run\\alarm","rut_url":"https://127.0.0.1:9","rut_user":"x","rut_password":"x","web_port":8000}' > config.json
+script -qfc "wine ./sms-gateway.exe" out.log > /dev/null 2>&1 &
+for i in $(seq 1 90); do curl -s -m2 -o /dev/null localhost:8000/login && break; sleep 2; done
+J=$H/cj; curl -s -o /dev/null -w 'login %{http_code}\n' -c $J -d 'username=admin&password=admin123' localhost:8000/login
+for p in / /incidents /messages /messages/inbox /alarm-groups /rules /people /settings /settings/browse?path=Z:%5Ctmp; do curl -s -o /dev/null -b $J -w "%{http_code} $p\n" "localhost:8000$p"; done
+D=$(TZ=Asia/Jakarta date +%d/%m/%Y); T=$(TZ=Asia/Jakarta date +%H:%M:%S.000); F=alarm/al$(TZ=Asia/Jakarta date +%y%m%d).alh
+python3 -c "open('$F','wb').write('\ufeffAlarm Summary\r\n\r\n'.encode('utf-16-le'))"; sleep 4
+python3 -c "open('$F','ab').write('005|$D|$T|rSMOKE|Smoke test alarm|1|1|28.000000|1|0|a|2|1|          |            |          |            |x| |x| |0.000000|-420|0|1:0:0:2| ||\r\n'.encode('utf-16-le'))"; sleep 6
+curl -s -b $J localhost:8000/incidents | grep -c 'Smoke test alarm'
+curl -s -b $J -o x.xlsx -w 'xlsx %{http_code} %{size_download}\n' localhost:8000/incidents/export
+curl -s -b $J -o r.pdf -w 'pdf %{http_code} %{size_download}\n' localhost:8000/incidents/1/report.pdf
+curl -s -m5 localhost:8000/healthz | cut -c1-200; echo
+ls -la $H | cut -c20-; grep -ciE 'traceback|database is locked' logs/gateway.log; tail -4 logs/gateway.log | cut -c1-130
+
+echo "--- out.log"; tail -5 out.log | cut -c1-200

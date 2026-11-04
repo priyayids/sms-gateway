@@ -29,9 +29,10 @@ Not needed on the server: Python, uv, Docker, IIS, a database server or internet
 
 Everything for the server is in the repository's [`deploy`](../deploy) folder, with a short guide in `INSTALL.txt`. Copy the whole folder to `C:\SMSGateway\` on the server. Use a local disk, and avoid `C:\Users\…` and `Program Files`.
 
-The exe (about 40 MB) isn't stored in git, so get it one of these ways:
+The exe (about 32 MB) isn't stored in git, so get it one of these ways:
 - **GitHub:** on the repository's Actions page, run **Build Windows deploy folder** and download `sms-gateway-deploy`. This needs no Windows PC.
-- **A Windows PC with internet and uv:** run `gateway\packaging\build.bat`. PyInstaller can't build Windows files from Linux.
+- **A Windows PC with internet and uv:** run `gateway\packaging\build.bat`.
+- **Linux with Docker:** run `gateway/packaging/wine/build-exe.sh` from the repository root. It builds under Wine, so test the exe on real Windows.
 
 If Windows Defender quarantines the unsigned exe, add an exclusion for `C:\SMSGateway`. The exclusion also stops antivirus from locking the database file.
 
