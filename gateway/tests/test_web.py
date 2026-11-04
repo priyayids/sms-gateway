@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 from io import BytesIO
 
 import json
+import os
 
 import httpx
 import pytest
@@ -616,8 +617,9 @@ def test_browse_blocked_folder(client, folders, monkeypatch):
 
 def test_browse_top_level(client, monkeypatch):
     login(client)
-    root = client.get("/settings/browse").json()  # Linux: the file system root
-    assert root["path"] == "/" and root["parent"] is None
+    if os.name != "nt":
+        root = client.get("/settings/browse").json()  # the file system root
+        assert root["path"] == "/" and root["parent"] is None
     monkeypatch.setattr("app.web.WINDOWS", True)
     monkeypatch.setattr("app.web.os.path.exists", lambda p: p in ("C:\\", "D:\\"))
     drives = client.get("/settings/browse").json()

@@ -372,8 +372,8 @@ LOGS = [
 
 DEPLOY = [
     ("0", "Check first", "Server reaches RUT240 (Test-NetConnection 192.168.1.1 -Port 443) · router signal · build PC with internet · clock UTC+7 · port 8000 free · old gateway running?"),
-    ("1", "Build", "On a Windows PC with internet: packaging\\build.bat"),
-    ("2", "Copy", "dist files to C:\\SMSGateway"),
+    ("1", "Build", "GitHub Actions, or a Windows PC with internet: packaging\\build.bat"),
+    ("2", "Copy", "deploy folder to C:\\SMSGateway"),
     ("3", "Install", "install-service.ps1 as Admin"),
     ("4", "Settings", "Browse to the project folder (green) · router address/user · change admin password · alarm groups"),
     ("5", "Test", "Test SMS · Test alarm · one real AVEVA alarm · reports · reboot without login"),

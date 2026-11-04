@@ -16,10 +16,8 @@ The install steps are in [gateway/README.md](../gateway/README.md#install-on-win
 
 ## 1. Prepare
 
-1. Find a 64-bit Windows PC with internet and uv. The server needs no internet, but the build does.
-2. Copy the latest `gateway` folder to it. Leave out `.venv`, `logs`, `.env`, `config.json` and `smsgw.db*`: they are development files and hold passwords and test data.
-3. Build (README Step 1) and test that the exe starts.
-4. Get the list of people, phone numbers and which alarms each one should receive.
+1. Get the [`deploy`](../deploy) folder with the exe in it: [README Step 1](../gateway/README.md#step-1-get-the-deploy-folder).
+2. Get the list of people, phone numbers and which alarms each one should receive.
 
 ## 2. Check on the server
 

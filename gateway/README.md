@@ -22,19 +22,16 @@ AVEVA Edge ──writes──► Alarm\alYYMMDD.alh ──read every 1 s──�
 | AVEVA Edge, already running with alarm history on | Server | Writes `<project>\Alarm\alYYMMDD.alh`. Separate service, not installed here |
 | Teltonika RUT240, RutOS 7, with an active SIM | Reachable from the server over HTTPS | You need its address, a user and password, and a good signal |
 | 64-bit Windows, 10 or Server 2016 or newer | Server | Set the correct date and time zone: alarm file names use the date |
-| A PC with internet and [uv](https://docs.astral.sh/uv/) | **Any 64-bit Windows PC**, only for the build | Run the build there and copy the result. PyInstaller can't build Windows files from Linux |
 
 Not needed on the server: Python, uv, Docker, IIS, a database server or internet.
 
-### Step 1: Build (on the PC with internet)
+### Step 1: Get the deploy folder
 
-In the `gateway` folder, run:
-```bat
-packaging\build.bat
-```
-This creates `dist\` with `sms-gateway.exe` (about 40 MB), `install-service.ps1` and `uninstall-service.ps1`.
+Everything for the server is in the repository's [`deploy`](../deploy) folder, with a short guide in `INSTALL.txt`. Copy the whole folder to `C:\SMSGateway\` on the server. Use a local disk, and avoid `C:\Users\…` and `Program Files`.
 
-Copy these three files to `C:\SMSGateway\` on the server. Use a local disk, and avoid `C:\Users\…` and `Program Files`.
+The exe (about 40 MB) isn't stored in git, so get it one of these ways:
+- **GitHub:** on the repository's Actions page, run **Build Windows deploy folder** and download `sms-gateway-deploy`. This needs no Windows PC.
+- **A Windows PC with internet and uv:** run `gateway\packaging\build.bat`. PyInstaller can't build Windows files from Linux.
 
 If Windows Defender quarantines the unsigned exe, add an exclusion for `C:\SMSGateway`. The exclusion also stops antivirus from locking the database file.
 
@@ -281,4 +278,5 @@ uv run pytest -q     # uses a temporary database and docs/samples/*.alh
 | `app/cli.py` | `init-db`, `create-user`, `router-status`, `simulate` |
 | `app/aveva_project.py` | Read alarm definitions from `<project>/Database/tagl.txt` (Alarm groups → Sync) |
 | `app/settings.py` | Settings from env / `config.json` / `.env`; `save()` used by the Settings page |
-| `run.py`, `packaging/` | Entry point, PyInstaller spec, `build.bat`, Scheduled Task install/uninstall |
+| `run.py`, `packaging/` | Entry point, PyInstaller spec, `build.bat`, Windows smoke test |
+| `../deploy/` | What goes to the server: exe, install and uninstall scripts, `INSTALL.txt` |

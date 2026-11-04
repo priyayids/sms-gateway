@@ -1,0 +1,131 @@
+SMS GATEWAY - INSTALL ON WINDOWS
+================================
+
+Sends an SMS through a Teltonika RUT240 when an AVEVA Edge alarm is raised and
+when it returns to normal. AVEVA Edge must already be running on this server.
+This install doesn't change AVEVA: the gateway only reads its files.
+
+
+THIS FOLDER
+-----------
+sms-gateway.exe         The whole program. Python and a database are built in
+install-service.ps1     Starts it at boot, opens port 8000
+uninstall-service.ps1   Removes the startup task and firewall rule
+INSTALL.txt             This guide
+
+Nothing else is needed: no internet, Python, Docker or database server.
+
+
+BEFORE YOU START
+----------------
+- 64-bit Windows 10 or Server 2016, or newer.
+- Date, time and time zone are correct. Alarm file names use the date.
+- The server can reach the router. In PowerShell:
+      Test-NetConnection 192.168.1.1 -Port 443
+  Use your router's address. You should see TcpTestSucceeded : True
+- Port 8000 is free. This should show nothing:
+      netstat -ano | findstr :8000
+- You know the router's user and password.
+
+
+1. COPY
+-------
+Copy this whole folder to C:\SMSGateway on the server.
+Use a local disk. Avoid C:\Users\... and Program Files.
+
+If Windows Defender blocks the exe, add an exclusion for C:\SMSGateway.
+
+
+2. INSTALL
+----------
+Open PowerShell as Administrator, then run:
+
+      cd C:\SMSGateway
+      powershell -ExecutionPolicy Bypass -File install-service.ps1
+
+It starts now, and at every boot with no login needed.
+
+
+3. SET UP IN THE BROWSER
+------------------------
+Open http://localhost:8000 and sign in: admin / admin123
+
+In Settings:
+  a. Project folder: press Browse, pick the folder marked "AVEVA project".
+     Use a local folder, not a mapped drive.
+  b. Teltonika router: enter the address, user and password.
+  c. Press Save settings. The folder hints must turn green.
+  d. Account: change the admin password.
+
+Then:
+  e. Contacts: add the people and groups.
+  f. Alarm groups: press Sync from AVEVA project, then tick who gets each alarm.
+     An alarm with no group is recorded but texts nobody.
+
+
+4. TEST
+-------
+  1. Overview shows Operational, with the network Registered.
+  2. Settings > SIM credit > Check credit shows a balance.
+  3. Settings > Test SMS to your phone arrives ONCE, within seconds.
+     If it doesn't, stop here and fix the signal or SIM. See PROBLEMS below.
+  4. Settings > Test alarm: Raise, then Back to normal. Both SMS arrive.
+     These go to the alarm's real recipients, so use a test group.
+  5. A real alarm with a group sends an SMS within about 5 seconds.
+  6. Incidents: Export Excel, then open an incident and download its PDF.
+  7. Reboot without logging in. The console still opens.
+
+WARNING: if the old 2012 SMS gateway is running, a real alarm can send two SMS.
+Switch it off only after these tests pass. Rollback is below.
+
+
+START, STOP, LOG
+----------------
+Run in PowerShell as Administrator:
+
+Start   Start-ScheduledTask "SMS Gateway"
+Stop    Stop-ScheduledTask "SMS Gateway"; Get-Process sms-gateway -ErrorAction SilentlyContinue | Stop-Process -Force
+Status  http://localhost:8000/healthz
+Log     Get-Content C:\SMSGateway\logs\gateway.log -Wait -Tail 50
+
+
+UPDATE
+------
+Stop it, back up (below), replace sms-gateway.exe, then start it.
+Settings and data are kept.
+
+
+BACK UP
+-------
+Backups are NOT automatic. Stop the gateway, copy these, then start it again:
+
+      C:\SMSGateway\smsgw.db*       Contacts, groups, incidents, SMS history
+      C:\SMSGateway\config.json     Settings, including the router password
+
+Keep them private. Never delete smsgw.db-wal: it can hold recent data.
+
+
+REMOVE OR ROLL BACK
+-------------------
+      powershell -ExecutionPolicy Bypass -File C:\SMSGateway\uninstall-service.ps1
+
+This keeps the database, settings and logs. To go back to the old gateway,
+restore its startup shortcuts and reboot.
+
+
+PROBLEMS
+--------
+Console doesn't open     Read logs\gateway.log. Check port 8000 is free.
+Alarm folder not found   Wrong folder or a mapped drive. Use Browse.
+No incidents             No alarm today, or the alarm has no group.
+SMS stays queued, or
+"read operation timed
+out"                     The router isn't getting an answer from the mobile
+                         network. Check the antennas and signal, then try the
+                         SIM in a phone: dial *888# (Telkomsel) and send an SMS.
+Message "failed"         Read the error on Messages, fix the cause, press Retry.
+Forgot admin password    Stop the gateway. Delete all rows in the users table
+                         with DB Browser for SQLite, then start it.
+                         admin / admin123 is created again.
+
+Full guide: gateway/README.md in the repository.

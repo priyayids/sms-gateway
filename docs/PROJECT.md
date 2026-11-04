@@ -575,9 +575,14 @@ sms-gateway/
     tests/                  pytest (uses a temporary database)
     packaging/
       sms-gateway.spec      PyInstaller build
-      build.bat             build dist\sms-gateway.exe on Windows
-      install-service.ps1   Scheduled Task at boot + firewall rule
-      uninstall-service.ps1
+      build.bat             builds ..\deploy\sms-gateway.exe on Windows
+      smoke-test.ps1        installs and exercises the deploy folder on Windows (GitHub build)
+  deploy/                   ← what goes to the server
+    sms-gateway.exe         built, not stored in git
+    install-service.ps1     Scheduled Task at boot + firewall rule
+    uninstall-service.ps1
+    INSTALL.txt             short install guide
+  .github/workflows/build-windows.yml   builds the deploy folder on real Windows
 ```
 
 ## 10. Development and tests

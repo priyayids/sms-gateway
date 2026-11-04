@@ -1,0 +1,24 @@
+# Builds the deploy folder on real Windows and checks that it installs. Run it from the Actions tab.
+name: Build Windows deploy folder
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Tests
+        working-directory: gateway
+        run: |
+          uv sync --python 3.12
+          uv run pytest -q
+      - name: Build
+        run: gateway\packaging\build.bat
+        shell: cmd
+      - name: Install and run it
+        run: powershell -ExecutionPolicy Bypass -File gateway\packaging\smoke-test.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sms-gateway-deploy
+          path: deploy/
+          if-no-files-found: error
