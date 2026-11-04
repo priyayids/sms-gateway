@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set live = true %}
+{% set title = "Incidents" %}
+{% from "_icons.html" import icon %}
+{% block subtitle %}<p>Every alarm the gateway has seen from AVEVA, newest first.</p>{% endblock %}
+{% block actions %}<a class="btn btn-secondary" href="/incidents/export?{{ {'state': state, 'from': date_from, 'to': date_to}|urlencode }}">{{ icon('download') }} Export Excel</a>{% endblock %}
+{% block content %}
+{% with filter_label="Filter by raise date", hidden_name="state", hidden_value=state, clear_url="/incidents" ~ ("?state=" ~ state if state else "") %}{% include "_date_filter.html" %}{% endwith %}
+<nav class="tabs" aria-label="Filter by status">
+  {% for st, label in [('', 'All'), ('open', 'Open'), ('closed', 'Closed'), ('unrouted', 'Unrouted')] %}
+  <a href="/incidents?{{ {'state': st, 'from': date_from, 'to': date_to}|urlencode }}" {% if st == state %}aria-current="page"{% endif %}>{{ label }}<span class="n">{{ states.values()|sum if not st else states.get(st, 0) }}</span></a>
+  {% endfor %}
+</nav>
+{% if state == 'unrouted' %}
+<div class="alert warn">These alarms match no rule, so nobody was texted. Use <b>Create rule</b> to choose who gets them.</div>
+{% endif %}
+<section class="card">{% include "_incidents_table.html" %}</section>
+{% if total > limit %}<p class="faint" style="margin-top:10px">Showing the newest {{ limit }} of {{ total }}. Export Excel includes them all.</p>{% endif %}
+{% endblock %}

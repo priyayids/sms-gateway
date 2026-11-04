@@ -1,0 +1,629 @@
+from datetime import datetime, timedelta, timezone
+from io import BytesIO
+
+import json
+
+import httpx
+import pytest
+import respx
+from fastapi.testclient import TestClient
+from openpyxl import load_workbook
+from sqlalchemy import select
+
+from app.main import app
+from app.models import Incident, Message, User
+from app.web import hasher
+
+
+@pytest.fixture
+def client(s):
+    s.add(User(username="admin", password_hash=hasher.hash("password123")))
+    s.commit()
+    with TestClient(app) as c:
+        yield c
+
+
+def login(c):
+    r = c.post("/login", data={"username": "admin", "password": "password123"}, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/"
+
+
+def test_pages_need_login(client):
+    r = client.get("/", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/login"
+    r = client.post("/login", data={"username": "admin", "password": "nope"}, follow_redirects=False)
+    assert "Wrong" in r.headers["location"] or "Wrong" in client.get(r.headers["location"]).text
+
+
+def test_admin_flow(client, s):
+    login(client)
+    for path in ("/", "/incidents", "/rules", "/alarm-groups", "/people", "/messages", "/settings"):
+        assert client.get(path).status_code == 200, path
+    client.post("/groups", data={"name": "Ops"})
+    client.post("/contacts", data={"name": "Ana", "phone": "0811-1111-1111"})
+    assert "+6281111111111" in client.get("/people").text
+    assert "already exists" in client.post("/contacts", data={"name": "Dup", "phone": "+6281111111111"}).text
+    assert "invalid phone" in client.post("/contacts", data={"name": "Bad", "phone": "abc"}).text
+    client.post("/groups/1/members", data={"contact_id": 1})
+    client.post("/rules", data={"tag": "rT2", "group_ids": [1]})
+    page = client.get("/rules").text
+    assert "rT2" in page and 'selected>Ops' in page
+    client.post("/settings/test-sms", data={"phone": "08111111111", "text": "hi"})
+    assert s.query(Message).filter_by(status="queued").count() == 1
+    from app.settings import settings
+    page = client.get("/settings").text
+    assert "inbound-sms" not in page and "ACK" not in page  # one-way gateway: nothing to configure for replies
+    assert not settings.rut_password or settings.rut_password not in page
+    assert client.get("/incidents/999", follow_redirects=False).status_code == 303
+
+
+def test_replies_and_web_ack_are_gone(client, s):
+    assert client.post("/api/inbound-sms", data={"number": "+62811", "text": "ACK 1"}).status_code == 404
+    login(client)
+    s.add(Incident(tag="t", message="m", raised_at=datetime.now(timezone.utc), state="open"))
+    s.commit()
+    assert client.post("/incidents/1/ack").status_code == 404
+    for path in ("/", "/incidents", "/incidents/1"):
+        assert "Acknowledge" not in client.get(path).text, path
+    assert "Escalat" not in client.get("/alarm-groups").text and "Escalat" not in client.get("/rules").text
+
+
+def test_healthz_reports_not_ok_without_watcher(client):
+    r = client.get("/healthz")
+    assert r.status_code == 503 and r.json()["ok"] is False
+
+
+ROUTER = {"sim": "Inserted", "state": "Connected", "netstate": "Registered, home", "registered": True, "operator": "Telkomsel",
+          "network": "4G (LTE)", "signal_dbm": -87, "rsrp_dbm": -123}
+
+
+def test_healthz_follows_network_registration(client, monkeypatch):
+    from app.web import health
+    monkeypatch.setitem(health, "alarm_dir_ok", True)
+    monkeypatch.setitem(health, "watcher_at", datetime.now(timezone.utc))
+    monkeypatch.setitem(health, "router", ROUTER)
+    r = client.get("/healthz")
+    assert r.status_code == 200 and r.json()["ok"] is True and r.json()["router"]["signal_dbm"] == -87
+    login(client)
+    page = client.get("/").text
+    assert "Registered, home" in page and "-87 dBm" in page and "-123 dBm" in page and "Attention needed" not in page
+    v = client.get("/api/changes").json()["v"]
+    monkeypatch.setitem(health, "router", {**ROUTER, "signal_dbm": -90, "rsrp_dbm": "N/A", "network": "2G (GSM)"})
+    assert client.get("/api/changes").json()["v"] == v  # signal noise must not re-render the pages
+    assert "N/A dBm" not in client.get("/").text
+
+    monkeypatch.setitem(health, "router", {**ROUTER, "state": "Disconnected", "netstate": "Searching", "registered": False})
+    r = client.get("/healthz")
+    assert r.status_code == 503 and r.json()["ok"] is False
+    assert client.get("/api/changes").json()["v"] != v
+    page = client.get("/").text
+    assert "Searching" in page and "Attention needed" in page and "until the SIM registers" in page
+
+
+TAGL = """// 20.00 - Application Tags
+#3|rT2|0|2| |Temp Sensor Server Room 2|1|0| |
+#Parameters
+<[0]>|1|1|0|0|0|0.000000|0.000000|0.000000| |0| |
+#Alarm
+<[0]>|3|1|1|0.000000|0.000000| | | | | |2|2|0|1|0|T2 Hi Alarm DC lama|a|27.000000|4|0|1|0|T2 Lo Alarm DC lama|a|17.000000|
+#History
+<[0]>|1|1|1|0.000000|
+#116|bPAC3ComAlr|0|0| | |1|0| |
+#Alarm
+<[0]>|3|0|1|0.000000|0.000000| | | | | |1|4|0|1|0|PAC 2.1.2 compressors are OFF DC lama|a|0.000000|
+#1|rT1|0|2| |no alarms|1|0| |
+#Alarm
+"""
+
+
+def test_import_project_alarms_and_assign_groups(client, s, tmp_path, monkeypatch):
+    from app.models import Group, Rule
+    from app.settings import settings
+    (tmp_path / "Database").mkdir()
+    (tmp_path / "Database" / "tagl.txt").write_bytes(TAGL.replace("\n", "\r\n").encode("utf-16"))  # AVEVA: UTF-16 + BOM
+    monkeypatch.setattr(settings, "project_path", str(tmp_path))
+    login(client)
+    client.post("/groups", data={"name": "Ops"})
+    assert "3 new, 0 updated, 0 existing" in client.post("/rules/import").text
+    assert "0 new, 0 updated, 3 existing kept" in client.post("/rules/import").text
+    rules = {r.message: r for r in s.scalars(select(Rule)).all()}
+    assert rules["T2 Lo Alarm DC lama"].tag == "rT2" and rules["T2 Lo Alarm DC lama"].description == "Temp Sensor Server Room 2"
+    assert "3 alarms have no group" in client.get("/rules").text
+    lo, pac = rules["T2 Lo Alarm DC lama"].id, rules["PAC 2.1.2 compressors are OFF DC lama"].id
+    ops = s.scalar(select(Group)).id
+    # filtered view: only the PAC row was shown, so the T2 rows must stay untouched
+    client.post("/alarm-groups", data={"shown": [pac], "cell": [f"{pac}:{ops}"], "q": "PAC"})
+    client.post("/alarm-groups", data={"shown": [lo, pac], "cell": [f"{lo}:{ops}", f"{pac}:{ops}"]})
+    client.post("/alarm-groups", data={"shown": [pac], "cell": []})
+    s.expire_all()
+    assert [g.name for g in s.get(Rule, lo).groups] == ["Ops"] and s.get(Rule, pac).groups == []
+    assert "PAC 2.1.2" in client.get("/alarm-groups?q=pac").text and "T2 Lo" not in client.get("/alarm-groups?q=pac").text
+
+
+def test_settings_saved_to_config_file(client, monkeypatch):
+    import json
+    from app import settings as cfg
+    monkeypatch.setattr(cfg.settings, "site_name", cfg.settings.site_name)  # restore after the test
+    login(client)
+    form = {"site_name": "PLANT9", "site_tz": "Asia/Jakarta", "web_port": "8000",
+            "alarm_start_at": "end", "rut_url": "https://192.168.1.1", "rut_modem": "1-1", "send_on_normal": "on",
+            "repeat_interval_min": "10", "repeat_max": "3",
+            "alarm_sms": cfg.settings.alarm_sms, "normal_sms": cfg.settings.normal_sms}
+    assert "Settings saved" in client.post("/settings", data=form).text
+    assert cfg.settings.site_name == "PLANT9" and not cfg.settings.rut_verify_tls
+    assert cfg.settings.flood_threshold == 10 and "flood_threshold" not in client.get("/settings").text  # hidden, not reset
+    saved = json.loads(cfg.CONFIG_FILE.read_text())
+    assert saved["site_name"] == "PLANT9"
+    assert "Not saved" in client.post("/settings", data={**form, "site_tz": "Mars/Base"}).text
+    assert "Settings saved" in client.post("/settings", data={**form, "alarm_sms": "no id needed"}).text
+    assert cfg.settings.alarm_sms == "no id needed"
+    assert "unknown placeholder" in client.post("/settings", data={**form, "alarm_sms": "{id} {oops}"}).text
+    assert cfg.settings.repeat_enabled is False  # off unless ticked
+    assert "Settings saved" in client.post("/settings", data={**form, "repeat_enabled": "on", "repeat_interval_min": "30"}).text
+    assert cfg.settings.repeat_enabled is True and cfg.settings.repeat_interval_min == 30
+    for bad in ({"repeat_interval_min": "31"}, {"repeat_interval_min": "0"}, {"repeat_max": "0"}, {"repeat_max": "21"}):
+        assert "Not saved" in client.post("/settings", data={**form, **bad}).text, bad
+    assert cfg.settings.repeat_interval_min == 30
+    client.post("/settings", data=form)  # back to off for the other tests
+    assert cfg.settings.site_tz == "Asia/Jakarta"
+
+
+def test_first_run_creates_default_admin_and_password_can_change(s):
+    with TestClient(app) as c:
+        assert s.query(User).one().username == "admin"  # created on the empty database
+        c.post("/login", data={"username": "admin", "password": "admin123"})
+        assert "default password" in c.get("/").text
+        assert "wrong" in c.post("/account/password", data={"current": "nope", "new": "x" * 8, "new2": "x" * 8}).text
+        assert "other than the default" in c.post("/account/password", data={"current": "admin123", "new": "admin123", "new2": "admin123"}).text
+        assert "Password changed" in c.post("/account/password", data={"current": "admin123", "new": "s3cure-pass", "new2": "s3cure-pass"}).text
+        assert "default password" not in c.get("/").text
+        c.post("/logout")
+        assert "Wrong" in c.post("/login", data={"username": "admin", "password": "admin123"}).text
+        r = c.post("/login", data={"username": "admin", "password": "s3cure-pass"}, follow_redirects=False)
+        assert r.headers["location"] == "/"
+
+
+def test_test_alarm_runs_the_real_flow(client, s):
+    from app.models import Contact, Group, Rule
+    login(client)
+    grp = Group(name="Test", members=[Contact(name="Me", phone="+6285156433860")])
+    s.add_all([grp, Rule(tag="rT2", groups=[grp]), Rule(tag="rT2", message="T2 Hi Alarm DC lama"),
+               Rule(tag="rX", message="nobody gets this")])
+    s.commit()
+    page = client.get("/settings").text
+    assert "rT2|T2 Hi Alarm DC lama" in page and "rX|" not in page  # only alarms that text someone
+    assert "raise it first" in client.post("/test-alarm", data={"alarm": "rT2|T2 Hi Alarm DC lama", "action": "normal"}).text
+    assert "Test alarm raised" in client.post("/test-alarm", data={"alarm": "rT2|T2 Hi Alarm DC lama", "value": "28"}).text
+    inc = s.query(Incident).one()
+    assert inc.state == "open"
+    out = s.query(Message).all()
+    assert len(out) == 1 and out[0].phone == "+6285156433860" and "ACK" not in out[0].body and inc.value == "28"
+    client.post("/test-alarm", data={"alarm": "rT2|T2 Hi Alarm DC lama", "action": "normal", "value": "25"})
+    s.expire_all()
+    assert s.get(Incident, inc.id).state == "closed"
+    out = s.query(Message).order_by(Message.id).all()
+    assert len(out) == 2 and out[1].body.endswith("Normalise\nValue: 25")  # alarm + back-to-normal
+    from app import engine as eng
+    assert eng.normal_text(s.get(Incident, inc.id), out[1].created_at, "25.100000").count("25.1") == 1
+    assert eng.fill("{value}", s.get(Incident, inc.id), out[1].created_at, "25.100000") == "25.1"
+    assert eng.fill("{value}", s.get(Incident, inc.id), out[1].created_at) == "28"  # raise value by default
+
+
+def test_demo_login_prefill(client, monkeypatch):
+    from app.settings import settings
+    assert 'value="demo"' not in client.get("/login").text  # off by default (production)
+    monkeypatch.setattr(settings, "demo_login", "demo:demo12345")
+    page = client.get("/login").text
+    assert 'value="demo"' in page and 'value="demo12345"' in page
+
+
+def test_changes_fingerprint_moves_when_sms_status_changes(client, s):
+    login(client)
+    assert "/api/changes" in client.get("/messages").text and "/api/changes" not in client.get("/settings").text
+    v0 = client.get("/api/changes").json()["v"]
+    client.post("/settings/test-sms", data={"phone": "085156433860", "text": "hi"})
+    v1 = client.get("/api/changes").json()["v"]
+    m = s.query(Message).one()
+    m.status = "sent"  # what the sender does
+    s.commit()
+    v2 = client.get("/api/changes").json()["v"]
+    assert v0 != v1 != v2
+    assert client.get("/api/changes").json()["v"] == v2  # stable while nothing changes
+
+
+def test_reimport_keeps_existing_settings(client, s, tmp_path, monkeypatch):
+    """Legacy import dropped the alarms table, so every group tick was lost. Re-import must only sync."""
+    from app.models import Group, Rule
+    from app.settings import settings
+    tagl = tmp_path / "Database" / "tagl.txt"
+    tagl.parent.mkdir()
+    tagl.write_bytes(TAGL.encode("utf-16"))
+    monkeypatch.setattr(settings, "project_path", str(tmp_path))
+    login(client)
+    client.post("/groups", data={"name": "Ops"})
+    client.post("/groups", data={"name": "Boss"})
+    client.post("/rules/import")
+    ops, boss = s.scalars(select(Group).order_by(Group.id)).all()
+    hi = s.scalar(select(Rule).where(Rule.message == "T2 Hi Alarm DC lama"))
+    pac = s.scalar(select(Rule).where(Rule.tag == "bPAC3ComAlr"))
+    hi.groups = [ops]
+    pac.groups = [ops, boss]
+    s.commit()
+
+    # the AVEVA project changes: a new alarm on rT2, the PAC alarm removed, a description edited
+    tagl.write_bytes(TAGL.replace("|2|2|0|1|0|T2 Hi", "|3|2|0|1|0|T2 Hi")
+                     .replace("|a|17.000000|", "|a|17.000000|8|0|1|0|T2 LoLo Alarm DC lama|a|10.000000|")
+                     .replace("Temp Sensor Server Room 2", "Server Room 2 temperature")
+                     .replace("<[0]>|3|0|1|0.000000|0.000000| | | | | |1|4|0|1|0|PAC 2.1.2 compressors are OFF DC lama|a|0.000000|\n", "")
+                     .encode("utf-16"))
+    text = client.post("/rules/import").text
+    assert "1 new, 2 updated, 2 existing kept" in text and "1 no longer in the project" in text, text[text.find("alert"):][:400]
+    s.expire_all()
+    hi = s.get(Rule, hi.id)
+    assert [g.name for g in hi.groups] == ["Ops"] and hi.enabled  # untouched
+    assert hi.description == "Server Room 2 temperature"  # synced from the project
+    assert sorted(g.name for g in s.get(Rule, pac.id).groups) == ["Boss", "Ops"]  # kept, only flagged
+    assert s.scalar(select(Rule).where(Rule.message == "T2 LoLo Alarm DC lama")).groups == []
+    page = client.get("/alarm-groups").text
+    assert "not in project" in page and "1 alarm is no longer in the AVEVA project" in page
+    pac_id, hi_id = pac.id, hi.id
+    assert "Deleted 1 alarms" in client.post("/rules/delete-gone").text
+    s.expire_all()
+    assert s.get(Rule, pac_id) is None and s.get(Rule, hi_id) is not None
+
+
+WIB = timezone(timedelta(hours=7))
+
+
+def _report_data(s):
+    from app.models import Contact, Group, Rule
+    grp = Group(name="Ops", members=[Contact(name="Ana", phone="+6281111111111")])
+    rule = Rule(tag="rT2", description="Server <room> & co", groups=[grp])
+    late = Incident(tag="rT2", message="=HYPERLINK(1)", value="28.000000", state="closed", rule=rule,
+                    raised_at=datetime(2026, 10, 30, 23, 30, tzinfo=WIB), normalized_at=datetime(2026, 10, 30, 23, 40, tzinfo=WIB))
+    next_day = Incident(tag="rH2", message="H2 Lo", value="", state="open", raised_at=datetime(2026, 10, 31, 0, 30, tzinfo=WIB))
+    s.add_all([late, next_day])
+    s.flush()
+    s.add_all([Message(incident_id=late.id, phone="+6281111111111", body="T2 <Hi> & more\nValue: 28", status="sent",
+                       sent_at=late.raised_at),
+               Message(incident_id=late.id, phone="+6282222222222", body="≥ not in Helvetica", status="failed", error="no <SIM>")])
+    s.commit()
+    return late, next_day
+
+
+def _xlsx_rows(client, query=""):
+    r = client.get("/incidents/export" + query)
+    assert r.status_code == 200 and r.headers["content-type"].startswith("application/vnd.openxmlformats")
+    assert "attachment" in r.headers["content-disposition"] and ".xlsx" in r.headers["content-disposition"]
+    sheet = load_workbook(BytesIO(r.content)).active
+    return list(sheet.iter_rows())
+
+
+def test_incident_date_filter_uses_local_days(client, s):
+    late, next_day = _report_data(s)
+    login(client)
+    page = client.get("/incidents?from=2026-10-30&to=2026-10-30").text
+    assert f"/incidents/{late.id}" in page and f"/incidents/{next_day.id}" not in page
+    assert 'value="2026-10-30"' in page and "from=2026-10-30" in page  # kept in the tabs and the Excel link
+    page = client.get("/incidents?from=2026-10-31&state=closed").text
+    assert f"/incidents/{late.id}" not in page
+    assert client.get("/incidents?from=&to=").status_code == 200  # the form sends empty fields
+
+
+def test_excel_export(client, s):
+    late, next_day = _report_data(s)
+    assert client.get("/incidents/export", follow_redirects=False).status_code == 303  # needs login
+    login(client)
+    rows = _xlsx_rows(client)
+    assert [c.value for c in rows[0]] == ["ID", "Tag", "Message", "Value", "Raised", "Normalized", "Status", "SMS sent", "SMS failed"]
+    assert len(rows) == 3 and rows[1][0].value == next_day.id  # newest first
+    row = rows[2]
+    assert row[2].value == "=HYPERLINK(1)" and row[2].data_type == "s"  # text from the log never runs as a formula
+    assert row[3].value == 28.0 and row[4].value == datetime(2026, 10, 30, 23, 30) and row[5].value == datetime(2026, 10, 30, 23, 40)
+    assert (row[6].value, row[7].value, row[8].value) == ("closed", 1, 1)
+    assert len(_xlsx_rows(client, "?state=closed")) == 2
+    assert len(_xlsx_rows(client, "?from=2026-10-31&to=2026-10-31")) == 2
+
+
+def test_excel_is_not_limited_to_the_page(client, s):
+    t0 = datetime(2026, 10, 1, tzinfo=timezone.utc)
+    s.add_all([Incident(tag="t", message="m", raised_at=t0 + timedelta(seconds=i), state="closed") for i in range(305)])
+    s.commit()
+    login(client)
+    assert "newest 300 of 305" in client.get("/incidents").text
+    assert len(_xlsx_rows(client)) == 306
+
+
+def test_incident_pdf(client, s):
+    late, next_day = _report_data(s)
+    assert client.get(f"/incidents/{late.id}/report.pdf", follow_redirects=False).status_code == 303  # needs login
+    login(client)
+    for inc in (late, next_day):  # with and without SMS history, rule, normalize time; markup in texts must not break it
+        r = client.get(f"/incidents/{inc.id}/report.pdf")
+        assert r.status_code == 200 and r.headers["content-type"] == "application/pdf" and r.content.startswith(b"%PDF")
+        assert f"incident-{inc.id}.pdf" in r.headers["content-disposition"]
+    assert f"/incidents/{late.id}/report.pdf" in client.get(f"/incidents/{late.id}").text
+    assert client.get("/incidents/999/report.pdf", follow_redirects=False).status_code == 303
+
+
+def _mock_inbox(messages, used=3, total=40):
+    from app.settings import settings
+    url = settings.rut_url
+    respx.post(f"{url}/api/login").mock(return_value=httpx.Response(200, json={"success": True, "data": {"token": "t"}}))
+    respx.get(f"{url}/api/messages/status").mock(return_value=httpx.Response(200, json={"success": True, "data": messages}))
+    respx.get(f"{url}/api/messages/storage/status").mock(return_value=httpx.Response(200, json={"success": True, "data": [
+        {"modem_id": "other", "used": 99, "total": 99}, {"modem_id": "1-1", "used": used, "total": total}]}))
+
+
+def _sms(id, date, text="hello", sender="+628111", modem="1-1"):
+    return {"id": id, "sender": sender, "message": text, "modem_id": modem, "status": "read", "date": date}
+
+
+def test_inbox_needs_login(client):
+    assert client.get("/messages/inbox", follow_redirects=False).headers["location"] == "/login"
+
+
+@respx.mock
+def test_inbox_shows_router_messages_newest_first_read_only(client, s):
+    _mock_inbox([_sms("0", "Tue Nov  3 23:00:00 2026", "older one"), _sms("1", "Wed Nov  4 01:49:04 2026", "newer one"),
+                 _sms("2", "not a date", "odd date"), _sms("3", "Wed Nov  4 09:00:00 2026", "other modem", modem="2-1")])
+    login(client)
+    page = client.get("/messages/inbox").text
+    assert page.index("newer one") < page.index("older one") < page.index("odd date") and "other modem" not in page
+    assert "Wed Nov  4 01:49:04 2026" in page and "+628111" in page and "3 of 40" in page and "Router time" in page
+    assert 'aria-current="page">Inbox' in page and "nearly full" not in page
+    assert s.query(Message).count() == 0 and s.query(Incident).count() == 0  # never stored or processed
+    assert ">Inbox<" in client.get("/messages").text
+
+
+@respx.mock
+def test_inbox_escapes_text_from_anyone(client):
+    _mock_inbox([_sms("1", "Wed Nov  4 01:49:04 2026", "<script>alert(1)</script>", sender="<b>x</b>")])
+    login(client)
+    page = client.get("/messages/inbox").text
+    assert "<script>alert(1)" not in page and "&lt;script&gt;alert(1)" in page and "<b>x</b>" not in page
+
+
+@respx.mock
+def test_inbox_empty_and_nearly_full(client):
+    _mock_inbox([], used=0)
+    login(client)
+    assert "No received messages" in client.get("/messages/inbox").text
+    _mock_inbox([], used=32)
+    assert "nearly full" in client.get("/messages/inbox").text
+
+
+@respx.mock
+@pytest.mark.parametrize("failure", [httpx.ConnectError("down"), httpx.Response(200, text="not json")])
+def test_inbox_router_problem_shows_error(client, failure):
+    from app.settings import settings
+    login(client)
+    route = respx.post(f"{settings.rut_url}/api/login")
+    route.mock(side_effect=failure) if isinstance(failure, Exception) else route.mock(return_value=failure)
+    r = client.get("/messages/inbox")
+    assert r.status_code == 200 and "read the router inbox" in r.text
+
+
+def test_messages_date_filter_uses_shown_time_and_local_days(client, s):
+    late = datetime(2026, 10, 30, 23, 30, tzinfo=WIB)
+    s.add_all([
+        Message(phone="+1", body="sent late on the 30th", status="sent", sent_at=late, created_at=late - timedelta(days=3)),
+        Message(phone="+2", body="sent early on the 31st", status="sent", sent_at=late + timedelta(hours=1), created_at=late),
+        Message(phone="+3", body="failed on the 30th", status="failed", created_at=late),
+    ])
+    s.commit()
+    login(client)
+    page = client.get("/messages?from=2026-10-30&to=2026-10-30").text
+    assert "sent late on the 30th" in page and "failed on the 30th" in page and "sent early on the 31st" not in page
+    assert 'value="2026-10-30"' in page and "status=sent&amp;from=2026-10-30" in page  # tabs keep the dates
+    assert "/messages/inbox?from=2026-10-30&amp;to=2026-10-30" in page
+    page = client.get("/messages?status=sent&from=2026-10-30&to=2026-10-30").text
+    assert "sent late on the 30th" in page and "failed on the 30th" not in page
+    assert 'name="status" value="sent"' in page
+    assert ">Sent<span class=\"n\">1<" in page  # the tab counts follow the dates
+    assert client.get("/messages?from=&to=").status_code == 200  # the form sends empty fields
+
+
+def test_messages_page_says_when_it_is_cut_off(client, s):
+    s.add_all([Message(phone="+1", body="x", status="sent") for _ in range(305)])
+    s.commit()
+    login(client)
+    assert "newest 300 of 305" in client.get("/messages").text
+
+
+@respx.mock
+def test_inbox_date_filter_uses_router_time(client):
+    _mock_inbox([_sms("0", "Tue Nov  3 23:59:59 2026", "on the third"), _sms("1", "Wed Nov  4 00:00:00 2026", "on the fourth"),
+                 _sms("2", "not a date", "odd date")])
+    login(client)
+    page = client.get("/messages/inbox?from=2026-11-04&to=2026-11-04").text
+    assert "on the fourth" in page and "on the third" not in page and 'value="2026-11-04"' in page
+    assert "odd date" in page  # can't be placed on a day, so it isn't hidden
+    assert "from=2026-11-04" in page[page.index('href="/messages?'):]  # back to the other tabs with the same dates
+    page = client.get("/messages/inbox?to=2026-11-03").text
+    assert "on the third" in page and "on the fourth" not in page
+    assert "3 of 40" in page  # storage is the whole SIM, whatever the dates
+    assert client.get("/messages/inbox?from=&to=").status_code == 200
+
+
+@respx.mock
+def test_inbox_no_match_in_dates_says_so(client):
+    _mock_inbox([_sms("1", "Wed Nov  4 00:00:00 2026", "on the fourth")])
+    login(client)
+    assert "No messages in these dates" in client.get("/messages/inbox?from=2026-01-01&to=2026-01-02").text
+
+
+A = _sms("1", "Wed Nov  4 01:49:04 2026", "first")
+B = _sms("0", "Wed Nov  4 01:23:28 2026", "second")
+
+
+def _key(m):
+    return f"{m['id']}|{m['date']}|{m['sender']}"
+
+
+def _mock_delete(*inbox_reads, removed=None):
+    """Each list is what the router's inbox holds at that read."""
+    from app.settings import settings
+    url = settings.rut_url
+    respx.post(f"{url}/api/login").mock(return_value=httpx.Response(200, json={"success": True, "data": {"token": "t"}}))
+    reads = list(inbox_reads)
+
+    def next_read(_request):  # the last state stays, for the page reload after the redirect
+        return httpx.Response(200, json={"success": True, "data": reads.pop(0) if len(reads) > 1 else reads[0]})
+
+    respx.get(f"{url}/api/messages/status").mock(side_effect=next_read)
+    respx.get(f"{url}/api/messages/storage/status").mock(return_value=httpx.Response(200, json={"success": True, "data": [
+        {"modem_id": "1-1", "used": 3, "total": 40}]}))
+    return respx.post(f"{url}/api/messages/actions/remove_messages").mock(
+        return_value=removed or httpx.Response(200, json={"success": True, "data": {}}))
+
+
+def test_inbox_delete_needs_login(client):
+    assert client.post("/messages/inbox/delete", data={"key": "x"}, follow_redirects=False).headers["location"] == "/login"
+
+
+@respx.mock
+def test_inbox_page_asks_for_confirmation_and_all_covers_the_whole_sim(client):
+    _mock_delete([A, B])
+    login(client)
+    page = client.get("/messages/inbox?from=2026-11-04&to=2026-11-04").text
+    assert "Delete this message from the SIM?" in page and "Delete all 2 messages from the SIM?" in page
+    assert page.count('action="/messages/inbox/delete"') == 3  # one per row + Delete all
+    assert 'name="from" value="2026-11-04"' in page[page.index('action="/messages/inbox/delete"'):]  # returns to the same view
+
+
+@respx.mock
+def test_delete_all_is_offered_for_messages_outside_the_dates(client):
+    _mock_delete([A, B])
+    login(client)
+    page = client.get("/messages/inbox?from=2026-01-01&to=2026-01-02").text
+    assert "No messages in these dates" in page and "Delete all 2 messages" in page and "including any outside these dates" in page
+
+
+@respx.mock
+def test_inbox_no_delete_buttons_when_empty(client):
+    _mock_delete([])
+    login(client)
+    assert 'action="/messages/inbox/delete"' not in client.get("/messages/inbox").text
+
+
+@respx.mock
+def test_delete_one_sends_only_that_id_and_reports_it(client):
+    remove = _mock_delete([A, B], [B])
+    login(client)
+    r = client.post("/messages/inbox/delete", data={"key": _key(A), "from": "2026-11-04", "to": ""}, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"].startswith("/messages/inbox?from=2026-11-04&to=&msg=Deleted%201")
+    assert json.loads(remove.calls[0].request.content) == {"data": {"modem_id": "1-1", "sms_id": [1]}}
+
+
+@respx.mock
+def test_delete_all_skips_a_message_that_arrived_after_the_page_loaded(client):
+    new = _sms("2", "Wed Nov  4 12:00:00 2026", "just arrived")
+    remove = _mock_delete([new, A, B], [new])
+    login(client)
+    r = client.post("/messages/inbox/delete", data={"key": [_key(A), _key(B)]})
+    assert json.loads(remove.calls[0].request.content)["data"]["sms_id"] == [1, 0]
+    assert "Deleted 2" in r.text
+
+
+@respx.mock
+def test_delete_skips_a_slot_reused_by_another_message(client):
+    reused = _sms("1", "Wed Nov  4 12:00:00 2026", "different message, same slot")
+    remove = _mock_delete([reused])
+    login(client)
+    assert "Nothing deleted" in client.post("/messages/inbox/delete", data={"key": _key(A)}).text
+    assert not remove.called
+
+
+@respx.mock
+def test_delete_router_refusal_is_reported(client):
+    _mock_delete([A], removed=httpx.Response(422, json={"success": False, "errors": [{"error": "no way"}]}))
+    login(client)
+    assert "no way" in client.post("/messages/inbox/delete", data={"key": _key(A)}).text
+
+
+@respx.mock
+def test_delete_reports_when_the_router_kept_the_message(client):
+    _mock_delete([A], [A])
+    login(client)
+    assert "still on the SIM" in client.post("/messages/inbox/delete", data={"key": _key(A)}).text
+
+
+@respx.mock
+def test_inbox_warning_says_old_messages_may_go(client):
+    _mock_inbox([], used=32)
+    login(client)
+    assert "The router may delete old messages to make room." in client.get("/messages/inbox").text
+
+
+def test_footer_has_only_the_copyright(client):
+    login(client)
+    page = client.get("/incidents").text
+    assert "PT Cube Teknologi Indonesia" in page[page.index('class="footer"'):] and "SMS alarm gateway" not in page
+
+
+def test_setup_and_database_settings_are_gone(client):
+    assert client.get("/setup", follow_redirects=False).status_code == 404
+    assert client.post("/setup/db").status_code == 404
+    login(client)
+    page = client.get("/settings").text
+    assert "PostgreSQL" not in page and "db_host" not in page and "db_password" not in page
+
+
+# Folder picker on the Settings page
+
+@pytest.fixture
+def folders(tmp_path):
+    (tmp_path / "Zeta").mkdir()
+    (tmp_path / "alpha").mkdir()
+    (tmp_path / "DJP" / "Database").mkdir(parents=True)
+    (tmp_path / "DJP" / "Database" / "tagl.txt").write_text("x")
+    (tmp_path / "secret.txt").write_text("x")
+    return tmp_path
+
+
+def test_browse_needs_login(client, folders):
+    r = client.get("/settings/browse", params={"path": str(folders)}, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/login"
+
+
+def test_browse_lists_folders_only_and_marks_projects(client, folders):
+    login(client)
+    data = client.get("/settings/browse", params={"path": str(folders)}).json()
+    assert data["error"] is None and data["path"] == str(folders) and data["parent"] == str(folders.parent)
+    assert data["project"] is False
+    assert [(f["name"], f["project"]) for f in data["folders"]] == [("alpha", False), ("DJP", True), ("Zeta", False)]
+    assert data["folders"][1]["path"] == str(folders / "DJP")
+    assert client.get("/settings/browse", params={"path": str(folders / "DJP")}).json()["project"] is True
+
+
+@pytest.mark.parametrize("path", ["relative/folder", "/no/such/folder", "bad\0path"])
+def test_browse_explains_a_folder_it_cannot_open(client, path):
+    login(client)
+    data = client.get("/settings/browse", params={"path": path}).json()
+    assert data["error"] and data["folders"] == [] and data["project"] is False
+    assert data["parent"] == ""  # Up leads back to the top level
+
+
+def test_browse_blocked_folder(client, folders, monkeypatch):
+    login(client)
+    def denied(_):
+        raise PermissionError(13, "Access is denied")
+    monkeypatch.setattr("app.web.os.scandir", denied)
+    assert "Access is denied" in client.get("/settings/browse", params={"path": str(folders)}).json()["error"]
+
+
+def test_browse_top_level(client, monkeypatch):
+    login(client)
+    root = client.get("/settings/browse").json()  # Linux: the file system root
+    assert root["path"] == "/" and root["parent"] is None
+    monkeypatch.setattr("app.web.WINDOWS", True)
+    monkeypatch.setattr("app.web.os.path.exists", lambda p: p in ("C:\\", "D:\\"))
+    drives = client.get("/settings/browse").json()
+    assert [f["path"] for f in drives["folders"]] == ["C:\\", "D:\\"]
+    assert drives["path"] == "" and drives["parent"] is None
+
+
+def test_settings_page_has_browse(client):
+    login(client)
+    assert 'id="browse-open"' in client.get("/settings").text

@@ -1,0 +1,281 @@
+# SMS Gateway
+
+Full reference (architecture, ERD, routes, logs): [../docs/PROJECT.md](../docs/PROJECT.md) · Deploy: [../docs/DEPLOY-WINDOWS.md](../docs/DEPLOY-WINDOWS.md)
+
+Sends an SMS through a Teltonika RUT240 when an AVEVA Edge alarm is raised and when it returns to normal. It is one-way: nobody replies or acknowledges in the gateway.
+One program (FastAPI + background threads, shipped as `sms-gateway.exe` for Windows) with a built-in SQLite database. There's no database to install.
+
+## Install on Windows (production)
+
+The gateway runs on the same Windows server as AVEVA Edge, and needs no internet there. AVEVA Edge and its project must already be running: this guide doesn't set them up, and the gateway only reads their files.
+
+```
+AVEVA Edge ──writes──► Alarm\alYYMMDD.alh ──read every 1 s──► sms-gateway.exe ──HTTPS──► RUT240 + SIM ──SMS──► phones
+                                                                     │
+                                                         smsgw.db + config.json
+```
+
+### What you need
+
+| Component | Where | Notes |
+|---|---|---|
+| AVEVA Edge, already running with alarm history on | Server | Writes `<project>\Alarm\alYYMMDD.alh`. Separate service, not installed here |
+| Teltonika RUT240, RutOS 7, with an active SIM | Reachable from the server over HTTPS | You need its address, a user and password, and a good signal |
+| 64-bit Windows, 10 or Server 2016 or newer | Server | Set the correct date and time zone: alarm file names use the date |
+| A PC with internet and [uv](https://docs.astral.sh/uv/) | **Any 64-bit Windows PC**, only for the build | Run the build there and copy the result. PyInstaller can't build Windows files from Linux |
+
+Not needed on the server: Python, uv, Docker, IIS, a database server or internet.
+
+### Step 1: Build (on the PC with internet)
+
+In the `gateway` folder, run:
+```bat
+packaging\build.bat
+```
+This creates `dist\` with `sms-gateway.exe` (about 40 MB), `install-service.ps1` and `uninstall-service.ps1`.
+
+Copy these three files to `C:\SMSGateway\` on the server. Use a local disk, and avoid `C:\Users\…` and `Program Files`.
+
+If Windows Defender quarantines the unsigned exe, add an exclusion for `C:\SMSGateway`. The exclusion also stops antivirus from locking the database file.
+
+### Step 2: Install
+
+In PowerShell **as Administrator**:
+```powershell
+cd C:\SMSGateway
+powershell -ExecutionPolicy Bypass -File install-service.ps1
+```
+This creates a Scheduled Task named **SMS Gateway** that starts at boot with no login, restarts if it stops, and opens port 8000 in the firewall.
+
+### Step 3: Configure in the browser
+
+Sign in at `http://localhost:8000` as **admin / admin123**, then open **Settings**, fill these in and press **Save settings**:
+
+| Section | Value |
+|---|---|
+| Project | Project name and time zone, e.g. `DJP`, `Asia/Jakarta` |
+| AVEVA Edge | Press **Browse** and pick the project folder, marked *AVEVA project*, or type the path, e.g. `C:\Users\mini pc\Documents\Aveva Edge 2020 Projects\DJP`. Browse shows the server's folders, even from another PC. Use a local path, not a mapped drive. The hints must turn green after saving |
+| Teltonika router | Address, user and password. Modem ID is normally `1-1` |
+
+Then:
+1. Change the admin password in **Settings → Account**.
+2. Add the people and groups in **Contacts**.
+3. Press **Alarm groups → Sync from AVEVA project** to load the alarm list.
+4. Tick who gets each alarm in **Alarm groups**. An alarm with no group is recorded but texts nobody.
+
+Only the Administrators and SYSTEM accounts should be able to read this folder, because `config.json` holds passwords and `smsgw.db` holds phone numbers. In an Administrator PowerShell:
+```powershell
+icacls C:\SMSGateway /inheritance:r /grant:r "SYSTEM:(OI)(CI)F" "Administrators:(OI)(CI)F"
+```
+
+### Step 4: Test
+
+| Test | Expected |
+|---|---|
+| **Overview** | **Operational**, with the network `Registered` |
+| **Settings → Test SMS** to your phone | Arrives within seconds |
+| **Settings → Test alarm**: Raise, then Back to normal | Both SMS arrive. **These go to the alarm's real recipients** |
+| A real AVEVA alarm that has a group | SMS within about 5 seconds |
+| **Incidents**: Export Excel, then open an incident and download the PDF report | Both open |
+| Reboot the server **without logging in**, then open `http://<server-ip>:8000` from another PC | The console works and Overview is Operational |
+
+If an old SMS system is still running, switch it off only after these pass. Until then, a real alarm can send two SMS. For DJP, see the [runbook](../docs/DEPLOY-WINDOWS.md).
+
+## Start, stop and update
+
+Run these in PowerShell **as Administrator**:
+
+| Action | Command |
+|---|---|
+| Start | `Start-ScheduledTask "SMS Gateway"` |
+| Stop | `Stop-ScheduledTask "SMS Gateway"; Get-Process sms-gateway -ErrorAction SilentlyContinue \| Stop-Process -Force` |
+| Status | `Get-ScheduledTask "SMS Gateway"`, or open `http://localhost:8000/healthz` |
+| Watch the log | `Get-Content C:\SMSGateway\logs\gateway.log -Wait -Tail 50` |
+| Remove | `powershell -ExecutionPolicy Bypass -File C:\SMSGateway\uninstall-service.ps1` (keeps `config.json`, logs and the database) |
+
+**Update:** stop the gateway, back up the database, replace `sms-gateway.exe`, then start it. `config.json` and the data stay. New tables are added at startup, but a release that changes existing tables needs its own upgrade step, so read its notes first.
+
+## Files on the server
+
+| File | What it is |
+|---|---|
+| `sms-gateway.exe` | The whole program |
+| `smsgw.db` | **The database**, created at first start: contacts, alarm groups, incidents, SMS history and queue. Keep it private and back it up |
+| `smsgw.db-wal`, `smsgw.db-shm` | SQLite's working files, next to the database. Normal to see. Never delete them while the database matters: they can hold recent data |
+| `config.json` | All settings. Created at first start. Keep it private and back it up |
+| `logs\gateway.log` | Events. Rotates at 5 MB and keeps 5 old files |
+| `install-service.ps1`, `uninstall-service.ps1` | Add or remove the Scheduled Task and firewall rule |
+
+## Configuration
+
+Use the **Settings** page where you can: it saves to `config.json` next to the exe and applies right away, except the web port. If you edit the file by hand, restart the gateway. Environment variables override the file.
+
+Format (JSON). You only need the keys you want to change:
+```json
+{
+  "site_name": "DJP",
+  "site_tz": "Asia/Jakarta",
+  "project_path": "C:\\Users\\mini pc\\Documents\\Aveva Edge 2020 Projects\\DJP",
+  "alarm_dir": "",
+  "alarm_start_at": "end",
+  "rut_url": "https://192.168.1.1",
+  "rut_user": "smsgw",
+  "rut_password": "router-password",
+  "rut_modem": "1-1",
+  "rut_verify_tls": false,
+  "alarm_sms": "{time} ({site})\n{message} > Alarm\nValue: {value}",
+  "normal_sms": "{time} ({site})\n{message} > Normalise\nValue: {value}",
+  "send_on_normal": true,
+  "repeat_enabled": false,
+  "repeat_interval_min": 10,
+  "repeat_max": 3,
+  "flood_threshold": 10,
+  "web_port": 8000,
+  "session_secret": "a-long-random-string"
+}
+```
+
+Two format rules if you edit by hand:
+- **Windows paths:** double every backslash (`C:\\Users\\…`).
+- **SMS line breaks:** write `\n`.
+
+| Key | Default | Meaning | On Settings page |
+|---|---|---|---|
+| `site_name` | `DJP` | Shown in the console and as `{site}` in SMS | Yes |
+| `site_tz` | `Asia/Jakarta` | Time zone for SMS times, reports and date filters | Yes |
+| `project_path` | empty | AVEVA project folder | Yes |
+| `alarm_dir` | empty | Alarm log folder. Empty means `<project>\Alarm` | Yes |
+| `alarm_start_at` | `end` | Very first start: `end` skips today's existing alarms, `beginning` texts them | Yes |
+| `rut_url`, `rut_user`, `rut_password` | `https://192.168.1.1`, empty, empty | Router address and login | Yes |
+| `rut_modem` | `1-1` | Modem ID | Yes |
+| `rut_verify_tls` | `false` | Verify the router's certificate. It's self-signed, so leave this off and keep the link on a trusted network | Yes |
+| `alarm_sms`, `normal_sms` | As in the example | SMS text. Placeholders: `{time} {site} {tag} {message} {value} {id}` | Yes |
+| `send_on_normal` | `true` | Send an SMS when an alarm returns to normal | Yes |
+| `repeat_enabled` | `false` | Resend the alarm SMS while it stays active | Yes |
+| `repeat_interval_min` | `10` | Minutes between repeats, 1 to 30 | Yes |
+| `repeat_max` | `3` | Repeats per alarm, 1 to 20 | Yes |
+| `web_port` | `8000` | Console port. Needs a restart, and rerun `install-service.ps1` to update the firewall rule | Yes |
+| `flood_threshold` | `10` | More new alarms than this at once sends one summary per person | File only |
+| `web_host` | `0.0.0.0` | Network address the console listens on | File only |
+| `session_secret` | Generated on first start | Signs console logins. Changing it signs everyone out | File only |
+| `watch_interval_s`, `tick_interval_s`, `send_interval_s`, `max_send_attempts` | `1`, `10`, `5`, `6` | Fine tuning. Rarely needed | File only |
+
+## Database: query and backup
+
+The database is one SQLite file built into the program, `C:\SMSGateway\smsgw.db`. There's no service, port or password.
+
+### Back up
+
+There's no automatic backup yet. Stop the gateway so the copy is consistent, copy every `smsgw.db*` file along with `config.json`, then start it again. It takes seconds. Alarms written during the stop are picked up from the alarm log on restart.
+
+Run this as Administrator. `D:\backup` is an example; use another disk or PC:
+```powershell
+Stop-ScheduledTask "SMS Gateway"; Get-Process sms-gateway -ErrorAction SilentlyContinue | Stop-Process -Force
+$to = "D:\backup\smsgw-$(Get-Date -Format yyyyMMdd-HHmm)"; New-Item -ItemType Directory $to | Out-Null
+Copy-Item C:\SMSGateway\smsgw.db*, C:\SMSGateway\config.json $to
+Start-ScheduledTask "SMS Gateway"
+```
+
+### Restore
+
+Stop the gateway first. Delete the current `smsgw.db*` files, because old working files must not be mixed with a restored database. Then copy the backup's files back to `C:\SMSGateway\` and start it.
+
+### Query
+
+Use [DB Browser for SQLite](https://sqlitebrowser.org/) (the portable version needs no install). **Open a copy from a backup, not the live file.** A tool holding the live file open can make the gateway wait or fail to save alarms.
+
+Only read data this way. To change it, use the console.
+
+Times are stored in **UTC**, so add your time zone offset to read them:
+```sql
+-- Alarms still open, in WIB (UTC+7)
+SELECT tag, message, state, datetime(raised_at, '+7 hours') AS raised
+FROM incidents WHERE state = 'open' ORDER BY raised_at DESC;
+
+-- Alarms per day
+SELECT date(raised_at, '+7 hours') AS day, count(*) FROM incidents GROUP BY day;
+
+-- SMS by status
+SELECT status, count(*) FROM messages GROUP BY status;
+```
+Tables are described in [PROJECT.md](../docs/PROJECT.md#4-data-model).
+
+## Troubleshooting
+
+| Symptom | Likely cause and fix |
+|---|---|
+| Console doesn't open at all | Read the end of `logs\gateway.log`. `file is not a database`: `smsgw.db` is damaged, so restore a backup. Port in use: another program has the port, so check with `netstat -ano \| findstr :8000` |
+| `database is locked` in the log | Another program has `smsgw.db` open, such as DB Browser or antivirus. Close it, and work on a copy |
+| **Alarm folder not reachable** | Wrong project folder, or a mapped drive. Use a local path |
+| Alarm feed is fine but no incidents | AVEVA has written no alarm today, or the alarm has no group (see **Incidents → Unrouted**) |
+| Message `failed` | Read the error on **Messages**. `Router not reachable`: network. `login failed`: router user or password |
+| `/healthz` returns 503 and Overview says `Searching` | The modem isn't registered, so SMS can't go out. Check the antennas and router position, then try the SIM in a phone |
+| SMS late, or stuck on `queued` with `The read operation timed out` | The router didn't answer within 15 s, usually a weak signal. The gateway retries after 30 s, 1, 2, 5 and 10 min, then marks it `failed`. Check the antennas and position |
+| The same SMS arrives twice | A send can time out on the gateway's side and still go out from the router, and then the retry sends it again. Fix the signal first |
+| SMS `sent` but not received | The router accepted it. Check the SIM's credit and the phone number |
+| Can't open the console from another PC | Check the firewall rule with `Get-NetFirewallRule -DisplayName "SMS Gateway"`, or rerun `install-service.ps1` |
+| Forgot the admin password | Stop the gateway. Open the **live** `smsgw.db` in DB Browser, run `DELETE FROM users;`, press **Write Changes** and close it. Start the gateway: `admin / admin123` is created again |
+
+## Develop (Linux or Windows)
+
+```bash
+cd gateway
+cp .env.example .env              # optional: everything can be set on the Settings page (writes config.json)
+uv sync
+uv run python run.py              # http://localhost:8000
+# creates smsgw.db here; first sign-in: admin / admin123 (change it in Settings → Account)
+uv run python -m app.cli router-status
+```
+Settings priority: environment variables > `config.json` (Settings page) > `.env`. Tables are created at startup.
+Tests use a temporary database, so they need no setup and never touch `smsgw.db`.
+
+## How alarms reach the router
+
+```
+AVEVA writes <project>\Alarm\alYYMMDD.alh ──(watcher reads new lines every 1 s)──► engine: incident + one queued SMS per phone
+   ──(sender, every 5 s)──► RUT240 REST API over HTTPS: POST /api/login → bearer token,
+                            POST /api/messages/actions/send {"data": {"number", "message", "modem": "1-1"}}
+   ──► SIM ──► operator's phone
+```
+Contacts and groups never go to the router: they live in `smsgw.db`. The gateway sends the router one request per phone number.
+Health: `GET /api/modems/status` once a minute.
+
+## Operate
+
+| Need | Where |
+|---|---|
+| Is it working? | Overview page, or `GET /healthz` (200 = OK, 503 = alarm folder, watcher, router or mobile network problem) |
+| Why didn't someone get an SMS? | Messages page: status, attempts, router error. Failed messages can be retried |
+| Received SMS | **Messages → Inbox**: live from the router's SIM. Delete one message or all of them, after a confirmation; it can't be undone |
+| Reports | **Incidents**: filter by status and date, then *Export Excel*. Each incident has a *PDF report* |
+| Logs | `logs\gateway.log` next to the exe |
+
+## Test
+
+Easiest: **Settings → Test alarm** (raise / back to normal). It runs the real flow, so the SMS is really sent.
+
+Or write fake alarm lines into the alarm folder (same format AVEVA uses; needs a writable folder, so not the read-only share):
+```bash
+uv run python -m app.cli simulate rT2 "T2 Hi Alarm DC lama"          # raise
+uv run python -m app.cli simulate rT2 "T2 Hi Alarm DC lama" normal   # back to normal
+```
+
+```bash
+uv run pytest -q     # uses a temporary database and docs/samples/*.alh
+```
+
+## Code map
+
+| File | Does |
+|---|---|
+| `app/alarm_file.py` | Detect UTF-16/UTF-8, parse the 28-field lines, read only new complete lines |
+| `app/engine.py` | Alarm → incident → queued SMS; flood summary; repeat tick |
+| `app/workers.py` | Watcher / tick / sender loops (threads), retry with backoff, health info |
+| `app/rut240.py` | Router REST client (login token, send, modem status) |
+| `app/web.py` + `templates/` | Admin pages, `/healthz` |
+| `app/reports.py` | Incidents Excel export, incident PDF report |
+| `app/db.py`, `app/models.py` | SQLite connection and locking; tables |
+| `app/cli.py` | `init-db`, `create-user`, `router-status`, `simulate` |
+| `app/aveva_project.py` | Read alarm definitions from `<project>/Database/tagl.txt` (Alarm groups → Sync) |
+| `app/settings.py` | Settings from env / `config.json` / `.env`; `save()` used by the Settings page |
+| `run.py`, `packaging/` | Entry point, PyInstaller spec, `build.bat`, Scheduled Task install/uninstall |

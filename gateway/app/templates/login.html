@@ -1,0 +1,24 @@
+{% from "_icons.html" import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · {{ settings.site_name }}</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="bare">
+<main class="auth">
+  <p class="eyebrow">SMS alarm gateway</p>
+  <h1>{{ settings.site_name }}</h1>
+  <form method="post" action="/login" class="auth-form">
+    {% if msg %}<div class="alert {{ 'error' if err else 'success' }}" role="{{ 'alert' if err else 'status' }}">{{ icon('x-circle' if err else 'check-circle') }}<div>{{ msg }}</div></div>{% endif %}
+    {% if demo_user %}<p class="note">Development: sign-in is filled in from <code>DEMO_LOGIN</code>.</p>{% endif %}
+    <label class="field"><span>Username</span><input name="username" autocomplete="username" required autofocus value="{{ demo_user }}"></label>
+    <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required value="{{ demo_password }}"></label>
+    <button class="btn btn-primary">Sign in</button>
+  </form>
+</main>
+<footer class="footer"><div class="footer-in"><span>© {{ year }} PT Cube Teknologi Indonesia. All rights reserved.</span></div></footer>
+</body>
+</html>

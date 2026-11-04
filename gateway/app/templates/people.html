@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% set title = "Contacts & groups" %}
+{% block subtitle %}<p>People who receive alarm SMS, organised into groups that rules can target.</p>{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head"><h2>Contacts</h2><span class="sub">{{ contacts|length }} people</span></div>
+    <form method="post" action="/contacts" class="card-body" style="border-bottom:1px solid var(--border)">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr auto">
+        <label class="field"><span>Name</span><input name="name" required placeholder="Full name"></label>
+        <label class="field"><span>Mobile number</span><input name="phone" type="tel" required placeholder="0812… or +62812…"></label>
+        <div><button class="btn btn-primary">{{ icon('plus') }} Add</button></div>
+      </div>
+    </form>
+    {% if contacts %}
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>Groups</th><th>Status</th><th class="num"></th></tr></thead>
+      <tbody>
+      {% for c in contacts %}
+      <tr>
+        <td><div class="row-title">{{ c.name }}</div><div class="faint">{{ c.phone }}</div></td>
+        <td>{% for g in c.groups %}<span class="chip" style="padding-right:8px">{{ g.name }}</span>{% else %}<span class="faint">none</span>{% endfor %}</td>
+        <td><form class="inline" method="post" action="/contacts/{{ c.id }}/toggle">
+          <button class="btn btn-ghost btn-sm" title="Click to {{ 'pause' if c.active else 'resume' }} SMS to {{ c.name }}">
+            <span class="badge {{ 'closed' if c.active else 'unrouted' }}">{{ 'active' if c.active else 'paused' }}</span></button></form></td>
+        <td class="actions"><form class="inline" method="post" action="/contacts/{{ c.id }}/delete" onsubmit="return confirm('Delete {{ c.name }}?')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete {{ c.name }}">{{ icon('trash') }}</button></form></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}
+    <div class="empty">{{ icon('users') }}<b>No contacts yet</b>Add the people who should receive alarm SMS.</div>
+    {% endif %}
+  </section>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>New group</h2></div>
+      <form method="post" action="/groups" class="card-body">
+        <div class="form-grid" style="grid-template-columns:1fr 1fr auto">
+          <label class="field"><span>Name</span><input name="name" required placeholder="e.g. Operators shift A"></label>
+          <label class="field"><span>Description</span><input name="description" placeholder="optional"></label>
+          <div><button class="btn btn-primary">{{ icon('plus') }} Create</button></div>
+        </div>
+      </form>
+    </section>
+    {% for g in groups %}
+    <section class="card">
+      <div class="card-head">
+        <div><h2>{{ g.name }}</h2>{% if g.description %}<div class="sub">{{ g.description }}</div>{% endif %}</div>
+        <form method="post" action="/groups/{{ g.id }}/delete" onsubmit="return confirm('Delete group {{ g.name }}? Rules lose this group.')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete group {{ g.name }}">{{ icon('trash') }}</button></form>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom:12px">
+          {% for c in g.members %}
+          <span class="chip">{{ c.name }}{% if not c.active %} <span class="faint">(paused)</span>{% endif %}
+            <form method="post" action="/groups/{{ g.id }}/members/{{ c.id }}/delete"><button aria-label="Remove {{ c.name }} from {{ g.name }}">×</button></form></span>
+          {% else %}<span class="faint">No members yet</span>{% endfor %}
+        </div>
+        {% set others = contacts|reject('in', g.members)|list %}
+        {% if others %}
+        <form method="post" action="/groups/{{ g.id }}/members" style="display:flex;gap:8px">
+          <label class="sr-only" for="add-{{ g.id }}">Add member to {{ g.name }}</label>
+          <select id="add-{{ g.id }}" name="contact_id" required>{% for c in others %}<option value="{{ c.id }}">{{ c.name }} · {{ c.phone }}</option>{% endfor %}</select>
+          <button class="btn btn-secondary">Add</button>
+        </form>
+        {% endif %}
+      </div>
+    </section>
+    {% else %}
+    <div class="card"><div class="empty">{{ icon('users') }}<b>No groups yet</b>Create a group, add contacts, then point a rule at it.</div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

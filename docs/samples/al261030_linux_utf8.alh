@@ -1,0 +1,860 @@
+﻿Alarm Summary
+
+005|30/10/2026|13:34:44.656|rT2|T2 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|2:0:0:2|substate||
+005|30/10/2026|13:34:44.658|rH2|H2 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|3:0:0:2|substate||
+005|30/10/2026|13:34:44.661|rT6|T6 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|10:0:0:2|substate||
+005|30/10/2026|13:34:44.663|rH6|H6 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|11:0:0:2|substate||
+005|30/10/2026|13:34:44.665|rT9|T9 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|16:0:0:2|substate||
+005|30/10/2026|13:34:44.667|rH9|H9 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|17:0:0:2|substate||
+005|30/10/2026|13:34:44.669|rT11|T11 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|20:0:0:2|substate||
+005|30/10/2026|13:34:44.671|rH11|H11 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|21:0:0:2|substate||
+005|30/10/2026|13:34:44.673|rT13|T13 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|24:0:0:2|substate||
+005|30/10/2026|13:34:44.675|rH13|H13 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|25:0:0:2|substate||
+005|30/10/2026|13:34:44.677|rT14|T14 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|26:0:0:2|substate||
+005|30/10/2026|13:34:44.679|rH14|H14 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|27:0:0:2|substate||
+005|30/10/2026|13:34:44.711|bPAC3ComAlr|PAC 2.1.2 compressors are OFF DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|101:0:0:2|substate||
+005|30/10/2026|13:34:44.712|bPAC5ComAlr|PAC 2.1.5 compressors are OFF DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|102:0:0:2|substate||
+005|30/10/2026|13:34:44.714|bPAC6ComAlr|PAC 2.1.6 compressors are OFF DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|103:0:0:2|substate||
+005|30/10/2026|13:34:44.733|bVes1Alr|Vesda 1 Fire Alarm DC lama|1|1|1.000000|1|0|a|2|1|          |            |          |            |support| |support| |1.000000|-420|0|140:0:0:1|substate||
+005|30/10/2026|13:34:44.734|bVes2Tro|Vesda 2 Faulty DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|141:0:0:2|substate||
+005|30/10/2026|13:34:44.736|bVes2Alr|Vesda 2 Fire Alarm DC lama|1|1|1.000000|1|0|a|2|1|          |            |          |            |support| |support| |1.000000|-420|0|142:0:0:1|substate||
+005|30/10/2026|13:34:44.737|bVes3Tro|Vesda 3 Faulty DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|143:0:0:2|substate||
+005|30/10/2026|13:34:44.738|bVes3Alr|Vesda 3 Fire Alarm DC lama|1|1|1.000000|1|0|a|2|1|          |            |          |            |support| |support| |1.000000|-420|0|144:0:0:1|substate||
+005|30/10/2026|13:34:44.747|rSoco5BI1|MDP A - 5B l1 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|196:0:0:2|substate||
+005|30/10/2026|13:34:44.748|rSoco5BI2|MDP A - 5B l2 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|197:0:0:2|substate||
+005|30/10/2026|13:34:44.749|rSoco5BI3|MDP A - 5B l3 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|198:0:0:2|substate||
+005|30/10/2026|13:34:44.753|rSocoB1AI1|MDP B - 1A l1 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|218:0:0:2|substate||
+005|30/10/2026|13:34:44.754|rSocoB1AI2|MDP B - 1A l2 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|219:0:0:2|substate||
+005|30/10/2026|13:34:44.755|rSocoB1AI3|MDP B - 1A l3 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|220:0:0:2|substate||
+005|30/10/2026|13:34:44.759|rSocoB2AI1|MDP B - 2A l1 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|224:0:0:2|substate||
+005|30/10/2026|13:34:44.760|rSocoB2AI2|MDP B - 2A l2 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|225:0:0:2|substate||
+005|30/10/2026|13:34:44.761|rSocoB2AI3|MDP B - 2A l3 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|226:0:0:2|substate||
+005|30/10/2026|13:34:44.771|rT15|T15 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|314:0:0:2|substate||
+005|30/10/2026|13:34:44.773|rH15|H15 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|315:0:0:2|substate||
+005|30/10/2026|13:34:44.775|rT16|T16 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|316:0:0:2|substate||
+005|30/10/2026|13:34:44.777|rH16|H16 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|317:0:0:2|substate||
+005|30/10/2026|13:34:44.779|rT17|T17 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|318:0:0:2|substate||
+005|30/10/2026|13:34:44.781|rH17|H17 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|319:0:0:2|substate||
+005|30/10/2026|13:34:44.783|rT19|T19 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|324:0:0:2|substate||
+005|30/10/2026|13:34:44.785|rH19|H19 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|325:0:0:2|substate||
+005|30/10/2026|13:34:44.786|raf1|Air Flow 1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|326:0:0:2|substate||
+005|30/10/2026|13:34:44.787|raf2|Air Flow 2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|327:0:0:2|substate||
+005|30/10/2026|13:34:44.788|raf3|Air Flow 3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|328:0:0:2|substate||
+005|30/10/2026|13:34:44.789|raf4|Air Flow 4 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|329:0:0:2|substate||
+005|30/10/2026|13:34:44.790|raf5|Air Flow 5 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|330:0:0:2|substate||
+005|30/10/2026|13:34:44.792|bedoor1|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|338:0:0:2|substate||
+005|30/10/2026|13:34:44.793|bedoor2|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|339:0:0:2|substate||
+005|30/10/2026|13:34:44.795|bedoor3|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|340:0:0:2|substate||
+005|30/10/2026|13:34:44.796|bedoor4|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|341:0:0:2|substate||
+005|30/10/2026|13:34:44.797|bedoor5|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|342:0:0:2|substate||
+005|30/10/2026|13:34:44.798|bedoor6|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|343:0:0:2|substate||
+005|30/10/2026|13:34:44.802|rNH1|N01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|357:0:0:2|substate||
+005|30/10/2026|13:34:44.804|rNT1|N01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|358:0:0:2|substate||
+005|30/10/2026|13:34:44.806|rNH2|N02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|359:0:0:2|substate||
+005|30/10/2026|13:34:44.808|rNT2|N02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|360:0:0:2|substate||
+005|30/10/2026|13:34:44.810|rNH3|D03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|361:0:0:2|substate||
+005|30/10/2026|13:34:44.812|rNT3|D03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|362:0:0:2|substate||
+005|30/10/2026|13:34:44.814|rNH4|D04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|363:0:0:2|substate||
+005|30/10/2026|13:34:44.816|rNT4|D04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|364:0:0:2|substate||
+005|30/10/2026|13:34:44.818|rNH5|D05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|365:0:0:2|substate||
+005|30/10/2026|13:34:44.820|rNT5|D05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|366:0:0:2|substate||
+005|30/10/2026|13:34:44.822|rNH6|D06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|367:0:0:2|substate||
+005|30/10/2026|13:34:44.824|rNT6|D06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|368:0:0:2|substate||
+005|30/10/2026|13:34:44.826|rNH7|C08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|369:0:0:2|substate||
+005|30/10/2026|13:34:44.828|rNT7|C08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|370:0:0:2|substate||
+005|30/10/2026|13:34:44.829|rNH8|C09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|371:0:0:2|substate||
+005|30/10/2026|13:34:44.831|rNT8|C09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|372:0:0:2|substate||
+005|30/10/2026|13:34:44.833|rNH9|C10 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|373:0:0:2|substate||
+005|30/10/2026|13:34:44.835|rNT9|C10 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|374:0:0:2|substate||
+005|30/10/2026|13:34:44.837|rNH10|C11 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|375:0:0:2|substate||
+005|30/10/2026|13:34:44.839|rNT10|C11 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|376:0:0:2|substate||
+005|30/10/2026|13:34:44.841|rNH11|C12 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|377:0:0:2|substate||
+005|30/10/2026|13:34:44.843|rNT11|C12 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|378:0:0:2|substate||
+005|30/10/2026|13:34:44.845|rNH12|C13 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|379:0:0:2|substate||
+005|30/10/2026|13:34:44.847|rNT12|C13 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|380:0:0:2|substate||
+005|30/10/2026|13:34:44.849|rNH13|C05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|381:0:0:2|substate||
+005|30/10/2026|13:34:44.851|rNT13|C05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|382:0:0:2|substate||
+005|30/10/2026|13:34:44.853|rNH14|C06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|383:0:0:2|substate||
+005|30/10/2026|13:34:44.855|rNT14|C06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|384:0:0:2|substate||
+005|30/10/2026|13:34:44.857|rNH15|C14 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|385:0:0:2|substate||
+005|30/10/2026|13:34:44.859|rNT15|C14 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|386:0:0:2|substate||
+005|30/10/2026|13:34:44.861|rNH16|C16 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|387:0:0:2|substate||
+005|30/10/2026|13:34:44.863|rNT16|C16 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|388:0:0:2|substate||
+005|30/10/2026|13:34:44.865|rNH17|C17 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|389:0:0:2|substate||
+005|30/10/2026|13:34:44.866|rNT17|C17 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|390:0:0:2|substate||
+005|30/10/2026|13:34:44.868|rNH18|C18 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|391:0:0:2|substate||
+005|30/10/2026|13:34:44.870|rNT18|C18 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|392:0:0:2|substate||
+005|30/10/2026|13:34:44.872|bNUPS1|UPS 1 Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|394:0:0:2|substate||
+005|30/10/2026|13:34:44.873|bNUPS2|UPS 2 Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|395:0:0:2|substate||
+005|30/10/2026|13:34:44.874|bNFire1|FSS General Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|396:0:0:2|substate||
+005|30/10/2026|13:34:44.876|bNDoor1|Server Room 1 Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|397:0:0:2|substate||
+005|30/10/2026|13:34:44.877|bNDoor2|Server Room 2 Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|398:0:0:2|substate||
+005|30/10/2026|13:34:44.878|bNDoor3|Network Room Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|399:0:0:2|substate||
+005|30/10/2026|13:34:44.879|bNDoor4|Meet Me Room Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|400:0:0:2|substate||
+005|30/10/2026|13:34:44.880|bNDoor5|Power Room A Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|401:0:0:2|substate||
+005|30/10/2026|13:34:44.881|bNDoor6|PAC Room A Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|402:0:0:2|substate||
+005|30/10/2026|13:34:44.882|bNDoor8|PAC Room B Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|403:0:0:2|substate||
+005|30/10/2026|13:34:44.883|bNDoor9|Corridor Service Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|404:0:0:2|substate||
+005|30/10/2026|13:34:44.884|bNDoor10|Lobby Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|405:0:0:2|substate||
+005|30/10/2026|13:34:44.885|bNDoor11|Emergency Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|406:0:0:2|substate||
+005|30/10/2026|13:34:44.886|bNDoor7|Power Room B Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|407:0:0:2|substate||
+005|30/10/2026|13:34:44.892|iNPAC1Fan|PAC 2.3 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|415:0:0:2|substate||
+005|30/10/2026|13:34:44.896|iNPAC2Fan|PAC 2.1 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|422:0:0:2|substate||
+005|30/10/2026|13:34:44.902|iNPAC3Fan|PAC 1.1 Standby. Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|431:0:0:2|substate||
+005|30/10/2026|13:34:44.908|iNPAC4Fan|PAC 1.2 Standby Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|439:0:0:2|substate||
+005|30/10/2026|13:34:44.913|iNPAC5Fan|PAC 2.4 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|447:0:0:2|substate||
+005|30/10/2026|13:34:44.919|iNPAC6Fan|PAC 2.2 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|455:0:0:2|substate||
+005|30/10/2026|13:34:44.921|rNCur1i1|5B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|457:0:0:2|substate||
+005|30/10/2026|13:34:44.922|rnCur1i2|5B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|458:0:0:2|substate||
+005|30/10/2026|13:34:44.923|rncur1i3|5B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|459:0:0:2|substate||
+005|30/10/2026|13:34:44.924|rncur2i1|1B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|460:0:0:2|substate||
+005|30/10/2026|13:34:44.925|rncur2i2|1B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|461:0:0:2|substate||
+005|30/10/2026|13:34:44.926|rncur2i3|1B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|462:0:0:2|substate||
+005|30/10/2026|13:34:44.927|rncur3i1|MDB PAC A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|463:0:0:2|substate||
+005|30/10/2026|13:34:44.928|rncur3i2|MDB PAC A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|464:0:0:2|substate||
+005|30/10/2026|13:34:44.929|rncur3i3|MDB PAC A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|465:0:0:2|substate||
+005|30/10/2026|13:34:44.931|rncur4i1|2B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|466:0:0:2|substate||
+005|30/10/2026|13:34:44.932|rncur4i2|2B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|467:0:0:2|substate||
+005|30/10/2026|13:34:44.933|rncur4i3|2B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|468:0:0:2|substate||
+005|30/10/2026|13:34:44.934|rncur5i1|MDB PAC B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|469:0:0:2|substate||
+005|30/10/2026|13:34:44.935|rncur5i2|MDB PAC B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|470:0:0:2|substate||
+005|30/10/2026|13:34:44.936|rncur5i3|MDB PAC B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|471:0:0:2|substate||
+005|30/10/2026|13:34:44.937|rncur6i1|UDB DC B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|472:0:0:2|substate||
+005|30/10/2026|13:34:44.938|rncur6i2|UDB DC B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|473:0:0:2|substate||
+005|30/10/2026|13:34:44.939|rncur6i3|UDB DC B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|474:0:0:2|substate||
+005|30/10/2026|13:34:44.940|rncur7i1|UDB DC A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|475:0:0:2|substate||
+005|30/10/2026|13:34:44.941|rncur7i2|UDB DC A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|476:0:0:2|substate||
+005|30/10/2026|13:34:44.942|rncur7i3|UDB DC A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|477:0:0:2|substate||
+005|30/10/2026|13:34:44.943|rncur8i1|5A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|478:0:0:2|substate||
+005|30/10/2026|13:34:44.944|rncur8i2|5A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|479:0:0:2|substate||
+005|30/10/2026|13:34:44.946|rncur8i3|5A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|480:0:0:2|substate||
+005|30/10/2026|13:34:44.947|rncur9i1|MDB A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|481:0:0:2|substate||
+005|30/10/2026|13:34:44.948|rncur9i2|MDB A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|482:0:0:2|substate||
+005|30/10/2026|13:34:44.949|rncur9i3|MDB A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|483:0:0:2|substate||
+005|30/10/2026|13:34:44.950|rncur10i1|2A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|484:0:0:2|substate||
+005|30/10/2026|13:34:44.951|rncur10i2|2A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|485:0:0:2|substate||
+005|30/10/2026|13:34:44.952|rncur10i3|2A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|486:0:0:2|substate||
+005|30/10/2026|13:34:44.953|rncur11i1|1A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|487:0:0:2|substate||
+005|30/10/2026|13:34:44.954|rncur11i2|1A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|488:0:0:2|substate||
+005|30/10/2026|13:34:44.955|rncur11i3|1A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|489:0:0:2|substate||
+005|30/10/2026|13:34:44.956|rncur12i1|MDB B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|490:0:0:2|substate||
+005|30/10/2026|13:34:44.957|rncur12i2|MDB B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|491:0:0:2|substate||
+005|30/10/2026|13:34:44.958|rncur12i3|MDB B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|492:0:0:2|substate||
+005|30/10/2026|13:34:44.959|rncur13i1|MDP DC A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|493:0:0:2|substate||
+005|30/10/2026|13:34:44.960|rncur13i2|MDP DC A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|494:0:0:2|substate||
+005|30/10/2026|13:34:44.962|rncur13i3|MDP DC A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|495:0:0:2|substate||
+005|30/10/2026|13:34:44.963|rncur14i1|MDP DC B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|496:0:0:2|substate||
+005|30/10/2026|13:34:44.964|rncur14i2|MDP DC B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|497:0:0:2|substate||
+005|30/10/2026|13:34:44.965|rncur14i3|MDP DC B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|498:0:0:2|substate||
+005|30/10/2026|13:34:44.967|rNH19|C07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|595:0:0:2|substate||
+005|30/10/2026|13:34:44.969|rNT19|C07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|596:0:0:2|substate||
+005|30/10/2026|13:34:44.971|rNH20|C15 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|597:0:0:2|substate||
+005|30/10/2026|13:34:44.972|rNT20|C15 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|598:0:0:2|substate||
+005|30/10/2026|13:34:44.974|rNH21|D07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|599:0:0:2|substate||
+005|30/10/2026|13:34:44.976|rNT21|D07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|600:0:0:2|substate||
+005|30/10/2026|13:34:44.978|rNH22|D06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|601:0:0:2|substate||
+005|30/10/2026|13:34:44.980|rNT22|D06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|602:0:0:2|substate||
+005|30/10/2026|13:34:44.982|rNH23|D08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|603:0:0:2|substate||
+005|30/10/2026|13:34:44.984|rNT23|D08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|604:0:0:2|substate||
+005|30/10/2026|13:34:44.986|rNH24|D09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|605:0:0:2|substate||
+005|30/10/2026|13:34:44.988|rNT24|D09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|606:0:0:2|substate||
+005|30/10/2026|13:34:44.990|rNH25|D10 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|607:0:0:2|substate||
+005|30/10/2026|13:34:44.992|rNT25|D10 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|608:0:0:2|substate||
+005|30/10/2026|13:34:44.993|rNH26|D11 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|609:0:0:2|substate||
+005|30/10/2026|13:34:44.995|rNT26|D11 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|610:0:0:2|substate||
+005|30/10/2026|13:34:44.997|rNH27|D12 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|611:0:0:2|substate||
+005|30/10/2026|13:34:44.999|rNT27|D12 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|612:0:0:2|substate||
+005|30/10/2026|13:34:45.001|rNH28|D13 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|613:0:0:2|substate||
+005|30/10/2026|13:34:45.003|rNT28|D13 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|614:0:0:2|substate||
+005|30/10/2026|13:34:45.005|rNH29|D14 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|615:0:0:2|substate||
+005|30/10/2026|13:34:45.007|rNT29|D14 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|616:0:0:2|substate||
+005|30/10/2026|13:34:45.008|rNH30|D15 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|617:0:0:2|substate||
+005|30/10/2026|13:34:45.010|rNT30|D15 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|618:0:0:2|substate||
+005|30/10/2026|13:34:45.012|rNH31|D16 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|619:0:0:2|substate||
+005|30/10/2026|13:34:45.014|rNT31|D16 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|620:0:0:2|substate||
+005|30/10/2026|13:34:45.016|rNH32|D17 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|621:0:0:2|substate||
+005|30/10/2026|13:34:45.018|rNT32|D17 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|622:0:0:2|substate||
+005|30/10/2026|13:34:45.020|rNH33|D18 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|623:0:0:2|substate||
+005|30/10/2026|13:34:45.021|rNT33|D18 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|624:0:0:2|substate||
+005|30/10/2026|13:34:45.023|rNH34|C01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|657:0:0:2|substate||
+005|30/10/2026|13:34:45.025|rNT34|C01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|658:0:0:2|substate||
+005|30/10/2026|13:34:45.027|rNH35|C02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|659:0:0:2|substate||
+005|30/10/2026|13:34:45.029|rNT35|C02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|660:0:0:2|substate||
+005|30/10/2026|13:34:45.031|rNH36|C03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|661:0:0:2|substate||
+005|30/10/2026|13:34:45.033|rNT36|C03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|662:0:0:2|substate||
+005|30/10/2026|13:34:45.035|rNH37|C04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|663:0:0:2|substate||
+005|30/10/2026|13:34:45.037|rNT37|C04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|664:0:0:2|substate||
+005|30/10/2026|13:34:45.039|rNH38|D01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|665:0:0:2|substate||
+005|30/10/2026|13:34:45.040|rNT38|D01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|666:0:0:2|substate||
+005|30/10/2026|13:34:45.042|rNH39|D02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|667:0:0:2|substate||
+005|30/10/2026|13:34:45.044|rNT39|D02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|668:0:0:2|substate||
+005|30/10/2026|13:34:45.046|rNH40|D03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|669:0:0:2|substate||
+005|30/10/2026|13:34:45.048|rNT40|D03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|670:0:0:2|substate||
+005|30/10/2026|13:34:45.050|rNH41|D04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|671:0:0:2|substate||
+005|30/10/2026|13:34:45.052|rNT41|D04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|672:0:0:2|substate||
+005|30/10/2026|13:34:45.053|rNH42|D05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|673:0:0:2|substate||
+005|30/10/2026|13:34:45.055|rNT42|D05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|674:0:0:2|substate||
+005|30/10/2026|13:34:45.057|rnH43|N07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|675:0:0:2|substate||
+005|30/10/2026|13:34:45.059|rnT43|N07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|676:0:0:2|substate||
+005|30/10/2026|13:34:45.061|rnH44|N08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|677:0:0:2|substate||
+005|30/10/2026|13:34:45.063|rnT44|N08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|678:0:0:2|substate||
+005|30/10/2026|13:34:45.065|rNH45|N09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|679:0:0:2|substate||
+005|30/10/2026|13:34:45.066|rnT45|N09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|680:0:0:2|substate||
+005|30/10/2026|13:34:45.068|bnVes1Tro|Vesda Staging Faulty DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|682:0:0:2|substate||
+005|30/10/2026|13:34:45.069|bnVes2Alr|Vesda PAC A Fire Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|683:0:0:2|substate||
+005|30/10/2026|13:34:45.070|bnVes2Tro|Vesda PAC A Faulty DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|684:0:0:2|substate||
+005|30/10/2026|13:34:45.072|bnVes3Tro|Vesda Corridor Faulty DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|686:0:0:2|substate||
+005|30/10/2026|13:34:45.073|inPAC7Fan|PAC 2.6 Fan OFF DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|689:0:0:2|substate||
+005|30/10/2026|13:34:45.074|inPAC8Fan|PAC 2.5 Fan OFF DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|693:0:0:2|substate||
+005|30/10/2026|13:34:45.075|bnUPS1running|UPS A1 On Battery DC Baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|695:0:0:2|substate||
+005|30/10/2026|13:34:45.078|bnUPS2running|UPS A2 On Battery DC Baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|704:0:0:2|substate||
+005|30/10/2026|13:34:45.081|RNh46|M01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|713:0:0:2|substate||
+005|30/10/2026|13:34:45.083|rNt46|M01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|714:0:0:2|substate||
+005|30/10/2026|13:34:45.085|rNh47|M02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|715:0:0:2|substate||
+005|30/10/2026|13:34:45.087|rNt47|M02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|716:0:0:2|substate||
+005|30/10/2026|13:34:45.089|rNh48|M03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|717:0:0:2|substate||
+005|30/10/2026|13:34:45.091|rNT48|M03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|718:0:0:2|substate||
+005|30/10/2026|13:34:45.092|rNh49|M04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|719:0:0:2|substate||
+005|30/10/2026|13:34:45.094|rNt49|M04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|720:0:0:2|substate||
+005|30/10/2026|13:34:45.096|rNtb01|B01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|721:0:0:2|substate||
+005|30/10/2026|13:34:45.098|rNtb02|B02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|722:0:0:2|substate||
+005|30/10/2026|13:34:45.100|rNtb03|B03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|723:0:0:2|substate||
+005|30/10/2026|13:34:45.102|rNtb04|B04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|724:0:0:2|substate||
+005|30/10/2026|13:34:45.103|rNtb05|B05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|725:0:0:2|substate||
+005|30/10/2026|13:34:45.105|rNtb06|B06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|726:0:0:2|substate||
+005|30/10/2026|13:34:45.107|rNtb07|B07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|727:0:0:2|substate||
+005|30/10/2026|13:34:45.109|rNtb08|B08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|728:0:0:2|substate||
+005|30/10/2026|13:34:45.111|rNtb09|B09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|729:0:0:2|substate||
+005|30/10/2026|13:34:45.113|rNtb10|B10 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|730:0:0:2|substate||
+005|30/10/2026|13:34:45.114|rNtb11|B11 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|731:0:0:2|substate||
+005|30/10/2026|13:34:45.116|rNtb12|B12 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|732:0:0:2|substate||
+005|30/10/2026|13:34:45.118|rNtb13|B13 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|733:0:0:2|substate||
+005|30/10/2026|13:34:45.120|rNtb14|B14 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|734:0:0:2|substate||
+005|30/10/2026|13:34:45.122|rNtb15|B15 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|735:0:0:2|substate||
+005|30/10/2026|13:34:45.123|rNtb16|B16 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|736:0:0:2|substate||
+005|30/10/2026|13:34:45.125|rNtb17|B17 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|737:0:0:2|substate||
+005|30/10/2026|13:34:45.127|rNhb01|B01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|738:0:0:2|substate||
+005|30/10/2026|13:34:45.129|rNhb02|B02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|739:0:0:2|substate||
+005|30/10/2026|13:34:45.131|rNhb03|B03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|740:0:0:2|substate||
+005|30/10/2026|13:34:45.133|rNhb04|B04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|741:0:0:2|substate||
+005|30/10/2026|13:34:45.134|rNhb05|B05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|742:0:0:2|substate||
+005|30/10/2026|13:34:45.136|rNhb06|B06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|743:0:0:2|substate||
+005|30/10/2026|13:34:45.138|rNhb07|B07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|744:0:0:2|substate||
+005|30/10/2026|13:34:45.140|rNhb08|B08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|745:0:0:2|substate||
+005|30/10/2026|13:34:45.142|rNhb09|B09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|746:0:0:2|substate||
+005|30/10/2026|13:34:45.144|rNhb10|B10 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|747:0:0:2|substate||
+005|30/10/2026|13:34:45.146|rNhb11|B11 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|748:0:0:2|substate||
+005|30/10/2026|13:34:45.147|rNhb12|B12 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|749:0:0:2|substate||
+005|30/10/2026|13:34:45.149|rNhb13|B13 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|750:0:0:2|substate||
+005|30/10/2026|13:34:45.151|rNhb14|B14 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|751:0:0:2|substate||
+005|30/10/2026|13:34:45.153|rNhb15|B15 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|752:0:0:2|substate||
+005|30/10/2026|13:34:45.155|rNhb16|B16 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|753:0:0:2|substate||
+005|30/10/2026|13:34:45.156|rNhb17|B17 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|754:0:0:2|substate||
+005|30/10/2026|13:34:45.157|rNCur15i1|4A i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|755:0:0:2|substate||
+005|30/10/2026|13:34:45.158|rNCur15i2|4A i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|756:0:0:2|substate||
+005|30/10/2026|13:34:45.159|rNCur15i3|4A i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|757:0:0:2|substate||
+005|30/10/2026|13:34:45.160|rNCur16i1|5A i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|758:0:0:2|substate||
+005|30/10/2026|13:34:45.161|rNCur16i2|5A i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|759:0:0:2|substate||
+005|30/10/2026|13:34:45.162|rNCur16i3|5A i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|760:0:0:2|substate||
+005|30/10/2026|13:34:45.163|rNCur17i1|4B i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|761:0:0:2|substate||
+005|30/10/2026|13:34:45.165|rncur17i2|4B i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|762:0:0:2|substate||
+005|30/10/2026|13:34:45.166|rNCur17i3|4B i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|763:0:0:2|substate||
+005|30/10/2026|13:34:45.167|rNCur18i1|5B i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|764:0:0:2|substate||
+005|30/10/2026|13:34:45.168|rNCur18i2|5B i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|765:0:0:2|substate||
+005|30/10/2026|13:34:45.169|rNCur18i3|5B i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|766:0:0:2|substate||
+005|30/10/2026|13:34:45.170|rnV1|Panel 3B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|771:0:0:2|substate||
+005|30/10/2026|13:34:45.171|rnV2|Panel 1B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|772:0:0:2|substate||
+005|30/10/2026|13:34:45.172|rnV3|Panel MDB PAC A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|773:0:0:2|substate||
+005|30/10/2026|13:34:45.173|rnV4|Panel 2B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|774:0:0:2|substate||
+005|30/10/2026|13:34:45.174|rnV5|Panel MDB PAC B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|775:0:0:2|substate||
+005|30/10/2026|13:34:45.175|rnV6|Panel UDB DC B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|776:0:0:2|substate||
+005|30/10/2026|13:34:45.176|rnV7|Panel UDB DC A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|777:0:0:2|substate||
+005|30/10/2026|13:34:45.177|rnV8|Panel 3A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|778:0:0:2|substate||
+005|30/10/2026|13:34:45.178|rnV9|Panel MDB A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|779:0:0:2|substate||
+005|30/10/2026|13:34:45.179|rnV10|Panel 2A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|780:0:0:2|substate||
+005|30/10/2026|13:34:45.180|rnV11|Panel 1A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|781:0:0:2|substate||
+005|30/10/2026|13:34:45.181|rnV12|Panel MDB B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|782:0:0:2|substate||
+005|30/10/2026|13:34:45.182|rnV13|Panel MDP DC A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|783:0:0:2|substate||
+005|30/10/2026|13:34:45.183|rnV14|Panel MDP DC B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|784:0:0:2|substate||
+005|30/10/2026|13:34:45.184|rnV15|Panel PDU 4A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|785:0:0:2|substate||
+005|30/10/2026|13:34:45.185|rnV16|Panel PDU 5A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|786:0:0:2|substate||
+005|30/10/2026|13:34:45.186|rnV17|Panel PDU 4B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|787:0:0:2|substate||
+005|30/10/2026|13:34:45.187|rnV18|Panel PDU 5B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|788:0:0:2|substate||
+005|30/10/2026|13:34:44.792|bedoor1|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:34:45.648|          |            |support| |support| |0.000000|-420|0|338:0:0:2|substate||
+005|30/10/2026|13:34:44.793|bedoor2|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:34:45.648|          |            |support| |support| |0.000000|-420|0|339:0:0:2|substate||
+005|30/10/2026|13:34:44.795|bedoor3|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:34:45.648|          |            |support| |support| |0.000000|-420|0|340:0:0:2|substate||
+005|30/10/2026|13:34:44.796|bedoor4|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:34:45.648|          |            |support| |support| |0.000000|-420|0|341:0:0:2|substate||
+005|30/10/2026|13:34:44.797|bedoor5|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:34:45.648|          |            |support| |support| |0.000000|-420|0|342:0:0:2|substate||
+005|30/10/2026|13:34:44.798|bedoor6|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:34:45.649|          |            |support| |support| |0.000000|-420|0|343:0:0:2|substate||
+005|30/10/2026|13:38:49.076|rT2|T2 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|2:0:0:2|substate||
+005|30/10/2026|13:38:49.079|rH2|H2 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|3:0:0:2|substate||
+005|30/10/2026|13:38:49.081|rT6|T6 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|10:0:0:2|substate||
+005|30/10/2026|13:38:49.083|rH6|H6 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|11:0:0:2|substate||
+005|30/10/2026|13:38:49.085|rT9|T9 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|16:0:0:2|substate||
+005|30/10/2026|13:38:49.087|rH9|H9 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|17:0:0:2|substate||
+005|30/10/2026|13:38:49.089|rT11|T11 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|20:0:0:2|substate||
+005|30/10/2026|13:38:49.091|rH11|H11 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|21:0:0:2|substate||
+005|30/10/2026|13:38:49.093|rT13|T13 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|24:0:0:2|substate||
+005|30/10/2026|13:38:49.095|rH13|H13 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|25:0:0:2|substate||
+005|30/10/2026|13:38:49.097|rT14|T14 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|26:0:0:2|substate||
+005|30/10/2026|13:38:49.099|rH14|H14 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|27:0:0:2|substate||
+005|30/10/2026|13:38:49.131|bPAC3ComAlr|PAC 2.1.2 compressors are OFF DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|101:0:0:2|substate||
+005|30/10/2026|13:38:49.133|bPAC5ComAlr|PAC 2.1.5 compressors are OFF DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|102:0:0:2|substate||
+005|30/10/2026|13:38:49.134|bPAC6ComAlr|PAC 2.1.6 compressors are OFF DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|103:0:0:2|substate||
+005|30/10/2026|13:38:49.153|bVes1Alr|Vesda 1 Fire Alarm DC lama|1|1|1.000000|1|0|a|2|1|          |            |          |            |support| |support| |1.000000|-420|0|140:0:0:1|substate||
+005|30/10/2026|13:38:49.155|bVes2Tro|Vesda 2 Faulty DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|141:0:0:2|substate||
+005|30/10/2026|13:38:49.156|bVes2Alr|Vesda 2 Fire Alarm DC lama|1|1|1.000000|1|0|a|2|1|          |            |          |            |support| |support| |1.000000|-420|0|142:0:0:1|substate||
+005|30/10/2026|13:38:49.157|bVes3Tro|Vesda 3 Faulty DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|143:0:0:2|substate||
+005|30/10/2026|13:38:49.158|bVes3Alr|Vesda 3 Fire Alarm DC lama|1|1|1.000000|1|0|a|2|1|          |            |          |            |support| |support| |1.000000|-420|0|144:0:0:1|substate||
+005|30/10/2026|13:38:49.167|rSoco5BI1|MDP A - 5B l1 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|196:0:0:2|substate||
+005|30/10/2026|13:38:49.168|rSoco5BI2|MDP A - 5B l2 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|197:0:0:2|substate||
+005|30/10/2026|13:38:49.169|rSoco5BI3|MDP A - 5B l3 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|198:0:0:2|substate||
+005|30/10/2026|13:38:49.173|rSocoB1AI1|MDP B - 1A l1 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|218:0:0:2|substate||
+005|30/10/2026|13:38:49.174|rSocoB1AI2|MDP B - 1A l2 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|219:0:0:2|substate||
+005|30/10/2026|13:38:49.175|rSocoB1AI3|MDP B - 1A l3 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|220:0:0:2|substate||
+005|30/10/2026|13:38:49.179|rSocoB2AI1|MDP B - 2A l1 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|224:0:0:2|substate||
+005|30/10/2026|13:38:49.180|rSocoB2AI2|MDP B - 2A l2 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|225:0:0:2|substate||
+005|30/10/2026|13:38:49.182|rSocoB2AI3|MDP B - 2A l3 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|226:0:0:2|substate||
+005|30/10/2026|13:38:49.192|rT15|T15 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|314:0:0:2|substate||
+005|30/10/2026|13:38:49.194|rH15|H15 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|315:0:0:2|substate||
+005|30/10/2026|13:38:49.196|rT16|T16 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|316:0:0:2|substate||
+005|30/10/2026|13:38:49.198|rH16|H16 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|317:0:0:2|substate||
+005|30/10/2026|13:38:49.200|rT17|T17 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|318:0:0:2|substate||
+005|30/10/2026|13:38:49.202|rH17|H17 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|319:0:0:2|substate||
+005|30/10/2026|13:38:49.204|rT19|T19 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|324:0:0:2|substate||
+005|30/10/2026|13:38:49.206|rH19|H19 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|325:0:0:2|substate||
+005|30/10/2026|13:38:49.207|raf1|Air Flow 1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|326:0:0:2|substate||
+005|30/10/2026|13:38:49.208|raf2|Air Flow 2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|327:0:0:2|substate||
+005|30/10/2026|13:38:49.209|raf3|Air Flow 3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|328:0:0:2|substate||
+005|30/10/2026|13:38:49.210|raf4|Air Flow 4 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|329:0:0:2|substate||
+005|30/10/2026|13:38:49.211|raf5|Air Flow 5 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|330:0:0:2|substate||
+005|30/10/2026|13:38:49.213|bedoor1|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|338:0:0:2|substate||
+005|30/10/2026|13:38:49.214|bedoor2|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|339:0:0:2|substate||
+005|30/10/2026|13:38:49.215|bedoor3|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|340:0:0:2|substate||
+005|30/10/2026|13:38:49.217|bedoor4|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|341:0:0:2|substate||
+005|30/10/2026|13:38:49.218|bedoor5|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|342:0:0:2|substate||
+005|30/10/2026|13:38:49.219|bedoor6|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|343:0:0:2|substate||
+005|30/10/2026|13:38:49.222|rNH1|N01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|357:0:0:2|substate||
+005|30/10/2026|13:38:49.224|rNT1|N01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|358:0:0:2|substate||
+005|30/10/2026|13:38:49.226|rNH2|N02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|359:0:0:2|substate||
+005|30/10/2026|13:38:49.228|rNT2|N02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|360:0:0:2|substate||
+005|30/10/2026|13:38:49.230|rNH3|D03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|361:0:0:2|substate||
+005|30/10/2026|13:38:49.232|rNT3|D03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|362:0:0:2|substate||
+005|30/10/2026|13:38:49.234|rNH4|D04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|363:0:0:2|substate||
+005|30/10/2026|13:38:49.236|rNT4|D04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|364:0:0:2|substate||
+005|30/10/2026|13:38:49.238|rNH5|D05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|365:0:0:2|substate||
+005|30/10/2026|13:38:49.240|rNT5|D05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|366:0:0:2|substate||
+005|30/10/2026|13:38:49.242|rNH6|D06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|367:0:0:2|substate||
+005|30/10/2026|13:38:49.244|rNT6|D06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|368:0:0:2|substate||
+005|30/10/2026|13:38:49.246|rNH7|C08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|369:0:0:2|substate||
+005|30/10/2026|13:38:49.248|rNT7|C08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|370:0:0:2|substate||
+005|30/10/2026|13:38:49.250|rNH8|C09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|371:0:0:2|substate||
+005|30/10/2026|13:38:49.252|rNT8|C09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|372:0:0:2|substate||
+005|30/10/2026|13:38:49.254|rNH9|C10 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|373:0:0:2|substate||
+005|30/10/2026|13:38:49.256|rNT9|C10 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|374:0:0:2|substate||
+005|30/10/2026|13:38:49.258|rNH10|C11 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|375:0:0:2|substate||
+005|30/10/2026|13:38:49.260|rNT10|C11 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|376:0:0:2|substate||
+005|30/10/2026|13:38:49.262|rNH11|C12 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|377:0:0:2|substate||
+005|30/10/2026|13:38:49.264|rNT11|C12 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|378:0:0:2|substate||
+005|30/10/2026|13:38:49.266|rNH12|C13 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|379:0:0:2|substate||
+005|30/10/2026|13:38:49.268|rNT12|C13 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|380:0:0:2|substate||
+005|30/10/2026|13:38:49.270|rNH13|C05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|381:0:0:2|substate||
+005|30/10/2026|13:38:49.272|rNT13|C05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|382:0:0:2|substate||
+005|30/10/2026|13:38:49.274|rNH14|C06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|383:0:0:2|substate||
+005|30/10/2026|13:38:49.276|rNT14|C06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|384:0:0:2|substate||
+005|30/10/2026|13:38:49.278|rNH15|C14 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|385:0:0:2|substate||
+005|30/10/2026|13:38:49.280|rNT15|C14 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|386:0:0:2|substate||
+005|30/10/2026|13:38:49.282|rNH16|C16 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|387:0:0:2|substate||
+005|30/10/2026|13:38:49.284|rNT16|C16 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|388:0:0:2|substate||
+005|30/10/2026|13:38:49.286|rNH17|C17 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|389:0:0:2|substate||
+005|30/10/2026|13:38:49.288|rNT17|C17 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|390:0:0:2|substate||
+005|30/10/2026|13:38:49.289|rNH18|C18 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|391:0:0:2|substate||
+005|30/10/2026|13:38:49.291|rNT18|C18 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|392:0:0:2|substate||
+005|30/10/2026|13:38:49.293|bNUPS1|UPS 1 Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|394:0:0:2|substate||
+005|30/10/2026|13:38:49.295|bNUPS2|UPS 2 Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|395:0:0:2|substate||
+005|30/10/2026|13:38:49.296|bNFire1|FSS General Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|396:0:0:2|substate||
+005|30/10/2026|13:38:49.297|bNDoor1|Server Room 1 Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|397:0:0:2|substate||
+005|30/10/2026|13:38:49.298|bNDoor2|Server Room 2 Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|398:0:0:2|substate||
+005|30/10/2026|13:38:49.299|bNDoor3|Network Room Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|399:0:0:2|substate||
+005|30/10/2026|13:38:49.300|bNDoor4|Meet Me Room Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|400:0:0:2|substate||
+005|30/10/2026|13:38:49.301|bNDoor5|Power Room A Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|401:0:0:2|substate||
+005|30/10/2026|13:38:49.302|bNDoor6|PAC Room A Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|402:0:0:2|substate||
+005|30/10/2026|13:38:49.303|bNDoor8|PAC Room B Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|403:0:0:2|substate||
+005|30/10/2026|13:38:49.304|bNDoor9|Corridor Service Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|404:0:0:2|substate||
+005|30/10/2026|13:38:49.306|bNDoor10|Lobby Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|405:0:0:2|substate||
+005|30/10/2026|13:38:49.307|bNDoor11|Emergency Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|406:0:0:2|substate||
+005|30/10/2026|13:38:49.308|bNDoor7|Power Room B Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|407:0:0:2|substate||
+005|30/10/2026|13:38:49.313|iNPAC1Fan|PAC 2.3 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|415:0:0:2|substate||
+005|30/10/2026|13:38:49.318|iNPAC2Fan|PAC 2.1 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|422:0:0:2|substate||
+005|30/10/2026|13:38:49.324|iNPAC3Fan|PAC 1.1 Standby. Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|431:0:0:2|substate||
+005|30/10/2026|13:38:49.329|iNPAC4Fan|PAC 1.2 Standby Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|439:0:0:2|substate||
+005|30/10/2026|13:38:49.334|iNPAC5Fan|PAC 2.4 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|447:0:0:2|substate||
+005|30/10/2026|13:38:49.340|iNPAC6Fan|PAC 2.2 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|455:0:0:2|substate||
+005|30/10/2026|13:38:49.342|rNCur1i1|5B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|457:0:0:2|substate||
+005|30/10/2026|13:38:49.343|rnCur1i2|5B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|458:0:0:2|substate||
+005|30/10/2026|13:38:49.344|rncur1i3|5B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|459:0:0:2|substate||
+005|30/10/2026|13:38:49.345|rncur2i1|1B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|460:0:0:2|substate||
+005|30/10/2026|13:38:49.346|rncur2i2|1B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|461:0:0:2|substate||
+005|30/10/2026|13:38:49.347|rncur2i3|1B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|462:0:0:2|substate||
+005|30/10/2026|13:38:49.348|rncur3i1|MDB PAC A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|463:0:0:2|substate||
+005|30/10/2026|13:38:49.349|rncur3i2|MDB PAC A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|464:0:0:2|substate||
+005|30/10/2026|13:38:49.350|rncur3i3|MDB PAC A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|465:0:0:2|substate||
+005|30/10/2026|13:38:49.351|rncur4i1|2B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|466:0:0:2|substate||
+005|30/10/2026|13:38:49.353|rncur4i2|2B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|467:0:0:2|substate||
+005|30/10/2026|13:38:49.354|rncur4i3|2B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|468:0:0:2|substate||
+005|30/10/2026|13:38:49.355|rncur5i1|MDB PAC B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|469:0:0:2|substate||
+005|30/10/2026|13:38:49.356|rncur5i2|MDB PAC B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|470:0:0:2|substate||
+005|30/10/2026|13:38:49.357|rncur5i3|MDB PAC B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|471:0:0:2|substate||
+005|30/10/2026|13:38:49.358|rncur6i1|UDB DC B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|472:0:0:2|substate||
+005|30/10/2026|13:38:49.359|rncur6i2|UDB DC B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|473:0:0:2|substate||
+005|30/10/2026|13:38:49.360|rncur6i3|UDB DC B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|474:0:0:2|substate||
+005|30/10/2026|13:38:49.361|rncur7i1|UDB DC A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|475:0:0:2|substate||
+005|30/10/2026|13:38:49.362|rncur7i2|UDB DC A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|476:0:0:2|substate||
+005|30/10/2026|13:38:49.363|rncur7i3|UDB DC A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|477:0:0:2|substate||
+005|30/10/2026|13:38:49.365|rncur8i1|5A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|478:0:0:2|substate||
+005|30/10/2026|13:38:49.366|rncur8i2|5A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|479:0:0:2|substate||
+005|30/10/2026|13:38:49.367|rncur8i3|5A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|480:0:0:2|substate||
+005|30/10/2026|13:38:49.368|rncur9i1|MDB A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|481:0:0:2|substate||
+005|30/10/2026|13:38:49.369|rncur9i2|MDB A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|482:0:0:2|substate||
+005|30/10/2026|13:38:49.370|rncur9i3|MDB A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|483:0:0:2|substate||
+005|30/10/2026|13:38:49.371|rncur10i1|2A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|484:0:0:2|substate||
+005|30/10/2026|13:38:49.372|rncur10i2|2A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|485:0:0:2|substate||
+005|30/10/2026|13:38:49.373|rncur10i3|2A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|486:0:0:2|substate||
+005|30/10/2026|13:38:49.374|rncur11i1|1A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|487:0:0:2|substate||
+005|30/10/2026|13:38:49.375|rncur11i2|1A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|488:0:0:2|substate||
+005|30/10/2026|13:38:49.376|rncur11i3|1A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|489:0:0:2|substate||
+005|30/10/2026|13:38:49.377|rncur12i1|MDB B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|490:0:0:2|substate||
+005|30/10/2026|13:38:49.379|rncur12i2|MDB B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|491:0:0:2|substate||
+005|30/10/2026|13:38:49.380|rncur12i3|MDB B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|492:0:0:2|substate||
+005|30/10/2026|13:38:49.381|rncur13i1|MDP DC A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|493:0:0:2|substate||
+005|30/10/2026|13:38:49.382|rncur13i2|MDP DC A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|494:0:0:2|substate||
+005|30/10/2026|13:38:49.383|rncur13i3|MDP DC A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|495:0:0:2|substate||
+005|30/10/2026|13:38:49.384|rncur14i1|MDP DC B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|496:0:0:2|substate||
+005|30/10/2026|13:38:49.385|rncur14i2|MDP DC B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|497:0:0:2|substate||
+005|30/10/2026|13:38:49.386|rncur14i3|MDP DC B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|498:0:0:2|substate||
+005|30/10/2026|13:38:49.388|rNH19|C07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|595:0:0:2|substate||
+005|30/10/2026|13:38:49.390|rNT19|C07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|596:0:0:2|substate||
+005|30/10/2026|13:38:49.392|rNH20|C15 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|597:0:0:2|substate||
+005|30/10/2026|13:38:49.394|rNT20|C15 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|598:0:0:2|substate||
+005|30/10/2026|13:38:49.395|rNH21|D07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|599:0:0:2|substate||
+005|30/10/2026|13:38:49.397|rNT21|D07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|600:0:0:2|substate||
+005|30/10/2026|13:38:49.399|rNH22|D06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|601:0:0:2|substate||
+005|30/10/2026|13:38:49.401|rNT22|D06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|602:0:0:2|substate||
+005|30/10/2026|13:38:49.403|rNH23|D08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|603:0:0:2|substate||
+005|30/10/2026|13:38:49.405|rNT23|D08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|604:0:0:2|substate||
+005|30/10/2026|13:38:49.407|rNH24|D09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|605:0:0:2|substate||
+005|30/10/2026|13:38:49.409|rNT24|D09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|606:0:0:2|substate||
+005|30/10/2026|13:38:49.411|rNH25|D10 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|607:0:0:2|substate||
+005|30/10/2026|13:38:49.413|rNT25|D10 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|608:0:0:2|substate||
+005|30/10/2026|13:38:49.415|rNH26|D11 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|609:0:0:2|substate||
+005|30/10/2026|13:38:49.417|rNT26|D11 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|610:0:0:2|substate||
+005|30/10/2026|13:38:49.418|rNH27|D12 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|611:0:0:2|substate||
+005|30/10/2026|13:38:49.420|rNT27|D12 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|612:0:0:2|substate||
+005|30/10/2026|13:38:49.422|rNH28|D13 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|613:0:0:2|substate||
+005|30/10/2026|13:38:49.424|rNT28|D13 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|614:0:0:2|substate||
+005|30/10/2026|13:38:49.426|rNH29|D14 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|615:0:0:2|substate||
+005|30/10/2026|13:38:49.428|rNT29|D14 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|616:0:0:2|substate||
+005|30/10/2026|13:38:49.430|rNH30|D15 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|617:0:0:2|substate||
+005|30/10/2026|13:38:49.432|rNT30|D15 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|618:0:0:2|substate||
+005|30/10/2026|13:38:49.434|rNH31|D16 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|619:0:0:2|substate||
+005|30/10/2026|13:38:49.436|rNT31|D16 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|620:0:0:2|substate||
+005|30/10/2026|13:38:49.437|rNH32|D17 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|621:0:0:2|substate||
+005|30/10/2026|13:38:49.439|rNT32|D17 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|622:0:0:2|substate||
+005|30/10/2026|13:38:49.441|rNH33|D18 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|623:0:0:2|substate||
+005|30/10/2026|13:38:49.443|rNT33|D18 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|624:0:0:2|substate||
+005|30/10/2026|13:38:49.445|rNH34|C01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|657:0:0:2|substate||
+005|30/10/2026|13:38:49.447|rNT34|C01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|658:0:0:2|substate||
+005|30/10/2026|13:38:49.449|rNH35|C02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|659:0:0:2|substate||
+005|30/10/2026|13:38:49.450|rNT35|C02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|660:0:0:2|substate||
+005|30/10/2026|13:38:49.452|rNH36|C03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|661:0:0:2|substate||
+005|30/10/2026|13:38:49.454|rNT36|C03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|662:0:0:2|substate||
+005|30/10/2026|13:38:49.456|rNH37|C04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|663:0:0:2|substate||
+005|30/10/2026|13:38:49.458|rNT37|C04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|664:0:0:2|substate||
+005|30/10/2026|13:38:49.460|rNH38|D01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|665:0:0:2|substate||
+005|30/10/2026|13:38:49.462|rNT38|D01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|666:0:0:2|substate||
+005|30/10/2026|13:38:49.463|rNH39|D02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|667:0:0:2|substate||
+005|30/10/2026|13:38:49.465|rNT39|D02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|668:0:0:2|substate||
+005|30/10/2026|13:38:49.467|rNH40|D03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|669:0:0:2|substate||
+005|30/10/2026|13:38:49.469|rNT40|D03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|670:0:0:2|substate||
+005|30/10/2026|13:38:49.471|rNH41|D04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|671:0:0:2|substate||
+005|30/10/2026|13:38:49.473|rNT41|D04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|672:0:0:2|substate||
+005|30/10/2026|13:38:49.475|rNH42|D05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|673:0:0:2|substate||
+005|30/10/2026|13:38:49.476|rNT42|D05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|674:0:0:2|substate||
+005|30/10/2026|13:38:49.478|rnH43|N07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|675:0:0:2|substate||
+005|30/10/2026|13:38:49.480|rnT43|N07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|676:0:0:2|substate||
+005|30/10/2026|13:38:49.482|rnH44|N08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|677:0:0:2|substate||
+005|30/10/2026|13:38:49.484|rnT44|N08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|678:0:0:2|substate||
+005|30/10/2026|13:38:49.486|rNH45|N09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|679:0:0:2|substate||
+005|30/10/2026|13:38:49.488|rnT45|N09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|680:0:0:2|substate||
+005|30/10/2026|13:38:49.489|bnVes1Tro|Vesda Staging Faulty DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|682:0:0:2|substate||
+005|30/10/2026|13:38:49.490|bnVes2Alr|Vesda PAC A Fire Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|683:0:0:2|substate||
+005|30/10/2026|13:38:49.492|bnVes2Tro|Vesda PAC A Faulty DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|684:0:0:2|substate||
+005|30/10/2026|13:38:49.493|bnVes3Tro|Vesda Corridor Faulty DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|686:0:0:2|substate||
+005|30/10/2026|13:38:49.494|inPAC7Fan|PAC 2.6 Fan OFF DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|689:0:0:2|substate||
+005|30/10/2026|13:38:49.496|inPAC8Fan|PAC 2.5 Fan OFF DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|693:0:0:2|substate||
+005|30/10/2026|13:38:49.497|bnUPS1running|UPS A1 On Battery DC Baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|695:0:0:2|substate||
+005|30/10/2026|13:38:49.499|bnUPS2running|UPS A2 On Battery DC Baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|704:0:0:2|substate||
+005|30/10/2026|13:38:49.503|RNh46|M01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|713:0:0:2|substate||
+005|30/10/2026|13:38:49.505|rNt46|M01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|714:0:0:2|substate||
+005|30/10/2026|13:38:49.507|rNh47|M02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|715:0:0:2|substate||
+005|30/10/2026|13:38:49.508|rNt47|M02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|716:0:0:2|substate||
+005|30/10/2026|13:38:49.510|rNh48|M03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|717:0:0:2|substate||
+005|30/10/2026|13:38:49.512|rNT48|M03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|718:0:0:2|substate||
+005|30/10/2026|13:38:49.514|rNh49|M04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|719:0:0:2|substate||
+005|30/10/2026|13:38:49.516|rNt49|M04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|720:0:0:2|substate||
+005|30/10/2026|13:38:49.518|rNtb01|B01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|721:0:0:2|substate||
+005|30/10/2026|13:38:49.520|rNtb02|B02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|722:0:0:2|substate||
+005|30/10/2026|13:38:49.521|rNtb03|B03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|723:0:0:2|substate||
+005|30/10/2026|13:38:49.523|rNtb04|B04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|724:0:0:2|substate||
+005|30/10/2026|13:38:49.525|rNtb05|B05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|725:0:0:2|substate||
+005|30/10/2026|13:38:49.527|rNtb06|B06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|726:0:0:2|substate||
+005|30/10/2026|13:38:49.529|rNtb07|B07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|727:0:0:2|substate||
+005|30/10/2026|13:38:49.530|rNtb08|B08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|728:0:0:2|substate||
+005|30/10/2026|13:38:49.532|rNtb09|B09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|729:0:0:2|substate||
+005|30/10/2026|13:38:49.534|rNtb10|B10 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|730:0:0:2|substate||
+005|30/10/2026|13:38:49.536|rNtb11|B11 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|731:0:0:2|substate||
+005|30/10/2026|13:38:49.538|rNtb12|B12 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|732:0:0:2|substate||
+005|30/10/2026|13:38:49.540|rNtb13|B13 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|733:0:0:2|substate||
+005|30/10/2026|13:38:49.542|rNtb14|B14 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|734:0:0:2|substate||
+005|30/10/2026|13:38:49.543|rNtb15|B15 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|735:0:0:2|substate||
+005|30/10/2026|13:38:49.545|rNtb16|B16 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|736:0:0:2|substate||
+005|30/10/2026|13:38:49.547|rNtb17|B17 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|737:0:0:2|substate||
+005|30/10/2026|13:38:49.549|rNhb01|B01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|738:0:0:2|substate||
+005|30/10/2026|13:38:49.551|rNhb02|B02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|739:0:0:2|substate||
+005|30/10/2026|13:38:49.552|rNhb03|B03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|740:0:0:2|substate||
+005|30/10/2026|13:38:49.554|rNhb04|B04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|741:0:0:2|substate||
+005|30/10/2026|13:38:49.556|rNhb05|B05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|742:0:0:2|substate||
+005|30/10/2026|13:38:49.558|rNhb06|B06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|743:0:0:2|substate||
+005|30/10/2026|13:38:49.560|rNhb07|B07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|744:0:0:2|substate||
+005|30/10/2026|13:38:49.562|rNhb08|B08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|745:0:0:2|substate||
+005|30/10/2026|13:38:49.563|rNhb09|B09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|746:0:0:2|substate||
+005|30/10/2026|13:38:49.565|rNhb10|B10 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|747:0:0:2|substate||
+005|30/10/2026|13:38:49.567|rNhb11|B11 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|748:0:0:2|substate||
+005|30/10/2026|13:38:49.569|rNhb12|B12 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|749:0:0:2|substate||
+005|30/10/2026|13:38:49.571|rNhb13|B13 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|750:0:0:2|substate||
+005|30/10/2026|13:38:49.572|rNhb14|B14 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|751:0:0:2|substate||
+005|30/10/2026|13:38:49.574|rNhb15|B15 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|752:0:0:2|substate||
+005|30/10/2026|13:38:49.576|rNhb16|B16 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|753:0:0:2|substate||
+005|30/10/2026|13:38:49.578|rNhb17|B17 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|754:0:0:2|substate||
+005|30/10/2026|13:38:49.579|rNCur15i1|4A i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|755:0:0:2|substate||
+005|30/10/2026|13:38:49.580|rNCur15i2|4A i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|756:0:0:2|substate||
+005|30/10/2026|13:38:49.581|rNCur15i3|4A i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|757:0:0:2|substate||
+005|30/10/2026|13:38:49.582|rNCur16i1|5A i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|758:0:0:2|substate||
+005|30/10/2026|13:38:49.583|rNCur16i2|5A i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|759:0:0:2|substate||
+005|30/10/2026|13:38:49.584|rNCur16i3|5A i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|760:0:0:2|substate||
+005|30/10/2026|13:38:49.585|rNCur17i1|4B i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|761:0:0:2|substate||
+005|30/10/2026|13:38:49.586|rncur17i2|4B i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|762:0:0:2|substate||
+005|30/10/2026|13:38:49.587|rNCur17i3|4B i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|763:0:0:2|substate||
+005|30/10/2026|13:38:49.588|rNCur18i1|5B i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|764:0:0:2|substate||
+005|30/10/2026|13:38:49.589|rNCur18i2|5B i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|765:0:0:2|substate||
+005|30/10/2026|13:38:49.590|rNCur18i3|5B i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|766:0:0:2|substate||
+005|30/10/2026|13:38:49.591|rnV1|Panel 3B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|771:0:0:2|substate||
+005|30/10/2026|13:38:49.592|rnV2|Panel 1B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|772:0:0:2|substate||
+005|30/10/2026|13:38:49.593|rnV3|Panel MDB PAC A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|773:0:0:2|substate||
+005|30/10/2026|13:38:49.594|rnV4|Panel 2B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|774:0:0:2|substate||
+005|30/10/2026|13:38:49.595|rnV5|Panel MDB PAC B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|775:0:0:2|substate||
+005|30/10/2026|13:38:49.596|rnV6|Panel UDB DC B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|776:0:0:2|substate||
+005|30/10/2026|13:38:49.597|rnV7|Panel UDB DC A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|777:0:0:2|substate||
+005|30/10/2026|13:38:49.598|rnV8|Panel 3A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|778:0:0:2|substate||
+005|30/10/2026|13:38:49.600|rnV9|Panel MDB A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|779:0:0:2|substate||
+005|30/10/2026|13:38:49.601|rnV10|Panel 2A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|780:0:0:2|substate||
+005|30/10/2026|13:38:49.602|rnV11|Panel 1A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|781:0:0:2|substate||
+005|30/10/2026|13:38:49.603|rnV12|Panel MDB B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|782:0:0:2|substate||
+005|30/10/2026|13:38:49.604|rnV13|Panel MDP DC A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|783:0:0:2|substate||
+005|30/10/2026|13:38:49.605|rnV14|Panel MDP DC B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|784:0:0:2|substate||
+005|30/10/2026|13:38:49.606|rnV15|Panel PDU 4A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|785:0:0:2|substate||
+005|30/10/2026|13:38:49.607|rnV16|Panel PDU 5A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|786:0:0:2|substate||
+005|30/10/2026|13:38:49.608|rnV17|Panel PDU 4B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|787:0:0:2|substate||
+005|30/10/2026|13:38:49.609|rnV18|Panel PDU 5B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|788:0:0:2|substate||
+005|30/10/2026|13:38:49.213|bedoor1|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:38:50.068|          |            |support| |support| |0.000000|-420|0|338:0:0:2|substate||
+005|30/10/2026|13:38:49.214|bedoor2|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:38:50.068|          |            |support| |support| |0.000000|-420|0|339:0:0:2|substate||
+005|30/10/2026|13:38:49.215|bedoor3|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:38:50.068|          |            |support| |support| |0.000000|-420|0|340:0:0:2|substate||
+005|30/10/2026|13:38:49.217|bedoor4|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:38:50.068|          |            |support| |support| |0.000000|-420|0|341:0:0:2|substate||
+005|30/10/2026|13:38:49.218|bedoor5|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:38:50.068|          |            |support| |support| |0.000000|-420|0|342:0:0:2|substate||
+005|30/10/2026|13:38:49.219|bedoor6|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:38:50.068|          |            |support| |support| |0.000000|-420|0|343:0:0:2|substate||
+005|30/10/2026|13:42:33.883|rT2|T2 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|2:0:0:2|substate||
+005|30/10/2026|13:42:33.885|rH2|H2 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|3:0:0:2|substate||
+005|30/10/2026|13:42:33.888|rT6|T6 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|10:0:0:2|substate||
+005|30/10/2026|13:42:33.890|rH6|H6 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|11:0:0:2|substate||
+005|30/10/2026|13:42:33.892|rT9|T9 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|16:0:0:2|substate||
+005|30/10/2026|13:42:33.894|rH9|H9 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|17:0:0:2|substate||
+005|30/10/2026|13:42:33.896|rT11|T11 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|20:0:0:2|substate||
+005|30/10/2026|13:42:33.898|rH11|H11 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|21:0:0:2|substate||
+005|30/10/2026|13:42:33.900|rT13|T13 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|24:0:0:2|substate||
+005|30/10/2026|13:42:33.902|rH13|H13 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|25:0:0:2|substate||
+005|30/10/2026|13:42:33.904|rT14|T14 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|26:0:0:2|substate||
+005|30/10/2026|13:42:33.906|rH14|H14 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|27:0:0:2|substate||
+005|30/10/2026|13:42:33.939|bPAC3ComAlr|PAC 2.1.2 compressors are OFF DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|101:0:0:2|substate||
+005|30/10/2026|13:42:33.940|bPAC5ComAlr|PAC 2.1.5 compressors are OFF DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|102:0:0:2|substate||
+005|30/10/2026|13:42:33.941|bPAC6ComAlr|PAC 2.1.6 compressors are OFF DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|103:0:0:2|substate||
+005|30/10/2026|13:42:33.961|bVes1Alr|Vesda 1 Fire Alarm DC lama|1|1|1.000000|1|0|a|2|1|          |            |          |            |support| |support| |1.000000|-420|0|140:0:0:1|substate||
+005|30/10/2026|13:42:33.962|bVes2Tro|Vesda 2 Faulty DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|141:0:0:2|substate||
+005|30/10/2026|13:42:33.964|bVes2Alr|Vesda 2 Fire Alarm DC lama|1|1|1.000000|1|0|a|2|1|          |            |          |            |support| |support| |1.000000|-420|0|142:0:0:1|substate||
+005|30/10/2026|13:42:33.965|bVes3Tro|Vesda 3 Faulty DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|143:0:0:2|substate||
+005|30/10/2026|13:42:33.966|bVes3Alr|Vesda 3 Fire Alarm DC lama|1|1|1.000000|1|0|a|2|1|          |            |          |            |support| |support| |1.000000|-420|0|144:0:0:1|substate||
+005|30/10/2026|13:42:33.975|rSoco5BI1|MDP A - 5B l1 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|196:0:0:2|substate||
+005|30/10/2026|13:42:33.976|rSoco5BI2|MDP A - 5B l2 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|197:0:0:2|substate||
+005|30/10/2026|13:42:33.977|rSoco5BI3|MDP A - 5B l3 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|198:0:0:2|substate||
+005|30/10/2026|13:42:33.981|rSocoB1AI1|MDP B - 1A l1 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|218:0:0:2|substate||
+005|30/10/2026|13:42:33.982|rSocoB1AI2|MDP B - 1A l2 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|219:0:0:2|substate||
+005|30/10/2026|13:42:33.984|rSocoB1AI3|MDP B - 1A l3 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|220:0:0:2|substate||
+005|30/10/2026|13:42:33.987|rSocoB2AI1|MDP B - 2A l1 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|224:0:0:2|substate||
+005|30/10/2026|13:42:33.988|rSocoB2AI2|MDP B - 2A l2 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|225:0:0:2|substate||
+005|30/10/2026|13:42:33.990|rSocoB2AI3|MDP B - 2A l3 Low alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|226:0:0:2|substate||
+005|30/10/2026|13:42:34.000|rT15|T15 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|314:0:0:2|substate||
+005|30/10/2026|13:42:34.002|rH15|H15 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|315:0:0:2|substate||
+005|30/10/2026|13:42:34.004|rT16|T16 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|316:0:0:2|substate||
+005|30/10/2026|13:42:34.006|rH16|H16 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|317:0:0:2|substate||
+005|30/10/2026|13:42:34.008|rT17|T17 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|318:0:0:2|substate||
+005|30/10/2026|13:42:34.010|rH17|H17 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|319:0:0:2|substate||
+005|30/10/2026|13:42:34.012|rT19|T19 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|324:0:0:2|substate||
+005|30/10/2026|13:42:34.014|rH19|H19 Lo Alarm DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|325:0:0:2|substate||
+005|30/10/2026|13:42:34.015|raf1|Air Flow 1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|326:0:0:2|substate||
+005|30/10/2026|13:42:34.016|raf2|Air Flow 2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|327:0:0:2|substate||
+005|30/10/2026|13:42:34.017|raf3|Air Flow 3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|328:0:0:2|substate||
+005|30/10/2026|13:42:34.018|raf4|Air Flow 4 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|329:0:0:2|substate||
+005|30/10/2026|13:42:34.020|raf5|Air Flow 5 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|330:0:0:2|substate||
+005|30/10/2026|13:42:34.022|bedoor1|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|338:0:0:2|substate||
+005|30/10/2026|13:42:34.023|bedoor2|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|339:0:0:2|substate||
+005|30/10/2026|13:42:34.024|bedoor3|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|340:0:0:2|substate||
+005|30/10/2026|13:42:34.025|bedoor4|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|341:0:0:2|substate||
+005|30/10/2026|13:42:34.026|bedoor5|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|342:0:0:2|substate||
+005|30/10/2026|13:42:34.027|bedoor6|2nd floor Door Open DC lama|1|1|0.000000|1|0|a|4|1|          |            |          |            |support| |support| |0.000000|-420|0|343:0:0:2|substate||
+005|30/10/2026|13:42:34.031|rNH1|N01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|357:0:0:2|substate||
+005|30/10/2026|13:42:34.033|rNT1|N01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|358:0:0:2|substate||
+005|30/10/2026|13:42:34.035|rNH2|N02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|359:0:0:2|substate||
+005|30/10/2026|13:42:34.037|rNT2|N02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|360:0:0:2|substate||
+005|30/10/2026|13:42:34.039|rNH3|D03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|361:0:0:2|substate||
+005|30/10/2026|13:42:34.041|rNT3|D03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|362:0:0:2|substate||
+005|30/10/2026|13:42:34.043|rNH4|D04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|363:0:0:2|substate||
+005|30/10/2026|13:42:34.045|rNT4|D04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|364:0:0:2|substate||
+005|30/10/2026|13:42:34.047|rNH5|D05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|365:0:0:2|substate||
+005|30/10/2026|13:42:34.049|rNT5|D05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|366:0:0:2|substate||
+005|30/10/2026|13:42:34.051|rNH6|D06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|367:0:0:2|substate||
+005|30/10/2026|13:42:34.053|rNT6|D06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|368:0:0:2|substate||
+005|30/10/2026|13:42:34.055|rNH7|C08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|369:0:0:2|substate||
+005|30/10/2026|13:42:34.057|rNT7|C08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|370:0:0:2|substate||
+005|30/10/2026|13:42:34.059|rNH8|C09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|371:0:0:2|substate||
+005|30/10/2026|13:42:34.061|rNT8|C09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|372:0:0:2|substate||
+005|30/10/2026|13:42:34.063|rNH9|C10 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|373:0:0:2|substate||
+005|30/10/2026|13:42:34.065|rNT9|C10 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|374:0:0:2|substate||
+005|30/10/2026|13:42:34.067|rNH10|C11 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|375:0:0:2|substate||
+005|30/10/2026|13:42:34.069|rNT10|C11 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|376:0:0:2|substate||
+005|30/10/2026|13:42:34.071|rNH11|C12 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|377:0:0:2|substate||
+005|30/10/2026|13:42:34.073|rNT11|C12 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|378:0:0:2|substate||
+005|30/10/2026|13:42:34.075|rNH12|C13 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|379:0:0:2|substate||
+005|30/10/2026|13:42:34.077|rNT12|C13 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|380:0:0:2|substate||
+005|30/10/2026|13:42:34.079|rNH13|C05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|381:0:0:2|substate||
+005|30/10/2026|13:42:34.081|rNT13|C05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|382:0:0:2|substate||
+005|30/10/2026|13:42:34.083|rNH14|C06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|383:0:0:2|substate||
+005|30/10/2026|13:42:34.085|rNT14|C06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|384:0:0:2|substate||
+005|30/10/2026|13:42:34.087|rNH15|C14 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|385:0:0:2|substate||
+005|30/10/2026|13:42:34.089|rNT15|C14 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|386:0:0:2|substate||
+005|30/10/2026|13:42:34.091|rNH16|C16 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|387:0:0:2|substate||
+005|30/10/2026|13:42:34.093|rNT16|C16 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|388:0:0:2|substate||
+005|30/10/2026|13:42:34.095|rNH17|C17 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|389:0:0:2|substate||
+005|30/10/2026|13:42:34.097|rNT17|C17 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|390:0:0:2|substate||
+005|30/10/2026|13:42:34.099|rNH18|C18 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|391:0:0:2|substate||
+005|30/10/2026|13:42:34.101|rNT18|C18 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|392:0:0:2|substate||
+005|30/10/2026|13:42:34.103|bNUPS1|UPS 1 Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|394:0:0:2|substate||
+005|30/10/2026|13:42:34.104|bNUPS2|UPS 2 Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|395:0:0:2|substate||
+005|30/10/2026|13:42:34.105|bNFire1|FSS General Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|396:0:0:2|substate||
+005|30/10/2026|13:42:34.106|bNDoor1|Server Room 1 Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|397:0:0:2|substate||
+005|30/10/2026|13:42:34.107|bNDoor2|Server Room 2 Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|398:0:0:2|substate||
+005|30/10/2026|13:42:34.108|bNDoor3|Network Room Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|399:0:0:2|substate||
+005|30/10/2026|13:42:34.109|bNDoor4|Meet Me Room Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|400:0:0:2|substate||
+005|30/10/2026|13:42:34.110|bNDoor5|Power Room A Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|401:0:0:2|substate||
+005|30/10/2026|13:42:34.112|bNDoor6|PAC Room A Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|402:0:0:2|substate||
+005|30/10/2026|13:42:34.113|bNDoor8|PAC Room B Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|403:0:0:2|substate||
+005|30/10/2026|13:42:34.114|bNDoor9|Corridor Service Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|404:0:0:2|substate||
+005|30/10/2026|13:42:34.115|bNDoor10|Lobby Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|405:0:0:2|substate||
+005|30/10/2026|13:42:34.116|bNDoor11|Emergency Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|406:0:0:2|substate||
+005|30/10/2026|13:42:34.117|bNDoor7|Power Room B Door DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|407:0:0:2|substate||
+005|30/10/2026|13:42:34.122|iNPAC1Fan|PAC 2.3 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|415:0:0:2|substate||
+005|30/10/2026|13:42:34.127|iNPAC2Fan|PAC 2.1 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|422:0:0:2|substate||
+005|30/10/2026|13:42:34.133|iNPAC3Fan|PAC 1.1 Standby. Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|431:0:0:2|substate||
+005|30/10/2026|13:42:34.138|iNPAC4Fan|PAC 1.2 Standby Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|439:0:0:2|substate||
+005|30/10/2026|13:42:34.144|iNPAC5Fan|PAC 2.4 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|447:0:0:2|substate||
+005|30/10/2026|13:42:34.149|iNPAC6Fan|PAC 2.2 Fan Off DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|455:0:0:2|substate||
+005|30/10/2026|13:42:34.151|rNCur1i1|5B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|457:0:0:2|substate||
+005|30/10/2026|13:42:34.152|rnCur1i2|5B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|458:0:0:2|substate||
+005|30/10/2026|13:42:34.153|rncur1i3|5B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|459:0:0:2|substate||
+005|30/10/2026|13:42:34.154|rncur2i1|1B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|460:0:0:2|substate||
+005|30/10/2026|13:42:34.155|rncur2i2|1B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|461:0:0:2|substate||
+005|30/10/2026|13:42:34.156|rncur2i3|1B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|462:0:0:2|substate||
+005|30/10/2026|13:42:34.158|rncur3i1|MDB PAC A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|463:0:0:2|substate||
+005|30/10/2026|13:42:34.159|rncur3i2|MDB PAC A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|464:0:0:2|substate||
+005|30/10/2026|13:42:34.160|rncur3i3|MDB PAC A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|465:0:0:2|substate||
+005|30/10/2026|13:42:34.161|rncur4i1|2B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|466:0:0:2|substate||
+005|30/10/2026|13:42:34.162|rncur4i2|2B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|467:0:0:2|substate||
+005|30/10/2026|13:42:34.163|rncur4i3|2B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|468:0:0:2|substate||
+005|30/10/2026|13:42:34.164|rncur5i1|MDB PAC B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|469:0:0:2|substate||
+005|30/10/2026|13:42:34.165|rncur5i2|MDB PAC B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|470:0:0:2|substate||
+005|30/10/2026|13:42:34.166|rncur5i3|MDB PAC B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|471:0:0:2|substate||
+005|30/10/2026|13:42:34.167|rncur6i1|UDB DC B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|472:0:0:2|substate||
+005|30/10/2026|13:42:34.168|rncur6i2|UDB DC B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|473:0:0:2|substate||
+005|30/10/2026|13:42:34.170|rncur6i3|UDB DC B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|474:0:0:2|substate||
+005|30/10/2026|13:42:34.171|rncur7i1|UDB DC A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|475:0:0:2|substate||
+005|30/10/2026|13:42:34.172|rncur7i2|UDB DC A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|476:0:0:2|substate||
+005|30/10/2026|13:42:34.173|rncur7i3|UDB DC A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|477:0:0:2|substate||
+005|30/10/2026|13:42:34.174|rncur8i1|5A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|478:0:0:2|substate||
+005|30/10/2026|13:42:34.175|rncur8i2|5A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|479:0:0:2|substate||
+005|30/10/2026|13:42:34.176|rncur8i3|5A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|480:0:0:2|substate||
+005|30/10/2026|13:42:34.177|rncur9i1|MDB A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|481:0:0:2|substate||
+005|30/10/2026|13:42:34.178|rncur9i2|MDB A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|482:0:0:2|substate||
+005|30/10/2026|13:42:34.179|rncur9i3|MDB A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|483:0:0:2|substate||
+005|30/10/2026|13:42:34.180|rncur10i1|2A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|484:0:0:2|substate||
+005|30/10/2026|13:42:34.181|rncur10i2|2A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|485:0:0:2|substate||
+005|30/10/2026|13:42:34.183|rncur10i3|2A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|486:0:0:2|substate||
+005|30/10/2026|13:42:34.184|rncur11i1|1A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|487:0:0:2|substate||
+005|30/10/2026|13:42:34.185|rncur11i2|1A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|488:0:0:2|substate||
+005|30/10/2026|13:42:34.186|rncur11i3|1A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|489:0:0:2|substate||
+005|30/10/2026|13:42:34.187|rncur12i1|MDB B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|490:0:0:2|substate||
+005|30/10/2026|13:42:34.188|rncur12i2|MDB B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|491:0:0:2|substate||
+005|30/10/2026|13:42:34.189|rncur12i3|MDB B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|492:0:0:2|substate||
+005|30/10/2026|13:42:34.190|rncur13i1|MDP DC A i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|493:0:0:2|substate||
+005|30/10/2026|13:42:34.191|rncur13i2|MDP DC A i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|494:0:0:2|substate||
+005|30/10/2026|13:42:34.193|rncur13i3|MDP DC A i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|495:0:0:2|substate||
+005|30/10/2026|13:42:34.194|rncur14i1|MDP DC B i1 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|496:0:0:2|substate||
+005|30/10/2026|13:42:34.195|rncur14i2|MDP DC B i2 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|497:0:0:2|substate||
+005|30/10/2026|13:42:34.196|rncur14i3|MDP DC B i3 Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|498:0:0:2|substate||
+005|30/10/2026|13:42:34.198|rNH19|C07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|595:0:0:2|substate||
+005|30/10/2026|13:42:34.200|rNT19|C07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|596:0:0:2|substate||
+005|30/10/2026|13:42:34.202|rNH20|C15 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|597:0:0:2|substate||
+005|30/10/2026|13:42:34.204|rNT20|C15 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|598:0:0:2|substate||
+005|30/10/2026|13:42:34.206|rNH21|D07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|599:0:0:2|substate||
+005|30/10/2026|13:42:34.207|rNT21|D07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|600:0:0:2|substate||
+005|30/10/2026|13:42:34.209|rNH22|D06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|601:0:0:2|substate||
+005|30/10/2026|13:42:34.211|rNT22|D06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|602:0:0:2|substate||
+005|30/10/2026|13:42:34.213|rNH23|D08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|603:0:0:2|substate||
+005|30/10/2026|13:42:34.215|rNT23|D08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|604:0:0:2|substate||
+005|30/10/2026|13:42:34.217|rNH24|D09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|605:0:0:2|substate||
+005|30/10/2026|13:42:34.219|rNT24|D09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|606:0:0:2|substate||
+005|30/10/2026|13:42:34.221|rNH25|D10 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|607:0:0:2|substate||
+005|30/10/2026|13:42:34.223|rNT25|D10 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|608:0:0:2|substate||
+005|30/10/2026|13:42:34.225|rNH26|D11 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|609:0:0:2|substate||
+005|30/10/2026|13:42:34.227|rNT26|D11 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|610:0:0:2|substate||
+005|30/10/2026|13:42:34.229|rNH27|D12 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|611:0:0:2|substate||
+005|30/10/2026|13:42:34.231|rNT27|D12 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|612:0:0:2|substate||
+005|30/10/2026|13:42:34.233|rNH28|D13 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|613:0:0:2|substate||
+005|30/10/2026|13:42:34.234|rNT28|D13 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|614:0:0:2|substate||
+005|30/10/2026|13:42:34.236|rNH29|D14 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|615:0:0:2|substate||
+005|30/10/2026|13:42:34.238|rNT29|D14 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|616:0:0:2|substate||
+005|30/10/2026|13:42:34.240|rNH30|D15 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|617:0:0:2|substate||
+005|30/10/2026|13:42:34.242|rNT30|D15 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|618:0:0:2|substate||
+005|30/10/2026|13:42:34.244|rNH31|D16 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|619:0:0:2|substate||
+005|30/10/2026|13:42:34.246|rNT31|D16 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|620:0:0:2|substate||
+005|30/10/2026|13:42:34.248|rNH32|D17 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|621:0:0:2|substate||
+005|30/10/2026|13:42:34.250|rNT32|D17 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|622:0:0:2|substate||
+005|30/10/2026|13:42:34.251|rNH33|D18 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|623:0:0:2|substate||
+005|30/10/2026|13:42:34.253|rNT33|D18 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|624:0:0:2|substate||
+005|30/10/2026|13:42:34.255|rNH34|C01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|657:0:0:2|substate||
+005|30/10/2026|13:42:34.257|rNT34|C01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|658:0:0:2|substate||
+005|30/10/2026|13:42:34.259|rNH35|C02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|659:0:0:2|substate||
+005|30/10/2026|13:42:34.261|rNT35|C02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|660:0:0:2|substate||
+005|30/10/2026|13:42:34.263|rNH36|C03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|661:0:0:2|substate||
+005|30/10/2026|13:42:34.265|rNT36|C03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|662:0:0:2|substate||
+005|30/10/2026|13:42:34.267|rNH37|C04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|663:0:0:2|substate||
+005|30/10/2026|13:42:34.269|rNT37|C04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|664:0:0:2|substate||
+005|30/10/2026|13:42:34.271|rNH38|D01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|665:0:0:2|substate||
+005|30/10/2026|13:42:34.272|rNT38|D01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|666:0:0:2|substate||
+005|30/10/2026|13:42:34.274|rNH39|D02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|667:0:0:2|substate||
+005|30/10/2026|13:42:34.276|rNT39|D02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|668:0:0:2|substate||
+005|30/10/2026|13:42:34.278|rNH40|D03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|669:0:0:2|substate||
+005|30/10/2026|13:42:34.280|rNT40|D03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|670:0:0:2|substate||
+005|30/10/2026|13:42:34.282|rNH41|D04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|671:0:0:2|substate||
+005|30/10/2026|13:42:34.284|rNT41|D04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|672:0:0:2|substate||
+005|30/10/2026|13:42:34.286|rNH42|D05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|673:0:0:2|substate||
+005|30/10/2026|13:42:34.288|rNT42|D05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|674:0:0:2|substate||
+005|30/10/2026|13:42:34.290|rnH43|N07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|675:0:0:2|substate||
+005|30/10/2026|13:42:34.292|rnT43|N07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|676:0:0:2|substate||
+005|30/10/2026|13:42:34.293|rnH44|N08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|677:0:0:2|substate||
+005|30/10/2026|13:42:34.295|rnT44|N08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|678:0:0:2|substate||
+005|30/10/2026|13:42:34.297|rNH45|N09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|679:0:0:2|substate||
+005|30/10/2026|13:42:34.299|rnT45|N09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|680:0:0:2|substate||
+005|30/10/2026|13:42:34.301|bnVes1Tro|Vesda Staging Faulty DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|682:0:0:2|substate||
+005|30/10/2026|13:42:34.302|bnVes2Alr|Vesda PAC A Fire Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|683:0:0:2|substate||
+005|30/10/2026|13:42:34.303|bnVes2Tro|Vesda PAC A Faulty DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|684:0:0:2|substate||
+005|30/10/2026|13:42:34.305|bnVes3Tro|Vesda Corridor Faulty DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|686:0:0:2|substate||
+005|30/10/2026|13:42:34.306|inPAC7Fan|PAC 2.6 Fan OFF DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|689:0:0:2|substate||
+005|30/10/2026|13:42:34.308|inPAC8Fan|PAC 2.5 Fan OFF DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|693:0:0:2|substate||
+005|30/10/2026|13:42:34.309|bnUPS1running|UPS A1 On Battery DC Baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|695:0:0:2|substate||
+005|30/10/2026|13:42:34.312|bnUPS2running|UPS A2 On Battery DC Baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|704:0:0:2|substate||
+005|30/10/2026|13:42:34.315|RNh46|M01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|713:0:0:2|substate||
+005|30/10/2026|13:42:34.317|rNt46|M01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|714:0:0:2|substate||
+005|30/10/2026|13:42:34.319|rNh47|M02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|715:0:0:2|substate||
+005|30/10/2026|13:42:34.321|rNt47|M02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|716:0:0:2|substate||
+005|30/10/2026|13:42:34.323|rNh48|M03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|717:0:0:2|substate||
+005|30/10/2026|13:42:34.325|rNT48|M03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|718:0:0:2|substate||
+005|30/10/2026|13:42:34.327|rNh49|M04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|719:0:0:2|substate||
+005|30/10/2026|13:42:34.329|rNt49|M04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|720:0:0:2|substate||
+005|30/10/2026|13:42:34.331|rNtb01|B01 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|721:0:0:2|substate||
+005|30/10/2026|13:42:34.332|rNtb02|B02 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|722:0:0:2|substate||
+005|30/10/2026|13:42:34.334|rNtb03|B03 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|723:0:0:2|substate||
+005|30/10/2026|13:42:34.336|rNtb04|B04 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|724:0:0:2|substate||
+005|30/10/2026|13:42:34.338|rNtb05|B05 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|725:0:0:2|substate||
+005|30/10/2026|13:42:34.340|rNtb06|B06 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|726:0:0:2|substate||
+005|30/10/2026|13:42:34.342|rNtb07|B07 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|727:0:0:2|substate||
+005|30/10/2026|13:42:34.344|rNtb08|B08 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|728:0:0:2|substate||
+005|30/10/2026|13:42:34.346|rNtb09|B09 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|729:0:0:2|substate||
+005|30/10/2026|13:42:34.347|rNtb10|B10 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|730:0:0:2|substate||
+005|30/10/2026|13:42:34.349|rNtb11|B11 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|731:0:0:2|substate||
+005|30/10/2026|13:42:34.351|rNtb12|B12 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|732:0:0:2|substate||
+005|30/10/2026|13:42:34.354|rNtb13|B13 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|733:0:0:2|substate||
+005|30/10/2026|13:42:34.356|rNtb14|B14 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|734:0:0:2|substate||
+005|30/10/2026|13:42:34.358|rNtb15|B15 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|735:0:0:2|substate||
+005|30/10/2026|13:42:34.360|rNtb16|B16 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|736:0:0:2|substate||
+005|30/10/2026|13:42:34.362|rNtb17|B17 Temp Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|737:0:0:2|substate||
+005|30/10/2026|13:42:34.364|rNhb01|B01 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|738:0:0:2|substate||
+005|30/10/2026|13:42:34.366|rNhb02|B02 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|739:0:0:2|substate||
+005|30/10/2026|13:42:34.367|rNhb03|B03 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|740:0:0:2|substate||
+005|30/10/2026|13:42:34.369|rNhb04|B04 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|741:0:0:2|substate||
+005|30/10/2026|13:42:34.371|rNhb05|B05 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|742:0:0:2|substate||
+005|30/10/2026|13:42:34.373|rNhb06|B06 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|743:0:0:2|substate||
+005|30/10/2026|13:42:34.375|rNhb07|B07 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|744:0:0:2|substate||
+005|30/10/2026|13:42:34.377|rNhb08|B08 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|745:0:0:2|substate||
+005|30/10/2026|13:42:34.379|rNhb09|B09 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|746:0:0:2|substate||
+005|30/10/2026|13:42:34.381|rNhb10|B10 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|747:0:0:2|substate||
+005|30/10/2026|13:42:34.383|rNhb11|B11 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|748:0:0:2|substate||
+005|30/10/2026|13:42:34.384|rNhb12|B12 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|749:0:0:2|substate||
+005|30/10/2026|13:42:34.386|rNhb13|B13 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|750:0:0:2|substate||
+005|30/10/2026|13:42:34.388|rNhb14|B14 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|751:0:0:2|substate||
+005|30/10/2026|13:42:34.390|rNhb15|B15 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|752:0:0:2|substate||
+005|30/10/2026|13:42:34.392|rNhb16|B16 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|753:0:0:2|substate||
+005|30/10/2026|13:42:34.394|rNhb17|B17 Hum Lo Alarm DC baru|1|1|0.000000|1|0|b|4|1|          |            |          |            |support| |support| |0.000000|-420|0|754:0:0:2|substate||
+005|30/10/2026|13:42:34.395|rNCur15i1|4A i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|755:0:0:2|substate||
+005|30/10/2026|13:42:34.396|rNCur15i2|4A i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|756:0:0:2|substate||
+005|30/10/2026|13:42:34.397|rNCur15i3|4A i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|757:0:0:2|substate||
+005|30/10/2026|13:42:34.398|rNCur16i1|5A i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|758:0:0:2|substate||
+005|30/10/2026|13:42:34.399|rNCur16i2|5A i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|759:0:0:2|substate||
+005|30/10/2026|13:42:34.400|rNCur16i3|5A i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|760:0:0:2|substate||
+005|30/10/2026|13:42:34.401|rNCur17i1|4B i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|761:0:0:2|substate||
+005|30/10/2026|13:42:34.402|rncur17i2|4B i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|762:0:0:2|substate||
+005|30/10/2026|13:42:34.403|rNCur17i3|4B i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|763:0:0:2|substate||
+005|30/10/2026|13:42:34.404|rNCur18i1|5B i1 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|764:0:0:2|substate||
+005|30/10/2026|13:42:34.405|rNCur18i2|5B i2 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|765:0:0:2|substate||
+005|30/10/2026|13:42:34.406|rNCur18i3|5B i3 Lo Alarm DC baru|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|766:0:0:2|substate||
+005|30/10/2026|13:42:34.407|rnV1|Panel 3B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|771:0:0:2|substate||
+005|30/10/2026|13:42:34.408|rnV2|Panel 1B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|772:0:0:2|substate||
+005|30/10/2026|13:42:34.410|rnV3|Panel MDB PAC A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|773:0:0:2|substate||
+005|30/10/2026|13:42:34.411|rnV4|Panel 2B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|774:0:0:2|substate||
+005|30/10/2026|13:42:34.412|rnV5|Panel MDB PAC B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|775:0:0:2|substate||
+005|30/10/2026|13:42:34.413|rnV6|Panel UDB DC B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|776:0:0:2|substate||
+005|30/10/2026|13:42:34.414|rnV7|Panel UDB DC A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|777:0:0:2|substate||
+005|30/10/2026|13:42:34.415|rnV8|Panel 3A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|778:0:0:2|substate||
+005|30/10/2026|13:42:34.416|rnV9|Panel MDB A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|779:0:0:2|substate||
+005|30/10/2026|13:42:34.417|rnV10|Panel 2A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|780:0:0:2|substate||
+005|30/10/2026|13:42:34.418|rnV11|Panel 1A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|781:0:0:2|substate||
+005|30/10/2026|13:42:34.419|rnV12|Panel MDB B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|782:0:0:2|substate||
+005|30/10/2026|13:42:34.421|rnV13|Panel MDP DC A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|783:0:0:2|substate||
+005|30/10/2026|13:42:34.422|rnV14|Panel MDP DC B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|784:0:0:2|substate||
+005|30/10/2026|13:42:34.423|rnV15|Panel PDU 4A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|785:0:0:2|substate||
+005|30/10/2026|13:42:34.424|rnV16|Panel PDU 5A Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|786:0:0:2|substate||
+005|30/10/2026|13:42:34.425|rnV17|Panel PDU 4B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|787:0:0:2|substate||
+005|30/10/2026|13:42:34.426|rnV18|Panel PDU 5B Off / low Voltage|1|1|0.000000|1|0| |4|1|          |            |          |            |support| |support| |0.000000|-420|0|788:0:0:2|substate||
+005|30/10/2026|13:42:34.022|bedoor1|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:42:34.867|          |            |support| |support| |0.000000|-420|0|338:0:0:2|substate||
+005|30/10/2026|13:42:34.023|bedoor2|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:42:34.867|          |            |support| |support| |0.000000|-420|0|339:0:0:2|substate||
+005|30/10/2026|13:42:34.024|bedoor3|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:42:34.868|          |            |support| |support| |0.000000|-420|0|340:0:0:2|substate||
+005|30/10/2026|13:42:34.025|bedoor4|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:42:34.868|          |            |support| |support| |0.000000|-420|0|341:0:0:2|substate||
+005|30/10/2026|13:42:34.026|bedoor5|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:42:34.868|          |            |support| |support| |0.000000|-420|0|342:0:0:2|substate||
+005|30/10/2026|13:42:34.027|bedoor6|2nd floor Door Open DC lama|1|0|1.000000|1|0|a|4|1|30/10/2026|13:42:34.868|          |            |support| |support| |0.000000|-420|0|343:0:0:2|substate||

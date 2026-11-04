@@ -1,0 +1,85 @@
+{% from "_icons.html" import icon with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ title }}{% endblock %} · {{ settings.site_name }}</title>
+<link rel="stylesheet" href="/static/app.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    {# brand slot: project name only until there's a logo #}
+    <a class="project" href="/">{{ settings.site_name }}</a>
+    <nav aria-label="Main">
+      {% for group, items in [('Monitor', [('/', 'Overview'), ('/incidents', 'Incidents'), ('/messages', 'Messages')]),
+                              ('Configure', [('/alarm-groups', 'Alarm groups'), ('/rules', 'Rules'), ('/people', 'Contacts'), ('/settings', 'Settings')])] %}
+      <p class="nav-label">{{ group }}</p>
+      {% for href, label in items %}
+      <a href="{{ href }}" {% if path == href or (href != '/' and path.startswith(href)) %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      {% endfor %}
+    </nav>
+    <div class="me">
+      <span>{{ user }}</span>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="page">
+      <header class="pagehead">
+        <div>
+          <h1>{% block heading %}{{ title }}{% endblock %}</h1>
+          {% block subtitle %}{% endblock %}
+        </div>
+        <div class="pagehead-actions">{% block actions %}{% endblock %}</div>
+      </header>
+      <main class="content">
+        {% if request.session.get('default_pw') %}
+        <div class="alert warn" role="alert">{{ icon('alert') }}<div>You're signed in with the default password. <a href="/settings#account">Change it in Settings</a>.</div></div>
+        {% endif %}
+        {% if msg %}
+        <div class="alert {{ 'error' if err else 'success' }}" role="{{ 'alert' if err else 'status' }}">
+          {{ icon('x-circle' if err else 'check-circle') }}<div>{{ msg }}</div>
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="footer-in">
+        <span>© {{ year }} PT Cube Teknologi Indonesia. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+{% if live %}
+<script>
+  // live update: poll a tiny fingerprint, re-render the page content only when something changed
+  (() => {
+    let last = null;
+    async function check() {
+      if (document.hidden) return;
+      try {
+        const r = await fetch('/api/changes', {headers: {Accept: 'application/json'}});
+        if (!r.ok || !r.headers.get('content-type')?.includes('json')) return;
+        const v = (await r.json()).v;
+        if (last !== null && v !== last) {
+          const url = new URL(location.href); url.searchParams.delete('msg'); url.searchParams.delete('err');
+          const html = await (await fetch(url)).text();
+          const fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('main.content');
+          if (fresh) document.querySelector('main.content').innerHTML = fresh.innerHTML;
+        }
+        last = v;
+      } catch (e) { /* server restarting: try again next tick */ }
+    }
+    check(); setInterval(check, 2000);
+    document.addEventListener('visibilitychange', check);
+  })();
+</script>
+{% endif %}
+</body>
+</html>

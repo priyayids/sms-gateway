@@ -1,0 +1,8 @@
+{% from "_icons.html" import icon %}
+<form method="get" class="toolbar date-filter" aria-label="{{ filter_label }}">
+  {% if hidden_name %}<input type="hidden" name="{{ hidden_name }}" value="{{ hidden_value }}">{% endif %}
+  <label>From <input type="date" name="from" value="{{ date_from }}"></label>
+  <label>To <input type="date" name="to" value="{{ date_to }}"></label>
+  <button class="btn btn-secondary btn-sm">{{ icon('search') }} Filter</button>
+  {% if date_from or date_to %}<a class="btn btn-ghost btn-sm" href="{{ clear_url }}">Clear</a>{% endif %}
+</form>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS Alarm Gateway Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  /* Swiss industrial print, same language as the console: paper, ink, hairlines, colour only for state */
+  --paper: #f7f7f5; --surface: #ffffff; --ink: #141414; --ink-2: #4a4a47; --ink-3: #8a8a85;
+  --rule: #e2e2dd; --rule-strong: #c4c4be; --accent: #1f4fd8;
+  --red: #c4271b; --amber: #a15c00; --green: #1d7a3e; --violet: #5b3cc4;
+  --people: #e8eefc; --routing: #fbf1e1; --events: #fbecea; --system: #efefec;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #121212; --surface: #1b1b1a; --ink: #ececea; --ink-2: #b4b4ae; --ink-3: #7c7c77;
+  --rule: #2e2e2c; --rule-strong: #464643; --accent: #7aa2ff;
+  --red: #ff7a6e; --amber: #f0b45a; --green: #6fd294; --violet: #b4a0ff;
+  --people: #1e2a44; --routing: #3a2e17; --events: #3d2220; --system: #262625; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #121212; --surface: #1b1b1a; --ink: #ececea; --ink-2: #b4b4ae; --ink-3: #7c7c77;
+  --rule: #2e2e2c; --rule-strong: #464643; --accent: #7aa2ff;
+  --red: #ff7a6e; --amber: #f0b45a; --green: #6fd294; --violet: #b4a0ff;
+  --people: #1e2a44; --routing: #3a2e17; --events: #3d2220; --system: #262625; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px 80px; }
+header.top { border-bottom: 2px solid var(--ink); padding: 48px 0 24px; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.meta { font: 13px/1.6 var(--mono); color: var(--ink-3); text-align: right; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+nav.toc a { color: var(--ink-2); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+section { padding: 48px 0 8px; border-bottom: 1px solid var(--rule); }
+.sec-head { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; margin-bottom: 20px; }
+.sec-no { font: 500 13px/2.2 var(--mono); color: var(--ink-3); }
+h2 { font-size: 24px; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; margin: 28px 0 10px; }
+.lead { color: var(--ink-2); max-width: 70ch; margin: 6px 0 0; }
+p { max-width: 72ch; }
+figure { margin: 0 0 24px; background: var(--surface); border: 1px solid var(--rule); }
+figure .scroll { padding: 20px; }
+figcaption { border-top: 1px solid var(--rule); padding: 10px 20px; font-size: 13px; color: var(--ink-2); }
+svg { display: block; width: 100%; height: auto; min-width: 880px; font-family: var(--sans); }
+.scroll { overflow-x: auto; }
+code, .mono { font-family: var(--mono); font-size: .9em; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font: 500 11.5px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); padding: 9px 14px; border-bottom: 1px solid var(--rule); }
+td { padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+td.dim { color: var(--ink-3); }
+.key { font: 500 11px/1 var(--mono); padding: 2px 5px; margin-right: 4px; background: var(--system); color: var(--ink-2); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+details.tbl { background: var(--surface); border: 1px solid var(--rule); margin-bottom: 12px; }
+details.tbl summary { cursor: pointer; padding: 12px 14px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid var(--rule); }
+details.tbl summary .mono { font-weight: 500; font-size: 14px; min-width: 150px; }
+.tbl-desc { color: var(--ink-2); font-size: 14px; }
+.lvl { font: 500 11px/1 var(--mono); padding: 2px 6px; background: var(--system); color: var(--ink-2); }
+.lvl.warn { color: var(--amber); background: var(--routing); }
+.lvl.err { color: var(--red); background: var(--events); }
+ol.phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border: 1px solid var(--rule); background: var(--surface); }
+ol.phases li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 8px; padding: 16px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+ol.phases .ph { font: 500 22px/1 var(--mono); color: var(--ink-3); }
+ol.phases b { display: block; }
+ol.phases p { margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px; }
+.risk { border-left: 3px solid var(--amber); background: var(--surface); padding: 12px 16px; margin: 16px 0; max-width: 90ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid var(--rule); background: var(--surface); margin: 20px 0; }
+.fact { padding: 14px 16px; border-right: 1px solid var(--rule); }
+.fact .n { font: 500 26px/1.1 var(--mono); }
+.fact .l { font-size: 13px; color: var(--ink-3); }
+footer { padding: 24px 0; color: var(--ink-3); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* diagram marks */
+.ent-body { fill: var(--surface); stroke: var(--rule-strong); }
+.ent-head { stroke: var(--rule-strong); }
+.people .ent-head, .sw.people { fill: var(--people); }
+.routing .ent-head, .sw.routing { fill: var(--routing); }
+.events .ent-head, .sw.events { fill: var(--events); }
+.system .ent-head, .sw.system { fill: var(--system); }
+.sw { stroke: var(--rule-strong); }
+.ent-name { font: 600 13px var(--mono); fill: var(--ink); }
+.ent-rule { stroke: var(--rule); }
+.col { font: 12px var(--mono); fill: var(--ink); }
+.col.bold { font-weight: 500; }
+.typ { font: 11px var(--mono); fill: var(--ink-3); }
+.k { font: 500 9.5px var(--mono); fill: var(--ink-3); }
+.k.pk { fill: var(--amber); }
+.k.fk { fill: var(--accent); }
+.rel { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+.mk { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+.mk-fill { fill: var(--ink-2); }
+.rel-label, .f-label { font: 11px var(--sans); fill: var(--ink-3); }
+.lg-title { font: 600 12px var(--sans); fill: var(--ink); text-transform: uppercase; letter-spacing: .06em; }
+.lg { font: 12px var(--sans); fill: var(--ink-2); }
+.frame { fill: none; stroke: var(--rule-strong); stroke-dasharray: 4 4; }
+.frame.inner { stroke: var(--ink-2); stroke-dasharray: none; fill: var(--paper); }
+.frame-label { font: 500 11px var(--mono); letter-spacing: .08em; fill: var(--ink-3); }
+.node { fill: var(--surface); stroke: var(--ink-2); }
+.node.store { fill: var(--system); stroke: var(--rule-strong); }
+.node.accent { stroke: var(--accent); stroke-width: 2; }
+.node.warn { stroke: var(--amber); stroke-dasharray: 4 3; }
+.n-title { font: 600 13px var(--sans); fill: var(--ink); }
+.n-sub { font: 11px var(--mono); fill: var(--ink-3); }
+.n-sub.strong { font: 500 11.5px var(--sans); fill: var(--ink); }
+.flow { fill: none; stroke: var(--ink-2); stroke-width: 1.3; }
+.flow.dashed { stroke-dasharray: 5 4; }
+.lane-head { fill: var(--surface); stroke: var(--ink-2); }
+.lane-name { font: 600 12px var(--sans); fill: var(--ink); }
+.lifeline { stroke: var(--rule-strong); stroke-dasharray: 3 4; }
+.s-label { font: 11.5px var(--sans); fill: var(--ink); }
+.num-c { fill: var(--ink); }
+.num { font: 600 10px var(--mono); fill: var(--paper); }
+.state { stroke-width: 1.5; fill: var(--surface); }
+.s-open { stroke: var(--red); } .s-closed { stroke: var(--green); } .s-unrouted { stroke: var(--ink-3); stroke-dasharray: 4 3; }
+.st-name { font: 600 13px var(--mono); fill: var(--ink); }
+.start { fill: var(--ink); }
+@page { size: A4 landscape; margin: 12mm 12mm 14mm; }
+@media print {
+  :root { --paper: #ffffff; color-scheme: light; }
+  body { font-size: 11.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: none; padding: 0; }
+  header.top { padding-top: 0; }
+  nav.toc { display: none; }
+  svg { min-width: 0; width: auto; max-width: 100%; max-height: 128mm; margin: 0 auto; }
+  #states svg, #architecture figure + figure svg { max-height: 70mm; }
+  figure .scroll { padding: 6px; }
+  #erd svg { max-height: 140mm; }
+  #erd figcaption { padding: 4px 12px; }
+  .sec-head { break-after: avoid; }
+  .scroll { overflow: visible; }
+  figure, .facts, ol.phases li, .risk, tr { break-inside: avoid; }
+  section { padding-top: 20px; }
+  #architecture, #erd, #schema, #routes, #deploy { break-before: page; }
+  details.tbl { break-inside: avoid; }
+  details.tbl summary { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+}
+@media (max-width: 700px) { .meta { text-align: left; } .sec-head { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <p class="eyebrow">Project reference · PT Cube Teknologi Indonesia</p>
+    <h1>SMS Alarm Gateway</h1>
+    <p class="lead">AVEVA Edge alarms → SMS through a Teltonika RUT240, one-way, with optional repeat. Site DJP.</p>
+  </div>
+  <div class="meta">State 4 Nov 2026<br>Python 3.12 · FastAPI · SQLite<br>Windows, sms-gateway.exe</div>
+</header>
+<nav class="toc" aria-label="Contents">
+  <a href="#architecture">1 Architecture</a><a href="#flow">2 Alarm → SMS</a><a href="#states">3 Incident states</a>
+  <a href="#erd">4 ERD</a><a href="#schema">5 Schema</a><a href="#routes">6 Routes</a><a href="#config">7 Configuration</a>
+  <a href="#logs">8 Logs</a><a href="#deploy">9 Deploy plan</a>
+</nav>
+
+<div class="facts">
+  <div class="fact"><div class="n">553</div><div class="l">alarm definitions in the DJP project</div></div>
+  <div class="fact"><div class="n">10</div><div class="l">database tables</div></div>
+  <div class="fact"><div class="n">1 s · 10 s · 5 s</div><div class="l">watcher · repeat tick · sender</div></div>
+  <div class="fact"><div class="n">6</div><div class="l">send attempts: 30 s, 1, 2, 5, 10 min</div></div>
+  <div class="fact"><div class="n">:8000</div><div class="l">web console and API</div></div>
+</div>
+
+<section id="architecture">
+  <div class="sec-head"><span class="sec-no">01</span><div><h2>Architecture</h2>
+  <p class="lead">One program on the AVEVA PC: a web console and three background threads. One SQLite file holds everything and doubles as the SMS queue, so a restart loses nothing and never sends twice.</p></div></div>
+  <figure><div class="scroll"><svg viewBox="0 0 1090 570" role="img" aria-label="Architecture: AVEVA writes the alarm file on the Windows PC; inside sms-gateway.exe the watcher feeds the engine, which stores incidents and queued SMS in the SQLite file; the sender sends them through the RUT240 to phones.">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="mk-fill"/></marker></defs>
+<rect class="frame" x="10" y="10" width="820" height="440"/><text class="frame-label" x="24" y="32">WINDOWS PC · AVEVA EDGE</text><rect class="node " x="30" y="60" width="160" height="50"/><text class="n-title" x="110.0" y="82.0" text-anchor="middle">AVEVA runtime</text><text class="n-sub" x="110.0" y="98.0" text-anchor="middle">writes alarm history</text><rect class="node store" x="30" y="170" width="160" height="50"/><text class="n-title" x="110.0" y="192.0" text-anchor="middle">alYYMMDD.alh</text><text class="n-sub" x="110.0" y="208.0" text-anchor="middle">Project\Alarm</text><rect class="node store" x="30" y="300" width="160" height="50"/><text class="n-title" x="110.0" y="322.0" text-anchor="middle">tagl.txt</text><text class="n-sub" x="110.0" y="338.0" text-anchor="middle">Project\Database</text><rect class="frame inner" x="250" y="50" width="560" height="380"/><text class="frame-label" x="264" y="72">SMS-GATEWAY.EXE · ONE PROCESS</text><rect class="node " x="270" y="160" width="130" height="50"/><text class="n-title" x="335.0" y="182.0" text-anchor="middle">Watcher</text><text class="n-sub" x="335.0" y="198.0" text-anchor="middle">every 1 s</text><rect class="node " x="270" y="250" width="130" height="50"/><text class="n-title" x="335.0" y="272.0" text-anchor="middle">Scheduler tick</text><text class="n-sub" x="335.0" y="288.0" text-anchor="middle">every 10 s</text><rect class="node accent" x="450" y="160" width="140" height="50"/><text class="n-title" x="520.0" y="182.0" text-anchor="middle">Engine</text><text class="n-sub" x="520.0" y="198.0" text-anchor="middle">incidents · routing</text><rect class="node " x="640" y="160" width="150" height="50"/><text class="n-title" x="715.0" y="182.0" text-anchor="middle">Sender</text><text class="n-sub" x="715.0" y="198.0" text-anchor="middle">on wake / 5 s</text><rect class="node " x="270" y="340" width="200" height="56"/><text class="n-title" x="370.0" y="365.0" text-anchor="middle">Web console + API</text><text class="n-sub" x="370.0" y="381.0" text-anchor="middle">:8000 · reports · healthz</text><rect class="node store" x="670" y="340" width="130" height="56"/><text class="n-title" x="735.0" y="365.0" text-anchor="middle">config.json</text><text class="n-sub" x="735.0" y="381.0" text-anchor="middle">logs\gateway.log</text><rect class="node store" x="450" y="500" width="140" height="50"/><text class="n-title" x="520.0" y="522.0" text-anchor="middle">smsgw.db</text><text class="n-sub" x="520.0" y="538.0" text-anchor="middle">SQLite: data + SMS queue</text><rect class="node " x="30" y="500" width="160" height="50"/><text class="n-title" x="110.0" y="522.0" text-anchor="middle">Browser</text><text class="n-sub" x="110.0" y="538.0" text-anchor="middle">admin console</text><rect class="node " x="900" y="160" width="170" height="56"/><text class="n-title" x="985.0" y="185.0" text-anchor="middle">RUT240 + SIM</text><text class="n-sub" x="985.0" y="201.0" text-anchor="middle">RutOS 7 REST API</text><rect class="node " x="900" y="340" width="170" height="50"/><text class="n-title" x="985.0" y="365.0" text-anchor="middle">Operators' phones</text><path class="flow " d="M110 110 V170" marker-end="url(#arr)"/><text class="f-label" x="152" y="145" text-anchor="middle">appends lines</text><path class="flow " d="M190 195 H270" marker-end="url(#arr)"/><text class="f-label" x="230" y="188" text-anchor="middle">new bytes</text><path class="flow " d="M400 185 H450" marker-end="url(#arr)"/><text class="f-label" x="425" y="178" text-anchor="middle">events</text><path class="flow " d="M400 275 C 440 275, 470 245, 490 210" marker-end="url(#arr)"/><text class="f-label" x="455" y="270" text-anchor="middle">due</text><path class="flow " d="M590 185 H640" marker-end="url(#arr)"/><text class="f-label" x="615" y="178" text-anchor="middle">wake</text><path class="flow " d="M190 325 C 230 325, 230 368, 270 368" marker-end="url(#arr)"/><text class="f-label" x="228" y="318" text-anchor="middle">Sync</text><path class="flow " d="M520 210 V500" marker-end="url(#arr)"/><text class="f-label" x="528" y="300">incidents +</text><text class="f-label" x="528" y="314">queued SMS</text><path class="flow " d="M650 210 V525 H590" marker-end="url(#arr)"/><text class="f-label" x="700" y="470" text-anchor="middle">claim · mark sent</text><path class="flow " d="M380 396 V525 H450" marker-end="url(#arr)"/><text class="f-label" x="418" y="470" text-anchor="middle">read / write</text><path class="flow " d="M190 525 H330 V396" marker-end="url(#arr)"/><text class="f-label" x="258" y="518" text-anchor="middle">HTTP :8000</text><path class="flow " d="M790 185 H900" marker-end="url(#arr)"/><text class="f-label" x="845" y="177" text-anchor="middle">HTTPS login + send</text><path class="flow " d="M1000 216 V340" marker-end="url(#arr)"/><text class="f-label" x="1020" y="285" text-anchor="middle">SMS</text>
+</svg></div>
+  <figcaption>The watcher reads only new lines of today's alarm file; the engine turns them into incidents and queued SMS in one transaction; the sender drains the queue through the router.</figcaption></figure>
+  <figure><div class="scroll"><svg viewBox="0 0 1020 100" role="img" aria-label="Startup sequence: read config, generate the secret if missing, open or create the database file, create missing tables, create the default admin if there is none, start the background threads and serve the console.">
+<defs><marker id="arr4" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="mk-fill"/></marker></defs>
+<rect class="node" x="10" y="20" width="150" height="58"/><text class="n-sub strong" x="85.0" y="45" text-anchor="middle">Read config.json</text><line class="flow" x1="160" x2="176" y1="49" y2="49" marker-end="url(#arr4)"/><rect class="node" x="178" y="20" width="150" height="58"/><text class="n-sub strong" x="253.0" y="38" text-anchor="middle">Generate secret</text><text class="n-sub strong" x="253.0" y="53" text-anchor="middle">if missing</text><line class="flow" x1="328" x2="344" y1="49" y2="49" marker-end="url(#arr4)"/><rect class="node accent" x="346" y="20" width="150" height="58"/><text class="n-sub strong" x="421.0" y="38" text-anchor="middle">Open or create</text><text class="n-sub strong" x="421.0" y="53" text-anchor="middle">smsgw.db</text><line class="flow" x1="496" x2="512" y1="49" y2="49" marker-end="url(#arr4)"/><rect class="node" x="514" y="20" width="150" height="58"/><text class="n-sub strong" x="589.0" y="38" text-anchor="middle">Create missing</text><text class="n-sub strong" x="589.0" y="53" text-anchor="middle">tables</text><line class="flow" x1="664" x2="680" y1="49" y2="49" marker-end="url(#arr4)"/><rect class="node" x="682" y="20" width="150" height="58"/><text class="n-sub strong" x="757.0" y="38" text-anchor="middle">Create default</text><text class="n-sub strong" x="757.0" y="53" text-anchor="middle">admin if none</text><line class="flow" x1="832" x2="848" y1="49" y2="49" marker-end="url(#arr4)"/><rect class="node" x="850" y="20" width="150" height="58"/><text class="n-sub strong" x="925.0" y="38" text-anchor="middle">Start threads,</text><text class="n-sub strong" x="925.0" y="53" text-anchor="middle">serve console</text>
+</svg></div>
+  <figcaption>Startup. The database file is created if it's missing, and an empty database gets the default user admin / admin123. If the file is damaged, the program logs why and exits, and the Scheduled Task restarts it.</figcaption></figure>
+</section>
+
+<section id="flow">
+  <div class="sec-head"><span class="sec-no">02</span><div><h2>Alarm → SMS</h2>
+  <p class="lead">From an AVEVA alarm line to a delivered SMS. Steps 3 to 7 commit together, which is what makes re-reading the file safe.</p></div></div>
+  <figure><div class="scroll"><svg viewBox="0 0 1020 546" role="img" aria-label="Sequence from an alarm line to a delivered SMS in twelve steps, with dedup, one transaction for incident plus offset, and retry on router errors.">
+<defs><marker id="arr2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="mk-fill"/></marker></defs>
+<rect class="lane-head" x="10" y="10" width="120" height="28"/><text class="lane-name" x="70" y="29" text-anchor="middle">AVEVA file</text><line class="lifeline" x1="70" x2="70" y1="38" y2="536"/><rect class="lane-head" x="156" y="10" width="120" height="28"/><text class="lane-name" x="216" y="29" text-anchor="middle">Watcher</text><line class="lifeline" x1="216" x2="216" y1="38" y2="536"/><rect class="lane-head" x="302" y="10" width="120" height="28"/><text class="lane-name" x="362" y="29" text-anchor="middle">Engine</text><line class="lifeline" x1="362" x2="362" y1="38" y2="536"/><rect class="lane-head" x="448" y="10" width="120" height="28"/><text class="lane-name" x="508" y="29" text-anchor="middle">SQLite</text><line class="lifeline" x1="508" x2="508" y1="38" y2="536"/><rect class="lane-head" x="594" y="10" width="120" height="28"/><text class="lane-name" x="654" y="29" text-anchor="middle">Sender</text><line class="lifeline" x1="654" x2="654" y1="38" y2="536"/><rect class="lane-head" x="740" y="10" width="120" height="28"/><text class="lane-name" x="800" y="29" text-anchor="middle">RUT240</text><line class="lifeline" x1="800" x2="800" y1="38" y2="536"/><rect class="lane-head" x="886" y="10" width="120" height="28"/><text class="lane-name" x="946" y="29" text-anchor="middle">Phone</text><line class="lifeline" x1="946" x2="946" y1="38" y2="536"/><circle class="num-c" cx="16" cy="66" r="9"/><text class="num" x="16" y="70" text-anchor="middle">1</text><line class="flow" x1="70" x2="212" y1="70" y2="70" marker-end="url(#arr2)"/><text class="s-label" x="143.0" y="64" text-anchor="middle">new line: active=1, ack_pending=1</text><circle class="num-c" cx="16" cy="104" r="9"/><text class="num" x="16" y="108" text-anchor="middle">2</text><path class="flow" d="M216 100 h40 v14 h-36" marker-end="url(#arr2)"/><text class="s-label" x="264" y="110">read bytes after offset, parse</text><circle class="num-c" cx="16" cy="142" r="9"/><text class="num" x="16" y="146" text-anchor="middle">3</text><line class="flow" x1="216" x2="358" y1="146" y2="146" marker-end="url(#arr2)"/><text class="s-label" x="289.0" y="140" text-anchor="middle">AlarmEvent</text><circle class="num-c" cx="16" cy="180" r="9"/><text class="num" x="16" y="184" text-anchor="middle">4</text><line class="flow" x1="362" x2="504" y1="184" y2="184" marker-end="url(#arr2)"/><text class="s-label" x="435.0" y="178" text-anchor="middle">seen (tag, message, raised_at)? → stop</text><circle class="num-c" cx="16" cy="218" r="9"/><text class="num" x="16" y="222" text-anchor="middle">5</text><line class="flow" x1="362" x2="504" y1="222" y2="222" marker-end="url(#arr2)"/><text class="s-label" x="435.0" y="216" text-anchor="middle">match rule → INSERT incident (open)</text><circle class="num-c" cx="16" cy="256" r="9"/><text class="num" x="16" y="260" text-anchor="middle">6</text><line class="flow" x1="362" x2="504" y1="260" y2="260" marker-end="url(#arr2)"/><text class="s-label" x="435.0" y="254" text-anchor="middle">INSERT 1 queued SMS per phone</text><circle class="num-c" cx="16" cy="294" r="9"/><text class="num" x="16" y="298" text-anchor="middle">7</text><line class="flow" x1="216" x2="504" y1="298" y2="298" marker-end="url(#arr2)"/><text class="s-label" x="362.0" y="292" text-anchor="middle">save file offset · COMMIT</text><circle class="num-c" cx="16" cy="332" r="9"/><text class="num" x="16" y="336" text-anchor="middle">8</text><line class="flow" x1="216" x2="650" y1="336" y2="336" marker-end="url(#arr2)"/><text class="s-label" x="435.0" y="330" text-anchor="middle">wake</text><circle class="num-c" cx="16" cy="370" r="9"/><text class="num" x="16" y="374" text-anchor="middle">9</text><line class="flow" x1="654" x2="512" y1="374" y2="374" marker-end="url(#arr2)"/><text class="s-label" x="581.0" y="368" text-anchor="middle">read queued, end transaction</text><circle class="num-c" cx="16" cy="408" r="9"/><text class="num" x="16" y="412" text-anchor="middle">10</text><line class="flow" x1="654" x2="796" y1="412" y2="412" marker-end="url(#arr2)"/><text class="s-label" x="727.0" y="406" text-anchor="middle">POST /api/login · /messages/actions/send</text><circle class="num-c" cx="16" cy="446" r="9"/><text class="num" x="16" y="450" text-anchor="middle">11</text><line class="flow" x1="800" x2="942" y1="450" y2="450" marker-end="url(#arr2)"/><text class="s-label" x="873.0" y="444" text-anchor="middle">SMS</text><circle class="num-c" cx="16" cy="484" r="9"/><text class="num" x="16" y="488" text-anchor="middle">12</text><line class="flow" x1="654" x2="512" y1="488" y2="488" marker-end="url(#arr2)"/><text class="s-label" x="581.0" y="482" text-anchor="middle">status = sent  (or retry 30 s … → failed)</text>
+</svg></div>
+  <figcaption>Dedup key is (tag, message, raised_at). Rules: an exact-message rule beats a tag-wide one; rules with no groups are ignored, so the alarm becomes unrouted. Router failures retry with backoff, then the SMS is marked failed and can be retried from Messages.</figcaption></figure>
+  <div class="grid2">
+    <div><h3>Other mechanisms</h3><div class="scroll"><table><thead><tr><th>Mechanism</th><th>Behaviour</th></tr></thead><tbody><tr><td class="">Back to normal</td><td class="">Line with active=0; back-to-normal SMS with the value at that moment; incident closed</td></tr><tr><td class="">Repeat</td><td class="">One Settings switch, off by default: every 1–30 min, up to 1–20 times, while open</td></tr><tr><td class="">AVEVA ack lines</td><td class="">Read and ignored; only back to normal closes an incident</td></tr><tr><td class="">SMS time</td><td class="">From the alarm log, not the gateway clock</td></tr><tr><td class="">Flood guard</td><td class="">More than 10 new alarms in one read → one summary SMS per person</td></tr><tr><td class="">First start</td><td class="">Begins at the end of today&#x27;s file: history is not texted</td></tr></tbody></table></div></div>
+  </div>
+</section>
+
+<section id="states">
+  <div class="sec-head"><span class="sec-no">03</span><div><h2>Incident states</h2>
+  <p class="lead">Every alarm occurrence is one incident. Only open incidents repeat, if repeat is switched on.</p></div></div>
+  <figure><div class="scroll"><svg viewBox="0 0 700 250" role="img" aria-label="Incident states: open or unrouted at raise; open and unrouted go to closed on back to normal; ticks repeat while open if repeat is switched on.">
+<defs><marker id="arr3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="mk-fill"/></marker></defs>
+<circle class="start" cx="40" cy="133" r="9"/><rect class="state s-open" x="200" y="40" width="130" height="46" rx="23"/><text class="st-name" x="265" y="68" text-anchor="middle">open</text><rect class="state s-unrouted" x="200" y="180" width="130" height="46" rx="23"/><text class="st-name" x="265" y="208" text-anchor="middle">unrouted</text><rect class="state s-closed" x="540" y="180" width="130" height="46" rx="23"/><text class="st-name" x="605" y="208" text-anchor="middle">closed</text><path class="flow" d="M49 128 C 90 100, 140 66, 200 63" marker-end="url(#arr3)"/><text class="f-label" x="30" y="72" text-anchor="start">rule with recipients</text><path class="flow" d="M49 138 C 90 170, 140 200, 200 203" marker-end="url(#arr3)"/><text class="f-label" x="60" y="206" text-anchor="start">no rule</text><path class="flow" d="M330 80 C 430 120, 470 160, 540 192" marker-end="url(#arr3)"/><text class="f-label" x="470" y="125" text-anchor="start">back to normal</text><path class="flow" d="M330 203 H540" marker-end="url(#arr3)"/><text class="f-label" x="435" y="196" text-anchor="middle">back to normal</text><path class="flow" d="M250 40 C 235 4, 300 4, 285 40" marker-end="url(#arr3)"/><text class="f-label" x="302" y="18">tick: repeat</text>
+</svg></div>
+  <figcaption>The scheduler tick checks open incidents whose next_action_at has passed, every 10 seconds.</figcaption></figure>
+</section>
+
+<section id="erd">
+  <div class="sec-head"><span class="sec-no">04</span><div><h2>Entity relationship diagram</h2>
+  <p class="lead">Nine tables in four roles. Colours mark the role; lines run from the referenced key (bar) to the foreign key (crow's foot).</p></div></div>
+  <figure><div class="scroll"><svg viewBox="0 0 1270 820" role="img" aria-label="Entity relationship diagram of the 9 gateway tables: contacts and groups linked by group_members; rules linked to groups by rule_groups; incidents reference rules; messages reference incidents; users and file_offsets stand alone.">
+<defs>
+<marker id="many" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 6 L12 0 M0 6 L12 6 M0 6 L12 12" class="mk"/></marker>
+<marker id="one" viewBox="0 0 12 12" refX="2" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M6 0 V12 M10 0 V12" class="mk"/></marker>
+</defs>
+<path class="rel" d="M286 61.5 H311.0 V80.5 H336" marker-start="url(#one)" marker-end="url(#many)"/><text class="rel-label" x="309" y="55.5" text-anchor="middle">is in</text><path class="rel" d="M652 61.5 H602" marker-start="url(#one)" marker-end="url(#many)"/><text class="rel-label" x="627" y="55.5" text-anchor="middle">has</text><path class="rel" d="M712 111 V230" marker-start="url(#one)" marker-end="url(#many)"/><text class="rel-label" x="756" y="175" text-anchor="middle">notified by</text><path class="rel" d="M968 271.5 H918" marker-start="url(#one)" marker-end="url(#many)"/><text class="rel-label" x="935" y="265.5" text-anchor="middle">notifies</text><path class="rel" d="M1028 378 V530.5 H918" marker-start="url(#one)" marker-end="url(#many)"/><text class="rel-label" x="1028" y="546.5" text-anchor="middle">matched</text><path class="rel" d="M652 511.5 H627.0 V530.5 H602" marker-start="url(#one)" marker-end="url(#many)"/><text class="rel-label" x="627" y="505.5" text-anchor="middle">produces</text>
+<g class="ent people">
+<rect class="ent-body" x="20" y="20" width="266" height="110"/>
+<rect class="ent-head" x="20" y="20" width="266" height="30"/>
+<text class="ent-name" x="32" y="40">contacts</text>
+<text class="k pk" x="30" y="65.5">PK</text>
+<text class="col bold" x="78" y="65.5">id</text>
+<text class="typ" x="276" y="65.5" text-anchor="end">integer</text>
+<line class="ent-rule" x1="20" x2="286" y1="71" y2="71"/>
+<text class="k " x="30" y="84.5"></text>
+<text class="col" x="78" y="84.5">name</text>
+<text class="typ" x="276" y="84.5" text-anchor="end">varchar(100)</text>
+<line class="ent-rule" x1="20" x2="286" y1="90" y2="90"/>
+<text class="k " x="30" y="103.5">UK</text>
+<text class="col" x="78" y="103.5">phone</text>
+<text class="typ" x="276" y="103.5" text-anchor="end">varchar(20)</text>
+<line class="ent-rule" x1="20" x2="286" y1="109" y2="109"/>
+<text class="k " x="30" y="122.5"></text>
+<text class="col" x="78" y="122.5">active</text>
+<text class="typ" x="276" y="122.5" text-anchor="end">boolean</text>
+</g>
+<g class="ent people">
+<rect class="ent-body" x="336" y="20" width="266" height="72"/>
+<rect class="ent-head" x="336" y="20" width="266" height="30"/>
+<text class="ent-name" x="348" y="40">group_members</text>
+<text class="k pk" x="346" y="65.5">PK FK</text>
+<text class="col bold" x="394" y="65.5">group_id</text>
+<text class="typ" x="592" y="65.5" text-anchor="end">int</text>
+<line class="ent-rule" x1="336" x2="602" y1="71" y2="71"/>
+<text class="k pk" x="346" y="84.5">PK FK</text>
+<text class="col bold" x="394" y="84.5">contact_id</text>
+<text class="typ" x="592" y="84.5" text-anchor="end">int</text>
+</g>
+<g class="ent people">
+<rect class="ent-body" x="652" y="20" width="266" height="91"/>
+<rect class="ent-head" x="652" y="20" width="266" height="30"/>
+<text class="ent-name" x="664" y="40">groups</text>
+<text class="k pk" x="662" y="65.5">PK</text>
+<text class="col bold" x="710" y="65.5">id</text>
+<text class="typ" x="908" y="65.5" text-anchor="end">integer</text>
+<line class="ent-rule" x1="652" x2="918" y1="71" y2="71"/>
+<text class="k " x="662" y="84.5">UK</text>
+<text class="col" x="710" y="84.5">name</text>
+<text class="typ" x="908" y="84.5" text-anchor="end">varchar(100)</text>
+<line class="ent-rule" x1="652" x2="918" y1="90" y2="90"/>
+<text class="k " x="662" y="103.5"></text>
+<text class="col" x="710" y="103.5">description</text>
+<text class="typ" x="908" y="103.5" text-anchor="end">varchar(255)</text>
+</g>
+<g class="ent system">
+<rect class="ent-body" x="20" y="230" width="266" height="91"/>
+<rect class="ent-head" x="20" y="230" width="266" height="30"/>
+<text class="ent-name" x="32" y="250">users</text>
+<text class="k pk" x="30" y="275.5">PK</text>
+<text class="col bold" x="78" y="275.5">id</text>
+<text class="typ" x="276" y="275.5" text-anchor="end">integer</text>
+<line class="ent-rule" x1="20" x2="286" y1="281" y2="281"/>
+<text class="k " x="30" y="294.5">UK</text>
+<text class="col" x="78" y="294.5">username</text>
+<text class="typ" x="276" y="294.5" text-anchor="end">varchar(50)</text>
+<line class="ent-rule" x1="20" x2="286" y1="300" y2="300"/>
+<text class="k " x="30" y="313.5"></text>
+<text class="col" x="78" y="313.5">password_hash</text>
+<text class="typ" x="276" y="313.5" text-anchor="end">varchar(255)</text>
+</g>
+<g class="ent system">
+<rect class="ent-body" x="20" y="380" width="266" height="91"/>
+<rect class="ent-head" x="20" y="380" width="266" height="30"/>
+<text class="ent-name" x="32" y="400">file_offsets</text>
+<text class="k pk" x="30" y="425.5">PK</text>
+<text class="col bold" x="78" y="425.5">file_name</text>
+<text class="typ" x="276" y="425.5" text-anchor="end">varchar(50)</text>
+<line class="ent-rule" x1="20" x2="286" y1="431" y2="431"/>
+<text class="k " x="30" y="444.5"></text>
+<text class="col" x="78" y="444.5">byte_offset</text>
+<text class="typ" x="276" y="444.5" text-anchor="end">int</text>
+<line class="ent-rule" x1="20" x2="286" y1="450" y2="450"/>
+<text class="k " x="30" y="463.5"></text>
+<text class="col" x="78" y="463.5">updated_at</text>
+<text class="typ" x="276" y="463.5" text-anchor="end">datetime UTC</text>
+</g>
+<g class="ent routing">
+<rect class="ent-body" x="652" y="230" width="266" height="72"/>
+<rect class="ent-head" x="652" y="230" width="266" height="30"/>
+<text class="ent-name" x="664" y="250">rule_groups</text>
+<text class="k pk" x="662" y="275.5">PK FK</text>
+<text class="col bold" x="710" y="275.5">rule_id</text>
+<text class="typ" x="908" y="275.5" text-anchor="end">int</text>
+<line class="ent-rule" x1="652" x2="918" y1="281" y2="281"/>
+<text class="k pk" x="662" y="294.5">PK FK</text>
+<text class="col bold" x="710" y="294.5">group_id</text>
+<text class="typ" x="908" y="294.5" text-anchor="end">int</text>
+</g>
+<g class="ent routing">
+<rect class="ent-body" x="968" y="230" width="266" height="148"/>
+<rect class="ent-head" x="968" y="230" width="266" height="30"/>
+<text class="ent-name" x="980" y="250">rules</text>
+<text class="k pk" x="978" y="275.5">PK</text>
+<text class="col bold" x="1026" y="275.5">id</text>
+<text class="typ" x="1224" y="275.5" text-anchor="end">integer</text>
+<line class="ent-rule" x1="968" x2="1234" y1="281" y2="281"/>
+<text class="k " x="978" y="294.5">IX</text>
+<text class="col" x="1026" y="294.5">tag</text>
+<text class="typ" x="1224" y="294.5" text-anchor="end">varchar(255)</text>
+<line class="ent-rule" x1="968" x2="1234" y1="300" y2="300"/>
+<text class="k " x="978" y="313.5"></text>
+<text class="col" x="1026" y="313.5">message</text>
+<text class="typ" x="1224" y="313.5" text-anchor="end">varchar(255)</text>
+<line class="ent-rule" x1="968" x2="1234" y1="319" y2="319"/>
+<text class="k " x="978" y="332.5"></text>
+<text class="col" x="1026" y="332.5">description</text>
+<text class="typ" x="1224" y="332.5" text-anchor="end">varchar(255)</text>
+<line class="ent-rule" x1="968" x2="1234" y1="338" y2="338"/>
+<text class="k " x="978" y="351.5"></text>
+<text class="col" x="1026" y="351.5">enabled</text>
+<text class="typ" x="1224" y="351.5" text-anchor="end">boolean</text>
+<line class="ent-rule" x1="968" x2="1234" y1="357" y2="357"/>
+<text class="k " x="978" y="370.5"></text>
+<text class="col" x="1026" y="370.5">in_project</text>
+<text class="typ" x="1224" y="370.5" text-anchor="end">boolean</text>
+</g>
+<g class="ent events">
+<rect class="ent-body" x="652" y="470" width="266" height="262"/>
+<rect class="ent-head" x="652" y="470" width="266" height="30"/>
+<text class="ent-name" x="664" y="490">incidents</text>
+<text class="k pk" x="662" y="515.5">PK</text>
+<text class="col bold" x="710" y="515.5">id</text>
+<text class="typ" x="908" y="515.5" text-anchor="end">integer</text>
+<line class="ent-rule" x1="652" x2="918" y1="521" y2="521"/>
+<text class="k fk" x="662" y="534.5">FK</text>
+<text class="col" x="710" y="534.5">rule_id</text>
+<text class="typ" x="908" y="534.5" text-anchor="end">int</text>
+<line class="ent-rule" x1="652" x2="918" y1="540" y2="540"/>
+<text class="k " x="662" y="553.5">UQ</text>
+<text class="col" x="710" y="553.5">tag</text>
+<text class="typ" x="908" y="553.5" text-anchor="end">varchar(255)</text>
+<line class="ent-rule" x1="652" x2="918" y1="559" y2="559"/>
+<text class="k " x="662" y="572.5">UQ</text>
+<text class="col" x="710" y="572.5">message</text>
+<text class="typ" x="908" y="572.5" text-anchor="end">varchar(255)</text>
+<line class="ent-rule" x1="652" x2="918" y1="578" y2="578"/>
+<text class="k " x="662" y="591.5"></text>
+<text class="col" x="710" y="591.5">value</text>
+<text class="typ" x="908" y="591.5" text-anchor="end">varchar(50)</text>
+<line class="ent-rule" x1="652" x2="918" y1="597" y2="597"/>
+<text class="k " x="662" y="610.5">UQ</text>
+<text class="col" x="710" y="610.5">raised_at</text>
+<text class="typ" x="908" y="610.5" text-anchor="end">datetime UTC</text>
+<line class="ent-rule" x1="652" x2="918" y1="616" y2="616"/>
+<text class="k " x="662" y="629.5">IX</text>
+<text class="col" x="710" y="629.5">state</text>
+<text class="typ" x="908" y="629.5" text-anchor="end">varchar(10)</text>
+<line class="ent-rule" x1="652" x2="918" y1="635" y2="635"/>
+<text class="k " x="662" y="648.5"></text>
+<text class="col" x="710" y="648.5">normalized_at</text>
+<text class="typ" x="908" y="648.5" text-anchor="end">datetime UTC</text>
+<line class="ent-rule" x1="652" x2="918" y1="654" y2="654"/>
+<text class="k " x="662" y="667.5"></text>
+<text class="col" x="710" y="667.5">repeats_sent</text>
+<text class="typ" x="908" y="667.5" text-anchor="end">int</text>
+<line class="ent-rule" x1="652" x2="918" y1="673" y2="673"/>
+<text class="k " x="662" y="686.5"></text>
+<text class="col" x="710" y="686.5">last_notified_at</text>
+<text class="typ" x="908" y="686.5" text-anchor="end">datetime UTC</text>
+<line class="ent-rule" x1="652" x2="918" y1="692" y2="692"/>
+<text class="k " x="662" y="705.5">IX</text>
+<text class="col" x="710" y="705.5">next_action_at</text>
+<text class="typ" x="908" y="705.5" text-anchor="end">datetime UTC</text>
+<line class="ent-rule" x1="652" x2="918" y1="711" y2="711"/>
+<text class="k " x="662" y="724.5"></text>
+<text class="col" x="710" y="724.5">created_at</text>
+<text class="typ" x="908" y="724.5" text-anchor="end">datetime UTC</text>
+</g>
+<g class="ent events">
+<rect class="ent-body" x="336" y="470" width="266" height="224"/>
+<rect class="ent-head" x="336" y="470" width="266" height="30"/>
+<text class="ent-name" x="348" y="490">messages</text>
+<text class="k pk" x="346" y="515.5">PK</text>
+<text class="col bold" x="394" y="515.5">id</text>
+<text class="typ" x="592" y="515.5" text-anchor="end">integer</text>
+<line class="ent-rule" x1="336" x2="602" y1="521" y2="521"/>
+<text class="k fk" x="346" y="534.5">FK</text>
+<text class="col" x="394" y="534.5">incident_id</text>
+<text class="typ" x="592" y="534.5" text-anchor="end">int</text>
+<line class="ent-rule" x1="336" x2="602" y1="540" y2="540"/>
+<text class="k " x="346" y="553.5"></text>
+<text class="col" x="394" y="553.5">phone</text>
+<text class="typ" x="592" y="553.5" text-anchor="end">varchar(20)</text>
+<line class="ent-rule" x1="336" x2="602" y1="559" y2="559"/>
+<text class="k " x="346" y="572.5"></text>
+<text class="col" x="394" y="572.5">body</text>
+<text class="typ" x="592" y="572.5" text-anchor="end">text</text>
+<line class="ent-rule" x1="336" x2="602" y1="578" y2="578"/>
+<text class="k " x="346" y="591.5">IX</text>
+<text class="col" x="394" y="591.5">status</text>
+<text class="typ" x="592" y="591.5" text-anchor="end">varchar(10)</text>
+<line class="ent-rule" x1="336" x2="602" y1="597" y2="597"/>
+<text class="k " x="346" y="610.5"></text>
+<text class="col" x="394" y="610.5">attempts</text>
+<text class="typ" x="592" y="610.5" text-anchor="end">int</text>
+<line class="ent-rule" x1="336" x2="602" y1="616" y2="616"/>
+<text class="k " x="346" y="629.5"></text>
+<text class="col" x="394" y="629.5">next_attempt_at</text>
+<text class="typ" x="592" y="629.5" text-anchor="end">datetime UTC</text>
+<line class="ent-rule" x1="336" x2="602" y1="635" y2="635"/>
+<text class="k " x="346" y="648.5"></text>
+<text class="col" x="394" y="648.5">error</text>
+<text class="typ" x="592" y="648.5" text-anchor="end">text</text>
+<line class="ent-rule" x1="336" x2="602" y1="654" y2="654"/>
+<text class="k " x="346" y="667.5"></text>
+<text class="col" x="394" y="667.5">created_at</text>
+<text class="typ" x="592" y="667.5" text-anchor="end">datetime UTC</text>
+<line class="ent-rule" x1="336" x2="602" y1="673" y2="673"/>
+<text class="k " x="346" y="686.5"></text>
+<text class="col" x="394" y="686.5">sent_at</text>
+<text class="typ" x="592" y="686.5" text-anchor="end">datetime UTC</text>
+</g>
+<g class="legend" transform="translate(20 520)"><text class="lg-title" x="0" y="0">How to read</text><line class="rel" x1="0" x2="60" y1="22" y2="22" marker-start="url(#one)" marker-end="url(#many)"/><text class="lg" x="72" y="26">one → many</text><text class="k pk" x="0" y="50">PK</text><text class="lg" x="30" y="50">primary key</text><text class="k fk" x="0" y="70">FK</text><text class="lg" x="30" y="70">foreign key</text><text class="k" x="0" y="90">UK</text><text class="lg" x="30" y="90">unique</text><text class="k" x="0" y="110">UQ</text><text class="lg" x="30" y="110">unique together (dedup key)</text><text class="k" x="0" y="130">IX</text><text class="lg" x="30" y="130">indexed</text><rect class="sw people" x="0" y="148" width="12" height="12"/><text class="lg" x="20" y="158">people</text><rect class="sw routing" x="90" y="148" width="12" height="12"/><text class="lg" x="110" y="158">routing</text><rect class="sw events" x="0" y="172" width="12" height="12"/><text class="lg" x="20" y="182">events</text><rect class="sw system" x="90" y="172" width="12" height="12"/><text class="lg" x="110" y="182">standalone</text></g>
+</svg></div>
+  <figcaption>Contacts and groups are many-to-many through group_members. Rules pick groups through rule_groups. Incidents point to the rule that matched (null when unrouted); messages point to their incident (null for tests and flood summaries).</figcaption></figure>
+  <h3>What a delete takes with it</h3>
+  <div class="scroll"><table><thead><tr><th>Delete</th><th>Effect</th></tr></thead><tbody><tr><td class="">Contact</td><td class="">removed from all groups (cascade)</td></tr><tr><td class="">Group</td><td class="">removed from rules (cascade)</td></tr><tr><td class="">Rule</td><td class="">group links deleted; old incidents keep their data, rule_id → NULL</td></tr><tr><td class="">Incident</td><td class="">not deletable in the console; messages would keep their data, incident_id → NULL</td></tr></tbody></table></div>
+</section>
+
+<section id="schema">
+  <div class="sec-head"><span class="sec-no">05</span><div><h2>Schema in detail</h2>
+  <p class="lead">SQLite, in one file next to the program: smsgw.db. Tables are created at startup. All times are stored in UTC.</p></div></div>
+  <details class="tbl" open><summary><span class="mono">contacts</span><span class="tbl-desc">People who receive SMS. Phone stored as E.164 (+62…); 08… is converted on entry.</span></summary>
+<table><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Notes</th></tr></thead><tbody><tr><td class="mono">id</td><td class="mono dim">integer</td><td><span class=key>PK</span></td><td></td></tr><tr><td class="mono">name</td><td class="mono dim">varchar(100)</td><td></td><td></td></tr><tr><td class="mono">phone</td><td class="mono dim">varchar(20)</td><td><span class=key>UK</span></td><td></td></tr><tr><td class="mono">active</td><td class="mono dim">boolean</td><td></td><td>false = paused: stays in groups, not texted</td></tr></tbody></table></details>
+<details class="tbl" open><summary><span class="mono">groups</span><span class="tbl-desc">Named lists of contacts. A contact can be in several groups.</span></summary>
+<table><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Notes</th></tr></thead><tbody><tr><td class="mono">id</td><td class="mono dim">integer</td><td><span class=key>PK</span></td><td></td></tr><tr><td class="mono">name</td><td class="mono dim">varchar(100)</td><td><span class=key>UK</span></td><td></td></tr><tr><td class="mono">description</td><td class="mono dim">varchar(255)</td><td></td><td></td></tr></tbody></table></details>
+<details class="tbl" open><summary><span class="mono">group_members</span><span class="tbl-desc">Contact ↔ group. Both FKs ON DELETE CASCADE.</span></summary>
+<table><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Notes</th></tr></thead><tbody><tr><td class="mono">group_id</td><td class="mono dim">int</td><td><span class=key>PK</span><span class=key>FK</span></td><td></td></tr><tr><td class="mono">contact_id</td><td class="mono dim">int</td><td><span class=key>PK</span><span class=key>FK</span></td><td></td></tr></tbody></table></details>
+<details class="tbl" open><summary><span class="mono">rules</span><span class="tbl-desc">One per alarm (tag + message) or per tag (message NULL). Created by hand or by Sync from AVEVA project.</span></summary>
+<table><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Notes</th></tr></thead><tbody><tr><td class="mono">id</td><td class="mono dim">integer</td><td><span class=key>PK</span></td><td></td></tr><tr><td class="mono">tag</td><td class="mono dim">varchar(255)</td><td><span class=key>IX</span></td><td></td></tr><tr><td class="mono">message</td><td class="mono dim">varchar(255)</td><td></td><td>NULL = every message of the tag; an exact-message rule wins over a tag-wide one</td></tr><tr><td class="mono">description</td><td class="mono dim">varchar(255)</td><td></td><td>synced from the AVEVA tag description</td></tr><tr><td class="mono">enabled</td><td class="mono dim">boolean</td><td></td><td></td></tr><tr><td class="mono">in_project</td><td class="mono dim">boolean</td><td></td><td>set by Sync: true / false (removed from project) / NULL (never synced)</td></tr></tbody></table></details>
+<details class="tbl" open><summary><span class="mono">rule_groups</span><span class="tbl-desc">Rule ↔ group: who gets the alarm. Both FKs ON DELETE CASCADE. A rule with no groups is ignored.</span></summary>
+<table><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Notes</th></tr></thead><tbody><tr><td class="mono">rule_id</td><td class="mono dim">int</td><td><span class=key>PK</span><span class=key>FK</span></td><td></td></tr><tr><td class="mono">group_id</td><td class="mono dim">int</td><td><span class=key>PK</span><span class=key>FK</span></td><td></td></tr></tbody></table></details>
+<details class="tbl" open><summary><span class="mono">incidents</span><span class="tbl-desc">One alarm occurrence from raise to back to normal.</span></summary>
+<table><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Notes</th></tr></thead><tbody><tr><td class="mono">id</td><td class="mono dim">integer</td><td><span class=key>PK</span></td><td></td></tr><tr><td class="mono">rule_id</td><td class="mono dim">int</td><td><span class=key>FK</span></td><td>ON DELETE SET NULL; NULL = unrouted</td></tr><tr><td class="mono">tag</td><td class="mono dim">varchar(255)</td><td><span class=key>UQ</span></td><td></td></tr><tr><td class="mono">message</td><td class="mono dim">varchar(255)</td><td><span class=key>UQ</span></td><td></td></tr><tr><td class="mono">value</td><td class="mono dim">varchar(50)</td><td></td><td>value at raise, as AVEVA logs it (28.000000)</td></tr><tr><td class="mono">raised_at</td><td class="mono dim">datetime UTC</td><td><span class=key>UQ</span></td><td></td></tr><tr><td class="mono">state</td><td class="mono dim">varchar(10)</td><td><span class=key>IX</span></td><td>open · closed · unrouted</td></tr><tr><td class="mono">normalized_at</td><td class="mono dim">datetime UTC</td><td></td><td></td></tr><tr><td class="mono">repeats_sent</td><td class="mono dim">int</td><td></td><td></td></tr><tr><td class="mono">last_notified_at</td><td class="mono dim">datetime UTC</td><td></td><td></td></tr><tr><td class="mono">next_action_at</td><td class="mono dim">datetime UTC</td><td><span class=key>IX</span></td><td>when the tick must look again; NULL = nothing pending</td></tr><tr><td class="mono">created_at</td><td class="mono dim">datetime UTC</td><td></td><td></td></tr></tbody></table></details>
+<details class="tbl" open><summary><span class="mono">messages</span><span class="tbl-desc">Outbox. Every SMS is first queued here, then sent by the sender thread.</span></summary>
+<table><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Notes</th></tr></thead><tbody><tr><td class="mono">id</td><td class="mono dim">integer</td><td><span class=key>PK</span></td><td></td></tr><tr><td class="mono">incident_id</td><td class="mono dim">int</td><td><span class=key>FK</span></td><td>ON DELETE SET NULL; NULL for test SMS, flood summaries</td></tr><tr><td class="mono">phone</td><td class="mono dim">varchar(20)</td><td></td><td></td></tr><tr><td class="mono">body</td><td class="mono dim">text</td><td></td><td></td></tr><tr><td class="mono">status</td><td class="mono dim">varchar(10)</td><td><span class=key>IX</span></td><td>queued → sent | failed</td></tr><tr><td class="mono">attempts</td><td class="mono dim">int</td><td></td><td></td></tr><tr><td class="mono">next_attempt_at</td><td class="mono dim">datetime UTC</td><td></td><td></td></tr><tr><td class="mono">error</td><td class="mono dim">text</td><td></td><td>last router error, shown on the Messages page</td></tr><tr><td class="mono">created_at</td><td class="mono dim">datetime UTC</td><td></td><td></td></tr><tr><td class="mono">sent_at</td><td class="mono dim">datetime UTC</td><td></td><td></td></tr></tbody></table></details>
+<details class="tbl" open><summary><span class="mono">file_offsets</span><span class="tbl-desc">Watcher bookmark per alarm file: read only new complete lines.</span></summary>
+<table><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Notes</th></tr></thead><tbody><tr><td class="mono">file_name</td><td class="mono dim">varchar(50)</td><td><span class=key>PK</span></td><td></td></tr><tr><td class="mono">byte_offset</td><td class="mono dim">int</td><td></td><td></td></tr><tr><td class="mono">updated_at</td><td class="mono dim">datetime UTC</td><td></td><td></td></tr></tbody></table></details>
+<details class="tbl" open><summary><span class="mono">users</span><span class="tbl-desc">Console accounts, argon2 hashes. Empty database → admin / admin123.</span></summary>
+<table><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Notes</th></tr></thead><tbody><tr><td class="mono">id</td><td class="mono dim">integer</td><td><span class=key>PK</span></td><td></td></tr><tr><td class="mono">username</td><td class="mono dim">varchar(50)</td><td><span class=key>UK</span></td><td></td></tr><tr><td class="mono">password_hash</td><td class="mono dim">varchar(255)</td><td></td><td></td></tr></tbody></table></details>
+</section>
+
+<section id="routes">
+  <div class="sec-head"><span class="sec-no">06</span><div><h2>Routes</h2>
+  <p class="lead">Server-rendered pages and form posts; three machine endpoints. Sessions last 12 h (SameSite=Strict).</p></div></div>
+  <h3>Pages (sign-in required)</h3><div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>Does</th></tr></thead><tbody><tr><td class="mono">GET</td><td class="mono">/</td><td class="">Overview: stats, active alarms, system status, recent SMS · live</td></tr><tr><td class="mono">GET</td><td class="mono">/incidents?state=&amp;from=&amp;to=</td><td class="">All alarm occurrences, filter by state and raise date · live</td></tr><tr><td class="mono">GET</td><td class="mono">/incidents/export</td><td class="">Download matching incidents as Excel</td></tr><tr><td class="mono">GET</td><td class="mono">/incidents/{id}/report.pdf</td><td class="">Download one incident as PDF</td></tr><tr><td class="mono">GET</td><td class="mono">/incidents/{id}</td><td class="">One incident with its SMS timeline · live</td></tr><tr><td class="mono">GET</td><td class="mono">/messages?status=&amp;from=&amp;to=</td><td class="">SMS log, filter by status and date · live</td></tr><tr><td class="mono">GET</td><td class="mono">/messages/inbox?from=&amp;to=</td><td class="">Messages on the router SIM, filter by router date</td></tr><tr><td class="mono">GET</td><td class="mono">/alarm-groups?q=</td><td class="">Alarm × group matrix, filter</td></tr><tr><td class="mono">GET</td><td class="mono">/rules</td><td class="">Rules with recipients</td></tr><tr><td class="mono">GET</td><td class="mono">/people</td><td class="">Contacts and groups</td></tr><tr><td class="mono">GET</td><td class="mono">/settings</td><td class="">Configuration, test alarm, test SMS, account</td></tr></tbody></table></div><h3>Actions (POST, sign-in required)</h3><div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>Does</th></tr></thead><tbody><tr><td class="mono">POST</td><td class="mono">/rules/import</td><td class="">Sync from AVEVA project</td></tr><tr><td class="mono">POST</td><td class="mono">/rules/delete-gone</td><td class="">Delete rules marked not in project</td></tr><tr><td class="mono">POST</td><td class="mono">/alarm-groups</td><td class="">Save group ticks (rows shown only)</td></tr><tr><td class="mono">POST</td><td class="mono">/rules · /rules/{id} · /rules/{id}/delete</td><td class="">Create, update, delete a rule</td></tr><tr><td class="mono">POST</td><td class="mono">/contacts · …/toggle · …/delete</td><td class="">Contacts</td></tr><tr><td class="mono">POST</td><td class="mono">/groups · …/delete · …/members · …/members/{cid}/delete</td><td class="">Groups and members</td></tr><tr><td class="mono">POST</td><td class="mono">/messages/{id}/retry</td><td class="">Re-queue a failed SMS</td></tr><tr><td class="mono">POST</td><td class="mono">/messages/inbox/delete</td><td class="">Delete received SMS from the SIM, after confirmation</td></tr><tr><td class="mono">POST</td><td class="mono">/settings</td><td class="">Save configuration (database tested first)</td></tr><tr><td class="mono">GET</td><td class="mono">/settings/browse?path=</td><td class="">Folder picker: the server&#x27;s folder names, never files</td></tr><tr><td class="mono">POST</td><td class="mono">/settings/test-sms</td><td class="">Queue a plain test SMS</td></tr><tr><td class="mono">POST</td><td class="mono">/test-alarm</td><td class="">Fake alarm raise / normal, really sent</td></tr><tr><td class="mono">POST</td><td class="mono">/account/password</td><td class="">Change own password</td></tr></tbody></table></div><h3>Machine and auth</h3><div class="scroll"><table><thead><tr><th>Method</th><th>Path</th><th>Does</th></tr></thead><tbody><tr><td class="mono">GET</td><td class="mono">/healthz</td><td class="">No auth. 200 ok / 503 degraded, JSON</td></tr><tr><td class="mono">GET</td><td class="mono">/api/changes</td><td class="">Fingerprint for live pages</td></tr><tr><td class="mono">GET POST</td><td class="mono">/login · /logout</td><td class="">Session</td></tr></tbody></table></div>
+  <h3>Router API used (RutOS 7)</h3>
+  <div class="scroll"><table><thead><tr><th>Call</th><th>When</th></tr></thead><tbody><tr><td class="mono">POST /api/login → bearer token</td><td class="">before sending; again on HTTP 401</td></tr><tr><td class="mono">POST /api/messages/actions/send {{data: {{number, message, modem}}}}</td><td class="">each SMS</td></tr><tr><td class="mono">GET /api/modems/status</td><td class="">once a minute, for the health panel</td></tr></tbody></table></div>
+</section>
+
+<section id="config">
+  <div class="sec-head"><span class="sec-no">07</span><div><h2>Configuration</h2>
+  <p class="lead">Edited on the Settings page and saved to config.json next to the exe. Priority: environment variables, then config.json, then .env (development). Applied at once except the web port.</p></div></div>
+  <div class="scroll"><table><thead><tr><th>Key</th><th>Default</th><th>Notes</th></tr></thead><tbody><tr><td class="mono">site_name</td><td class="mono">DJP</td><td class="">Project name: top-left and {site} in SMS</td></tr><tr><td class="mono">site_tz</td><td class="mono">Asia/Jakarta</td><td class="">Time zone for SMS times</td></tr><tr><td class="mono">project_path</td><td class="mono">—</td><td class="">AVEVA project folder (tagl.txt + Alarm)</td></tr><tr><td class="mono">alarm_dir</td><td class="mono">empty</td><td class="">empty = &lt;project&gt;\Alarm</td></tr><tr><td class="mono">alarm_start_at</td><td class="mono">end</td><td class="">skip today&#x27;s history on the very first start</td></tr><tr><td class="mono">rut_url / rut_user / rut_password</td><td class="mono">https://192.168.1.1</td><td class="">RUT240 address and user</td></tr><tr><td class="mono">rut_modem / rut_verify_tls</td><td class="mono">1-1 / false</td><td class="">modem id; self-signed certificate</td></tr><tr><td class="mono">alarm_sms / normal_sms</td><td class="mono">time, site, alarm, value</td><td class="">{time} {site} {tag} {message} {value} {id}</td></tr><tr><td class="mono">flood_threshold</td><td class="mono">10</td><td class="">more new alarms at once → one summary SMS; config.json only, restart needed</td></tr><tr><td class="mono">send_on_normal</td><td class="mono">true</td><td class="">send back-to-normal SMS</td></tr><tr><td class="mono">repeat_enabled</td><td class="mono">false</td><td class="">global repeat switch</td></tr><tr><td class="mono">repeat_interval_min</td><td class="mono">10</td><td class="">1 to 30 minutes</td></tr><tr><td class="mono">repeat_max</td><td class="mono">3</td><td class="">1 to 20 repeats per alarm</td></tr><tr><td class="mono">web_port</td><td class="mono">8000</td><td class="">restart needed</td></tr><tr><td class="mono">session_secret</td><td class="mono">generated</td><td class=""></td></tr></tbody></table></div>
+  <div class="risk">config.json holds the router and database passwords and the secrets. Keep the folder readable by Administrators and SYSTEM only.</div>
+</section>
+
+<section id="logs">
+  <div class="sec-head"><span class="sec-no">08</span><div><h2>Logs and monitoring</h2>
+  <p class="lead">logs\gateway.log next to the exe, rotated at 5 MB, 5 old files kept. The Overview page and GET /healthz show the same health.</p></div></div>
+  <div class="scroll"><table><thead><tr><th>Level</th><th>Message</th><th>Means</th></tr></thead><tbody><tr><td><span class="lvl">INFO</span></td><td class="mono">processed N alarm lines</td><td class="">watcher read new lines</td></tr><tr><td><span class="lvl">INFO</span></td><td class="mono">incident #N opened: tag / message (rule #R)</td><td class="">alarm will be texted</td></tr><tr><td><span class="lvl">INFO</span></td><td class="mono">unrouted alarm tag / message</td><td class="">no rule with recipients</td></tr><tr><td><span class="lvl">INFO</span></td><td class="mono">SMS #N sent to +62… (incident I)</td><td class="">router accepted it</td></tr><tr><td><span class="lvl warn">WARN</span></td><td class="mono">send to +62… failed (k): …</td><td class="">router error, will retry</td></tr><tr><td><span class="lvl err">ERROR</span></td><td class="mono">SMS #N to +62… FAILED after k attempts</td><td class="">gave up; Retry on Messages</td></tr><tr><td><span class="lvl">INFO</span></td><td class="mono">incident #N closed (back to normal)</td><td class=""></td></tr><tr><td><span class="lvl warn">WARN</span></td><td class="mono">flood: N alarms in one read, sending summaries</td><td class="">flood guard</td></tr><tr><td><span class="lvl err">ERROR</span></td><td class="mono">watcher / tick / sender failed + traceback</td><td class="">loop error; shown on Overview</td></tr></tbody></table></div>
+</section>
+
+<section id="deploy">
+  <div class="sec-head"><span class="sec-no">09</span><div><h2>Deploy plan · Windows</h2>
+  <p class="lead">Seven steps. Full commands are in gateway/README.md; DJP checks and cut-over are in docs/DEPLOY-WINDOWS.md.</p></div></div>
+  <ol class="phases"><li><span class="ph">0</span><div><b>Check first</b><p>Server reaches RUT240 (Test-NetConnection 192.168.1.1 -Port 443) · router signal · build PC with internet · clock UTC+7 · port 8000 free · old gateway running?</p></div></li><li><span class="ph">1</span><div><b>Build</b><p>On a Windows PC with internet: packaging\build.bat</p></div></li><li><span class="ph">2</span><div><b>Copy</b><p>dist files to C:\SMSGateway</p></div></li><li><span class="ph">3</span><div><b>Install</b><p>install-service.ps1 as Admin</p></div></li><li><span class="ph">4</span><div><b>Settings</b><p>Browse to the project folder (green) · router address/user · change admin password · alarm groups</p></div></li><li><span class="ph">5</span><div><b>Test</b><p>Test SMS · Test alarm · one real AVEVA alarm · reports · reboot without login</p></div></li><li><span class="ph">6</span><div><b>Cut over</b><p>Move old gateway startup shortcuts to a backup folder · reboot · one SMS per alarm · first backup</p></div></li></ol>
+  <div class="risk"><b>Check first:</b> the RUT240 is cabled to the development PC at 192.168.1.1, while the AVEVA PC is on Wi-Fi 192.168.55.x. The AVEVA PC must reach the router before anything can be sent. The exe has not been built on Windows yet; the runbook has a run-from-source fallback. The 2012 gateway may still run on that PC: switch it off only after phase 6 passes.</div>
+  <h3>Rollback</h3>
+  <p>Run uninstall-service.ps1 as Administrator, move the old startup shortcuts back, reboot. Nothing in the AVEVA project is changed by the gateway.</p>
+</section>
+
+<footer><span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span><span class="mono">docs/PROJECT.md · docs/DEPLOY-WINDOWS.md</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% set title = "Rules" %}
+{% macro rule_fields(r=None, tag='', message='') %}
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required value="{{ r.tag if r else tag }}" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="{{ (r.message or '') if r else message }}" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple size="4">
+      {% for g in groups %}<option value="{{ g.id }}" {% if r and g in r.groups %}selected{% endif %}>{{ g.name }} ({{ g.members|length }})</option>{% endfor %}
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="{{ r.description if r else '' }}" placeholder="Shown in the console"></label>
+</div>
+{% endmacro %}
+{% block subtitle %}<p>Decide who gets an SMS for which AVEVA alarm. Repeat SMS is set in <a href="/settings">Settings</a>.</p>{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="#new" onclick="document.getElementById('new').open=true">{{ icon('plus') }} New rule</a>{% endblock %}
+{% block content %}
+<div class="stack">
+  {% if unassigned %}
+  <div class="alert warn">{{ icon('grid') }}<div>{{ unassigned }} alarm{{ 's' if unassigned != 1 }} have no group, so nobody is texted for them.
+    Assign groups in <a href="/alarm-groups">Alarm groups</a>.</div></div>
+  {% endif %}
+  {% if not groups %}
+  <div class="alert warn">{{ icon('alert') }}<div>Create a <a href="/people">contact group</a> first. Rules send SMS to groups.</div></div>
+  {% endif %}
+
+  <details class="card new" id="new" {% if new_tag or not rules %}open{% endif %}>
+    <summary class="card-head"><h2>New rule</h2><span class="btn btn-secondary btn-sm">{{ icon('plus') }} Add a rule</span></summary>
+    <form method="post" action="/rules" class="card-body">
+      {{ rule_fields(tag=new_tag, message=new_message) }}
+      <div class="form-actions"><button class="btn btn-primary">Create rule</button></div>
+    </form>
+  </details>
+
+  <section class="card">
+    <div class="card-head"><h2>Rules</h2><span class="sub">{{ rules|length }} configured</span></div>
+    {% for r in rules %}
+    <details class="item" id="rule-{{ r.id }}">
+      <summary>
+        <div><div class="row-title">{{ r.description or r.message or ('All alarms of ' ~ r.tag) }}</div>
+          <div class="faint"><span class="tag">{{ r.tag }}</span>{% if r.message %} · “{{ r.message }}”{% endif %}</div></div>
+        <div class="hide-sm">{% for g in r.groups %}<span class="chip" style="padding-right:8px">{{ g.name }}</span>{% else %}<span class="faint">no groups: nobody texted</span>{% endfor %}</div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          {% if not r.enabled %}<span class="badge unrouted">disabled</span>{% endif %}<span class="chev">{{ icon('chevron') }}</span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/{{ r.id }}">
+          {{ rule_fields(r) }}
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" {% if r.enabled %}checked{% endif %}> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/{{ r.id }}/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm">{{ icon('trash') }} Delete rule</button></form>
+      </div>
+    </details>
+    {% else %}
+    <div class="empty">{{ icon('route') }}<b>No rules yet</b>Alarms show up as unrouted until a rule sends them to a group.</div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

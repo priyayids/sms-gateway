@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% set live = true %}
+{% set title = "Incident #" ~ i.id %}
+{% block heading %}{{ i.message }}{% endblock %}
+{% block subtitle %}<p><a class="back" href="/incidents">{{ icon('arrow-left') }} Incidents</a>
+  · #{{ i.id }} · <span class="tag">{{ i.tag }}</span></p>{% endblock %}
+{% block actions %}
+{% if i.state == 'unrouted' %}
+<a class="btn btn-primary" href="/rules?tag={{ i.tag|urlencode }}&message={{ i.message|urlencode }}#new">{{ icon('plus') }} Create rule</a>
+{% endif %}
+<a class="btn btn-secondary" href="/incidents/{{ i.id }}/report.pdf">{{ icon('download') }} PDF report</a>
+{% endblock %}
+{% block content %}
+<div class="grid-main">
+  <section class="card">
+    <div class="card-head"><h2>SMS history</h2><span class="sub">{{ messages|length }} message{{ 's' if messages|length != 1 }}</span></div>
+    <div class="card-body">
+      {% if messages %}
+      <ol class="timeline">
+        {% for m in messages %}
+        <li>
+          <span class="mark" style="background:var(--{{ {'sent':'green','queued':'amber'}.get(m.status, 'red') }})"></span>
+          <div><b>SMS to {{ m.phone }}</b> <span class="badge {{ m.status }}">{{ m.status }}</span>
+            <span class="when">· {{ (m.sent_at or m.created_at)|local }}</span></div>
+          <pre class="sms muted">{{ m.body }}</pre>
+          {% if m.error %}<div class="err-text">{{ m.error }}{% if m.attempts %} (attempt {{ m.attempts }}){% endif %}</div>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <div class="empty">{{ icon('message') }}<b>No SMS for this alarm</b>{% if i.state == 'unrouted' %}No rule matched it.{% else %}It may have been part of a flood summary.{% endif %}</div>
+      {% endif %}
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>Details</h2><span class="badge {{ i.state }}">{{ i.state }}</span></div>
+    <div class="card-body">
+      <dl class="kv" style="grid-template-columns:120px 1fr">
+        <dt>Raised</dt><dd>{{ i.raised_at|local }}<div class="faint">{{ i.raised_at|ago }}</div></dd>
+        <dt>Value</dt><dd>{{ i.value or '–' }}</dd>
+        <dt>Rule</dt><dd>{% if i.rule %}<a href="/rules#rule-{{ i.rule.id }}">{{ i.rule.description or i.rule.tag }}</a>{% else %}<span class="muted">none</span>{% endif %}</dd>
+        <dt>Normalized</dt><dd>{{ i.normalized_at|local if i.normalized_at else '–' }}</dd>
+        <dt>Repeats</dt><dd>{{ i.repeats_sent }}</dd>
+        {% if i.next_action_at %}<dt>Next action</dt><dd>{{ i.next_action_at|local }}</dd>{% endif %}
+      </dl>
+    </div>
+  </section>
+</div>
+{% endblock %}
