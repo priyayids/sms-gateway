@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% set live = true %}
+{% set title = "Messages" %}
+{% block subtitle %}<p>Every SMS sent through the RUT240, newest first.</p>{% endblock %}
+{% block content %}
+{% with filter_label="Filter by message date", hidden_name="status", hidden_value=status, clear_url="/messages" ~ ("?status=" ~ status if status else "") %}{% include "_date_filter.html" %}{% endwith %}
+{% include "_messages_tabs.html" %}
+<section class="card">{% include "_messages_table.html" %}</section>
+{% if total > limit %}<p class="faint" style="margin-top:10px">Showing the newest {{ limit }} of {{ total }}. Narrow the dates to see older messages.</p>{% endif %}
+{% endblock %}

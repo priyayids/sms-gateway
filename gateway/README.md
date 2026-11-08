@@ -25,25 +25,29 @@ AVEVA Edge ──writes──► Alarm\alYYMMDD.alh ──read every 1 s──�
 
 Not needed on the server: Python, uv, Docker, IIS, a database server or internet.
 
-### Step 1: Get the deploy folder
+### Step 1: Get the exe
 
-Everything for the server is in the repository's [`deploy`](../deploy) folder, with a short guide in `INSTALL.txt`. Copy the whole folder to `C:\SMSGateway\` on the server. Use a local disk, and avoid `C:\Users\…` and `Program Files`.
+Everything for the server is `sms-gateway.exe` in the repository's [`deploy`](../deploy) folder, with a short guide in `INSTALL.txt`.
 
 The exe (about 32 MB) isn't stored in git, so get it one of these ways:
 - **GitHub:** on the repository's Actions page, run **Build Windows deploy folder** and download `sms-gateway-deploy`. This needs no Windows PC.
 - **A Windows PC with internet and uv:** run `gateway\packaging\build.bat`.
 - **Linux with Docker:** run `gateway/packaging/wine/build-exe.sh` from the repository root. It builds under Wine, so test the exe on real Windows.
 
-If Windows Defender quarantines the unsigned exe, add an exclusion for `C:\SMSGateway`. The exclusion also stops antivirus from locking the database file.
-
 ### Step 2: Install
 
-In PowerShell **as Administrator**:
-```powershell
-cd C:\SMSGateway
-powershell -ExecutionPolicy Bypass -File install-service.ps1
-```
-This creates a Scheduled Task named **SMS Gateway** that starts at boot with no login, restarts if it stops, and opens port 8000 in the firewall.
+Copy `sms-gateway.exe` to the server, double-click it and answer **Yes** when Windows asks for permission. If Windows says *Windows protected your PC*, press **More info**, then **Run anyway**. The exe isn't code-signed. If Windows Defender quarantines it, allow it or add an exclusion for `C:\SMSGateway`. The exclusion also stops antivirus from locking the database file.
+
+In about a minute your browser opens the console. The install did this:
+- copied the program to `C:\SMSGateway`
+- made that folder readable only by Administrators and SYSTEM, because `config.json` holds passwords and `smsgw.db` holds phone numbers. Normal users can only run the exe
+- created a Scheduled Task named **SMS Gateway** that starts at boot with no login. The task keeps a small supervisor running, which restarts the server about 15 seconds after any crash and logs it
+- opened the web port in the firewall
+- added an **SMS Gateway** shortcut on the desktop, and **Stop** and **Uninstall** in the Start Menu
+
+The exe you copied can be deleted afterwards.
+
+Two things the gateway can't do itself, so set them up on the server: **power-on after a power cut** (BIOS setting *Restore on AC power loss*), and **starting AVEVA Edge at boot**. Without AVEVA there are no alarms to send, and **Overview can still show Operational**, because it can't tell "AVEVA is off" from "no alarms today".
 
 ### Step 3: Configure in the browser
 
@@ -61,11 +65,6 @@ Then:
 3. Press **Alarm groups → Sync from AVEVA project** to load the alarm list.
 4. Tick who gets each alarm in **Alarm groups**. An alarm with no group is recorded but texts nobody.
 
-Only the Administrators and SYSTEM accounts should be able to read this folder, because `config.json` holds passwords and `smsgw.db` holds phone numbers. In an Administrator PowerShell:
-```powershell
-icacls C:\SMSGateway /inheritance:r /grant:r "SYSTEM:(OI)(CI)F" "Administrators:(OI)(CI)F"
-```
-
 ### Step 4: Test
 
 | Test | Expected |
@@ -81,17 +80,17 @@ If an old SMS system is still running, switch it off only after these pass. Unti
 
 ## Start, stop and update
 
-Run these in PowerShell **as Administrator**:
-
-| Action | Command |
+| Action | How |
 |---|---|
-| Start | `Start-ScheduledTask "SMS Gateway"` |
-| Stop | `Stop-ScheduledTask "SMS Gateway"; Get-Process sms-gateway -ErrorAction SilentlyContinue \| Stop-Process -Force` |
-| Status | `Get-ScheduledTask "SMS Gateway"`, or open `http://localhost:8000/healthz` |
-| Watch the log | `Get-Content C:\SMSGateway\logs\gateway.log -Wait -Tail 50` |
-| Remove | `powershell -ExecutionPolicy Bypass -File C:\SMSGateway\uninstall-service.ps1` (keeps `config.json`, logs and the database) |
+| Open or start | Double-click **SMS Gateway** on the desktop. If the gateway is stopped, it starts it first, and Windows asks for permission once |
+| Stop | Start Menu → **SMS Gateway → Stop SMS Gateway** |
+| Status | **Overview** in the console, or `http://localhost:8000/healthz` |
+| Read the log | `C:\SMSGateway\logs\gateway.log`, in Notepad |
+| Remove | Start Menu → **SMS Gateway → Uninstall SMS Gateway**. Keeps `config.json`, logs and the database |
 
-**Update:** stop the gateway, back up the database, replace `sms-gateway.exe`, then start it. `config.json` and the data stay. New tables are added at startup, but a release that changes existing tables needs its own upgrade step, so read its notes first.
+**Update:** back up the database, then double-click the new `sms-gateway.exe` and answer **Yes**. It stops the old one, replaces it and starts it. `config.json` and the data stay. New tables are added at startup, but a release that changes existing tables needs its own upgrade step, so read its notes first.
+
+**Changed the web port?** Double-click `sms-gateway.exe` again, so the shortcut and firewall rule use the new port.
 
 ## Files on the server
 
@@ -102,7 +101,6 @@ Run these in PowerShell **as Administrator**:
 | `smsgw.db-wal`, `smsgw.db-shm` | SQLite's working files, next to the database. Normal to see. Never delete them while the database matters: they can hold recent data |
 | `config.json` | All settings. Created at first start. Keep it private and back it up |
 | `logs\gateway.log` | Events. Rotates at 5 MB and keeps 5 old files |
-| `install-service.ps1`, `uninstall-service.ps1` | Add or remove the Scheduled Task and firewall rule |
 
 ## Configuration
 
@@ -152,7 +150,7 @@ Two format rules if you edit by hand:
 | `repeat_enabled` | `false` | Resend the alarm SMS while it stays active | Yes |
 | `repeat_interval_min` | `10` | Minutes between repeats, 1 to 30 | Yes |
 | `repeat_max` | `3` | Repeats per alarm, 1 to 20 | Yes |
-| `web_port` | `8000` | Console port. Needs a restart, and rerun `install-service.ps1` to update the firewall rule | Yes |
+| `web_port` | `8000` | Console port. Double-click `sms-gateway.exe` again to apply it to the gateway, shortcut and firewall rule | Yes |
 | `flood_threshold` | `10` | More new alarms than this at once sends one summary per person | File only |
 | `web_host` | `0.0.0.0` | Network address the console listens on | File only |
 | `session_secret` | Generated on first start | Signs console logins. Changing it signs everyone out | File only |
@@ -167,13 +165,10 @@ The database is one SQLite file built into the program, `C:\SMSGateway\smsgw.db`
 
 There's no automatic backup yet. Stop the gateway so the copy is consistent, copy every `smsgw.db*` file along with `config.json`, then start it again. It takes seconds. Alarms written during the stop are picked up from the alarm log on restart.
 
-Run this as Administrator. `D:\backup` is an example; use another disk or PC:
-```powershell
-Stop-ScheduledTask "SMS Gateway"; Get-Process sms-gateway -ErrorAction SilentlyContinue | Stop-Process -Force
-$to = "D:\backup\smsgw-$(Get-Date -Format yyyyMMdd-HHmm)"; New-Item -ItemType Directory $to | Out-Null
-Copy-Item C:\SMSGateway\smsgw.db*, C:\SMSGateway\config.json $to
-Start-ScheduledTask "SMS Gateway"
-```
+1. Stop the gateway: Start Menu → **SMS Gateway → Stop SMS Gateway**.
+2. In File Explorer, open `C:\SMSGateway`. If Windows says you don't have permission, press **Continue**.
+3. Copy every `smsgw.db*` file and `config.json` to another disk or PC.
+4. Double-click **SMS Gateway** on the desktop to start it again.
 
 ### Restore
 
@@ -203,7 +198,7 @@ Tables are described in [PROJECT.md](../docs/PROJECT.md#4-data-model).
 
 | Symptom | Likely cause and fix |
 |---|---|
-| Console doesn't open at all | Read the end of `logs\gateway.log`. `file is not a database`: `smsgw.db` is damaged, so restore a backup. Port in use: another program has the port, so check with `netstat -ano \| findstr :8000` |
+| Console doesn't open at all | Read the end of `logs\gateway.log`. `file is not a database`: `smsgw.db` is damaged, so restore a backup. Port in use: the installer names the port, so close the other program or change `web_port` |
 | `database is locked` in the log | Another program has `smsgw.db` open, such as DB Browser or antivirus. Close it, and work on a copy |
 | **Alarm folder not reachable** | Wrong project folder, or a mapped drive. Use a local path |
 | Alarm feed is fine but no incidents | AVEVA has written no alarm today, or the alarm has no group (see **Incidents → Unrouted**) |
@@ -213,7 +208,7 @@ Tables are described in [PROJECT.md](../docs/PROJECT.md#4-data-model).
 | The same SMS arrives twice | A send can time out on the gateway's side and still go out from the router, and then the retry sends it again. Fix the signal first |
 | **Check credit** times out | Same cause as SMS timeouts: the router isn't getting an answer from the mobile network. Check the signal, then try the SIM in a phone and dial the code there |
 | SMS `sent` but not received | The router accepted it. Check the SIM's credit and the phone number |
-| Can't open the console from another PC | Check the firewall rule with `Get-NetFirewallRule -DisplayName "SMS Gateway"`, or rerun `install-service.ps1` |
+| Can't open the console from another PC | Double-click `sms-gateway.exe` again to recreate the firewall rule |
 | Forgot the admin password | Stop the gateway. Open the **live** `smsgw.db` in DB Browser, run `DELETE FROM users;`, press **Write Changes** and close it. Start the gateway: `admin / admin123` is created again |
 
 ## Develop (Linux or Windows)

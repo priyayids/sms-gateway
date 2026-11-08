@@ -1,0 +1,30 @@
+{% from "_icons.html" import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · {{ settings.site_name }}</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/djp-theme.css">
+</head>
+<body class="bare">
+<svg class="waves" viewBox="0 0 1080 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-60 420 C 200 260, 420 640, 700 440 S 1000 300, 1160 460"/>
+  <path d="M-60 600 C 240 480, 460 820, 760 620 S 1020 520, 1160 660"/>
+  <path d="M-60 800 C 280 700, 500 960, 800 800 S 1040 720, 1160 860"/>
+</svg>
+<main class="auth">
+  <p class="eyebrow">SMS Gateway</p>
+  <h1>Sign in</h1>
+  <form method="post" action="/login" class="auth-form">
+    {% if msg %}<div class="alert {{ 'error' if err else 'success' }}" role="{{ 'alert' if err else 'status' }}">{{ icon('x-circle' if err else 'check-circle') }}<div>{{ msg }}</div></div>{% endif %}
+    {% if demo_user %}<p class="note">Development: sign-in is filled in from <code>DEMO_LOGIN</code>.</p>{% endif %}
+    <label class="field"><span>Username</span><input name="username" autocomplete="username" required autofocus value="{{ demo_user }}"></label>
+    <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required value="{{ demo_password }}"></label>
+    <button class="btn btn-primary">Sign in</button>
+  </form>
+</main>
+<footer class="footer"><div class="footer-in"><span>© {{ year }} PT Cube Teknologi Indonesia. All rights reserved.</span></div></footer>
+</body>
+</html>

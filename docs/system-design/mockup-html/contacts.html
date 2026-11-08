@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacts &amp; groups · DJP</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/djp-theme.css">
+
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    
+    <a class="project" href="overview.html">DJP</a>
+    <nav aria-label="Main">
+      
+      <p class="nav-label">Monitor</p>
+      
+      <a href="overview.html">Overview</a>
+      
+      <a href="incidents.html">Incidents</a>
+      
+      <a href="messages.html">Messages</a>
+      
+      
+      <p class="nav-label">Configure</p>
+      
+      <a href="alarm-groups.html">Alarm groups</a>
+      
+      <a href="rules.html">Rules</a>
+      
+      <a href="contacts.html" aria-current="page">Contacts</a>
+      
+      <a href="settings.html">Settings</a>
+      
+      
+    </nav>
+    <div class="me">
+      <span>admin</span>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="page">
+      <header class="pagehead">
+        <div>
+          <h1>Contacts &amp; groups</h1>
+          <p>People who receive alarm SMS, organised into groups that rules can target.</p>
+        </div>
+        <div class="pagehead-actions"></div>
+      </header>
+      <main class="content">
+        
+        
+        
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head"><h2>Contacts</h2><span class="sub">7 people</span></div>
+    <form method="post" action="/contacts" class="card-body" style="border-bottom:1px solid var(--border)">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr auto">
+        <label class="field"><span>Name</span><input name="name" required="" placeholder="Full name"></label>
+        <label class="field"><span>Mobile number</span><input name="phone" type="tel" required="" placeholder="0812… or +62812…"></label>
+        <div><button class="btn btn-primary"><i class="fi" aria-hidden="true"></i> Add</button></div>
+      </div>
+    </form>
+    
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>Groups</th><th>Status</th><th class="num"></th></tr></thead>
+      <tbody>
+      
+      <tr>
+        <td><div class="row-title">Cadangan (nonaktif)</div><div class="faint">+6281200000017</div></td>
+        <td><span class="faint">none</span></td>
+        <td><form class="inline" method="post" action="/contacts/7/toggle">
+          <button class="btn btn-ghost btn-sm" title="Click to resume SMS to Cadangan (nonaktif)">
+            <span class="badge unrouted">paused</span></button></form></td>
+        <td class="actions"><form class="inline" method="post" action="/contacts/7/delete" onsubmit="return confirm('Delete Cadangan (nonaktif)?')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete Cadangan (nonaktif)"><i class="fi" aria-hidden="true"></i></button></form></td>
+      </tr>
+      
+      <tr>
+        <td><div class="row-title">Manajer Data Center</div><div class="faint">+6281200000016</div></td>
+        <td><span class="chip" style="padding-right:8px">Manajemen</span></td>
+        <td><form class="inline" method="post" action="/contacts/6/toggle">
+          <button class="btn btn-ghost btn-sm" title="Click to pause SMS to Manajer Data Center">
+            <span class="badge closed">active</span></button></form></td>
+        <td class="actions"><form class="inline" method="post" action="/contacts/6/delete" onsubmit="return confirm('Delete Manajer Data Center?')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete Manajer Data Center"><i class="fi" aria-hidden="true"></i></button></form></td>
+      </tr>
+      
+      <tr>
+        <td><div class="row-title">Operator Shift A</div><div class="faint">+6281200000011</div></td>
+        <td><span class="chip" style="padding-right:8px">Operator</span></td>
+        <td><form class="inline" method="post" action="/contacts/1/toggle">
+          <button class="btn btn-ghost btn-sm" title="Click to pause SMS to Operator Shift A">
+            <span class="badge closed">active</span></button></form></td>
+        <td class="actions"><form class="inline" method="post" action="/contacts/1/delete" onsubmit="return confirm('Delete Operator Shift A?')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete Operator Shift A"><i class="fi" aria-hidden="true"></i></button></form></td>
+      </tr>
+      
+      <tr>
+        <td><div class="row-title">Operator Shift B</div><div class="faint">+6281200000012</div></td>
+        <td><span class="chip" style="padding-right:8px">Operator</span></td>
+        <td><form class="inline" method="post" action="/contacts/2/toggle">
+          <button class="btn btn-ghost btn-sm" title="Click to pause SMS to Operator Shift B">
+            <span class="badge closed">active</span></button></form></td>
+        <td class="actions"><form class="inline" method="post" action="/contacts/2/delete" onsubmit="return confirm('Delete Operator Shift B?')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete Operator Shift B"><i class="fi" aria-hidden="true"></i></button></form></td>
+      </tr>
+      
+      <tr>
+        <td><div class="row-title">Supervisor Fasilitas</div><div class="faint">+6281200000015</div></td>
+        <td><span class="chip" style="padding-right:8px">Manajemen</span></td>
+        <td><form class="inline" method="post" action="/contacts/5/toggle">
+          <button class="btn btn-ghost btn-sm" title="Click to pause SMS to Supervisor Fasilitas">
+            <span class="badge closed">active</span></button></form></td>
+        <td class="actions"><form class="inline" method="post" action="/contacts/5/delete" onsubmit="return confirm('Delete Supervisor Fasilitas?')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete Supervisor Fasilitas"><i class="fi" aria-hidden="true"></i></button></form></td>
+      </tr>
+      
+      <tr>
+        <td><div class="row-title">Teknisi HVAC</div><div class="faint">+6281200000013</div></td>
+        <td><span class="chip" style="padding-right:8px">Teknisi</span></td>
+        <td><form class="inline" method="post" action="/contacts/3/toggle">
+          <button class="btn btn-ghost btn-sm" title="Click to pause SMS to Teknisi HVAC">
+            <span class="badge closed">active</span></button></form></td>
+        <td class="actions"><form class="inline" method="post" action="/contacts/3/delete" onsubmit="return confirm('Delete Teknisi HVAC?')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete Teknisi HVAC"><i class="fi" aria-hidden="true"></i></button></form></td>
+      </tr>
+      
+      <tr>
+        <td><div class="row-title">Teknisi Listrik</div><div class="faint">+6281200000014</div></td>
+        <td><span class="chip" style="padding-right:8px">Teknisi</span></td>
+        <td><form class="inline" method="post" action="/contacts/4/toggle">
+          <button class="btn btn-ghost btn-sm" title="Click to pause SMS to Teknisi Listrik">
+            <span class="badge closed">active</span></button></form></td>
+        <td class="actions"><form class="inline" method="post" action="/contacts/4/delete" onsubmit="return confirm('Delete Teknisi Listrik?')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete Teknisi Listrik"><i class="fi" aria-hidden="true"></i></button></form></td>
+      </tr>
+      
+      </tbody>
+    </table></div>
+    
+  </section>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>New group</h2></div>
+      <form method="post" action="/groups" class="card-body">
+        <div class="form-grid" style="grid-template-columns:1fr 1fr auto">
+          <label class="field"><span>Name</span><input name="name" required="" placeholder="e.g. Operators shift A"></label>
+          <label class="field"><span>Description</span><input name="description" placeholder="optional"></label>
+          <div><button class="btn btn-primary"><i class="fi" aria-hidden="true"></i> Create</button></div>
+        </div>
+      </form>
+    </section>
+    
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Manajemen</h2><div class="sub">Eskalasi</div></div>
+        <form method="post" action="/groups/3/delete" onsubmit="return confirm('Delete group Manajemen? Rules lose this group.')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete group Manajemen"><i class="fi" aria-hidden="true"></i></button></form>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom:12px">
+          
+          <span class="chip">Supervisor Fasilitas
+            <form method="post" action="/groups/3/members/5/delete"><button aria-label="Remove Supervisor Fasilitas from Manajemen">×</button></form></span>
+          
+          <span class="chip">Manajer Data Center
+            <form method="post" action="/groups/3/members/6/delete"><button aria-label="Remove Manajer Data Center from Manajemen">×</button></form></span>
+          
+        </div>
+        
+        
+        <form method="post" action="/groups/3/members" style="display:flex;gap:8px">
+          <label class="sr-only" for="add-3">Add member to Manajemen</label>
+          <select id="add-3" name="contact_id" required=""><option value="7">Cadangan (nonaktif) · +6281200000017</option><option value="1">Operator Shift A · +6281200000011</option><option value="2">Operator Shift B · +6281200000012</option><option value="3">Teknisi HVAC · +6281200000013</option><option value="4">Teknisi Listrik · +6281200000014</option></select>
+          <button class="btn btn-secondary">Add</button>
+        </form>
+        
+      </div>
+    </section>
+    
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Operator</h2><div class="sub">Ruang kontrol, 24 jam</div></div>
+        <form method="post" action="/groups/1/delete" onsubmit="return confirm('Delete group Operator? Rules lose this group.')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete group Operator"><i class="fi" aria-hidden="true"></i></button></form>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom:12px">
+          
+          <span class="chip">Operator Shift A
+            <form method="post" action="/groups/1/members/1/delete"><button aria-label="Remove Operator Shift A from Operator">×</button></form></span>
+          
+          <span class="chip">Operator Shift B
+            <form method="post" action="/groups/1/members/2/delete"><button aria-label="Remove Operator Shift B from Operator">×</button></form></span>
+          
+        </div>
+        
+        
+        <form method="post" action="/groups/1/members" style="display:flex;gap:8px">
+          <label class="sr-only" for="add-1">Add member to Operator</label>
+          <select id="add-1" name="contact_id" required=""><option value="7">Cadangan (nonaktif) · +6281200000017</option><option value="6">Manajer Data Center · +6281200000016</option><option value="5">Supervisor Fasilitas · +6281200000015</option><option value="3">Teknisi HVAC · +6281200000013</option><option value="4">Teknisi Listrik · +6281200000014</option></select>
+          <button class="btn btn-secondary">Add</button>
+        </form>
+        
+      </div>
+    </section>
+    
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Teknisi</h2><div class="sub">HVAC dan listrik</div></div>
+        <form method="post" action="/groups/2/delete" onsubmit="return confirm('Delete group Teknisi? Rules lose this group.')">
+          <button class="btn btn-ghost btn-sm" aria-label="Delete group Teknisi"><i class="fi" aria-hidden="true"></i></button></form>
+      </div>
+      <div class="card-body">
+        <div style="margin-bottom:12px">
+          
+          <span class="chip">Teknisi HVAC
+            <form method="post" action="/groups/2/members/3/delete"><button aria-label="Remove Teknisi HVAC from Teknisi">×</button></form></span>
+          
+          <span class="chip">Teknisi Listrik
+            <form method="post" action="/groups/2/members/4/delete"><button aria-label="Remove Teknisi Listrik from Teknisi">×</button></form></span>
+          
+        </div>
+        
+        
+        <form method="post" action="/groups/2/members" style="display:flex;gap:8px">
+          <label class="sr-only" for="add-2">Add member to Teknisi</label>
+          <select id="add-2" name="contact_id" required=""><option value="7">Cadangan (nonaktif) · +6281200000017</option><option value="6">Manajer Data Center · +6281200000016</option><option value="1">Operator Shift A · +6281200000011</option><option value="2">Operator Shift B · +6281200000012</option><option value="5">Supervisor Fasilitas · +6281200000015</option></select>
+          <button class="btn btn-secondary">Add</button>
+        </form>
+        
+      </div>
+    </section>
+    
+  </div>
+</div>
+
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="footer-in">
+        <span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+
+</body></html>

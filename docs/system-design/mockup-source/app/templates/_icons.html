@@ -1,0 +1,30 @@
+{# Font Awesome solid icons, the set the DJP site uses. Usage: {{ icon('bell') }} #}
+{% set paths = {
+  'dashboard': '&#xf3fd;',
+  'bell': '&#xf0f3;',
+  'route': '&#xf0e8;',
+  'users': '&#xf0c0;',
+  'message': '&#xf4ad;',
+  'settings': '&#xf013;',
+  'logout': '&#xf2f5;',
+  'signal': '&#xf012;',
+  'alert': '&#xf071;',
+  'check': '&#xf00c;',
+  'check-circle': '&#xf058;',
+  'x-circle': '&#xf057;',
+  'plus': '&#xf067;',
+  'chevron': '&#xf054;',
+  'send': '&#xf1d8;',
+  'inbox': '&#xf01c;',
+  'clock': '&#xf017;',
+  'help': '&#xf059;',
+  'retry': '&#xf2f1;',
+  'arrow-left': '&#xf060;',
+  'grid': '&#xf00a;',
+  'download': '&#xf019;',
+  'search': '&#xf002;',
+  'trash': '&#xf2ed;',
+} %}
+{% macro icon(name) -%}
+<i class="fi" aria-hidden="true">{{ paths[name]|safe }}</i>
+{%- endmacro %}

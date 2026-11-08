@@ -73,7 +73,7 @@ flowchart LR
 | Router client | httpx (REST, bearer token) | `app/rut240.py` |
 | Database | SQLite (`smsgw.db`, WAL mode) via SQLAlchemy 2 | `app/db.py`, `app/models.py` |
 | Settings | pydantic-settings, `config.json` | `app/settings.py` |
-| Packaging | PyInstaller one-file `.exe` + Scheduled Task | `run.py`, `packaging/` |
+| Packaging | PyInstaller one-file `.exe` that installs itself: Scheduled Task with a restart supervisor, firewall rule, shortcuts | `run.py`, `app/installer.py`, `packaging/` |
 
 ---
 
@@ -213,7 +213,7 @@ flowchart TD
     B --> C{secrets still default?}
     C -- yes --> C1[generate random session secret, save] --> E
     C -- no --> E[open or create smsgw.db,<br/>create missing tables]
-    E -- file damaged --> X[log the error and exit:<br/>the Scheduled Task restarts it]
+    E -- file damaged --> X[log the error and exit:<br/>the supervisor restarts it]
     E --> F{any user?}
     F -- no --> F1[create admin / admin123]
     F -- yes --> G
@@ -576,12 +576,11 @@ sms-gateway/
     packaging/
       sms-gateway.spec      PyInstaller build
       build.bat             builds ..\deploy\sms-gateway.exe on Windows
-      smoke-test.ps1        installs and exercises the deploy folder on Windows (GitHub build)
+      smoke-test.ps1        installs and exercises the exe on Windows (GitHub build)
+      remove-old-sms-gateway.bat  clears an earlier install on a server; never stops other programs
       wine/                 builds the exe on Linux with Wine in Docker
   deploy/                   ← what goes to the server
-    sms-gateway.exe         built, not stored in git
-    install-service.ps1     Scheduled Task at boot + firewall rule
-    uninstall-service.ps1
+    sms-gateway.exe         built, not stored in git; double-click to install or update
     INSTALL.txt             short install guide
   .github/workflows/build-windows.yml   builds the deploy folder on real Windows
 ```
@@ -614,4 +613,4 @@ uv run python -m app.cli simulate rT2 "T2 Hi Alarm DC lama"   # writes a fake li
 - [ ] Dedicated SMS-only router user instead of `admin`.
 - [ ] Real contact list and groups, entered on site.
 - [ ] Alembic before the next schema change in production.
-- [ ] Delete `password.txt` (plain-text credentials) from the project root; change the SMB `smsreader` password (it was shared in chat).
+- [ ] Delete `password.txt` (plain-text credentials), now in `../sms-gateway-archive/credentials/`; change the SMB `smsreader` password (it was shared in chat).

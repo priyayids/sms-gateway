@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules · DJP</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/djp-theme.css">
+
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    
+    <a class="project" href="overview.html">DJP</a>
+    <nav aria-label="Main">
+      
+      <p class="nav-label">Monitor</p>
+      
+      <a href="overview.html">Overview</a>
+      
+      <a href="incidents.html">Incidents</a>
+      
+      <a href="messages.html">Messages</a>
+      
+      
+      <p class="nav-label">Configure</p>
+      
+      <a href="alarm-groups.html">Alarm groups</a>
+      
+      <a href="rules.html" aria-current="page">Rules</a>
+      
+      <a href="contacts.html">Contacts</a>
+      
+      <a href="settings.html">Settings</a>
+      
+      
+    </nav>
+    <div class="me">
+      <span>admin</span>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="page">
+      <header class="pagehead">
+        <div>
+          <h1>Rules</h1>
+          <p>Decide who gets an SMS for which AVEVA alarm. Repeat SMS is set in <a href="settings.html">Settings</a>.</p>
+        </div>
+        <div class="pagehead-actions"><a class="btn btn-primary" href="#new" onclick="document.getElementById('new').open=true"><i class="fi" aria-hidden="true"></i> New rule</a></div>
+      </header>
+      <main class="content">
+        
+        
+        
+<div class="stack">
+  
+  <div class="alert warn"><i class="fi" aria-hidden="true"></i><div>1 alarm have no group, so nobody is texted for them.
+    Assign groups in <a href="alarm-groups.html">Alarm groups</a>.</div></div>
+  
+  
+
+  <details class="card new" id="new">
+    <summary class="card-head"><h2>New rule</h2><span class="btn btn-secondary btn-sm"><i class="fi" aria-hidden="true"></i> Add a rule</span></summary>
+    <form method="post" action="/rules" class="card-body">
+      
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3">Manajemen (2)</option><option value="1">Operator (2)</option><option value="2">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="" placeholder="Shown in the console"></label>
+</div>
+
+      <div class="form-actions"><button class="btn btn-primary">Create rule</button></div>
+    </form>
+  </details>
+
+  <section class="card">
+    <div class="card-head"><h2>Rules</h2><span class="sub">11 configured</span></div>
+    
+    <details class="item" id="rule-9">
+      <summary>
+        <div><div class="row-title">Unit AC 1</div>
+          <div class="faint"><span class="tag">rAc1</span> · “AC Presisi 1 Fault”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Teknisi</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/9">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rAc1" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="AC Presisi 1 Fault" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3">Manajemen (2)</option><option value="1">Operator (2)</option><option value="2" selected="">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="Unit AC 1" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/9/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+    <details class="item" id="rule-10">
+      <summary>
+        <div><div class="row-title">Unit AC 2</div>
+          <div class="faint"><span class="tag">rAc2</span> · “AC Presisi 2 Fault”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Teknisi</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/10">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rAc2" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="AC Presisi 2 Fault" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3">Manajemen (2)</option><option value="1">Operator (2)</option><option value="2" selected="">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="Unit AC 2" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/10/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+    <details class="item" id="rule-11">
+      <summary>
+        <div><div class="row-title">Panel kebakaran</div>
+          <div class="faint"><span class="tag">rFire</span> · “Fire Panel Alarm”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Operator</span><span class="chip" style="padding-right:8px">Teknisi</span><span class="chip" style="padding-right:8px">Manajemen</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/11">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rFire" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="Fire Panel Alarm" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3" selected="">Manajemen (2)</option><option value="1" selected="">Operator (2)</option><option value="2" selected="">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="Panel kebakaran" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/11/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+    <details class="item" id="rule-4">
+      <summary>
+        <div><div class="row-title">Kelembapan DC baru</div>
+          <div class="faint"><span class="tag">rH1</span> · “RH1 Hi Alarm DC baru”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Operator</span><span class="chip" style="padding-right:8px">Teknisi</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/4">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rH1" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="RH1 Hi Alarm DC baru" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3">Manajemen (2)</option><option value="1" selected="">Operator (2)</option><option value="2" selected="">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="Kelembapan DC baru" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/4/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+    <details class="item" id="rule-5">
+      <summary>
+        <div><div class="row-title">Kelembapan DC lama</div>
+          <div class="faint"><span class="tag">rH2</span> · “RH2 Hi Alarm DC lama”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Operator</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/5">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rH2" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="RH2 Hi Alarm DC lama" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3">Manajemen (2)</option><option value="1" selected="">Operator (2)</option><option value="2">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="Kelembapan DC lama" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/5/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+    <details class="item" id="rule-6">
+      <summary>
+        <div><div class="row-title">Sensor air</div>
+          <div class="faint"><span class="tag">rLeak1</span> · “Water Leak Ruang UPS”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Operator</span><span class="chip" style="padding-right:8px">Teknisi</span><span class="chip" style="padding-right:8px">Manajemen</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/6">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rLeak1" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="Water Leak Ruang UPS" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3" selected="">Manajemen (2)</option><option value="1" selected="">Operator (2)</option><option value="2" selected="">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="Sensor air" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/6/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+    <details class="item" id="rule-1">
+      <summary>
+        <div><div class="row-title">Suhu DC baru</div>
+          <div class="faint"><span class="tag">rT1</span> · “T1 Hi Alarm DC baru”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Operator</span><span class="chip" style="padding-right:8px">Teknisi</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/1">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rT1" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="T1 Hi Alarm DC baru" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3">Manajemen (2)</option><option value="1" selected="">Operator (2)</option><option value="2" selected="">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="Suhu DC baru" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/1/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+    <details class="item" id="rule-2">
+      <summary>
+        <div><div class="row-title">Suhu DC lama</div>
+          <div class="faint"><span class="tag">rT2</span> · “T2 Hi Alarm DC lama”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Operator</span><span class="chip" style="padding-right:8px">Teknisi</span><span class="chip" style="padding-right:8px">Manajemen</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/2">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rT2" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="T2 Hi Alarm DC lama" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3" selected="">Manajemen (2)</option><option value="1" selected="">Operator (2)</option><option value="2" selected="">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="Suhu DC lama" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/2/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+    <details class="item" id="rule-3">
+      <summary>
+        <div><div class="row-title">Suhu DC lama</div>
+          <div class="faint"><span class="tag">rT2</span> · “T2 Lo Alarm DC lama”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Operator</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/3">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rT2" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="T2 Lo Alarm DC lama" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3">Manajemen (2)</option><option value="1" selected="">Operator (2)</option><option value="2">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="Suhu DC lama" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/3/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+    <details class="item" id="rule-7">
+      <summary>
+        <div><div class="row-title">UPS utama</div>
+          <div class="faint"><span class="tag">rUps1</span> · “UPS On Battery”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Operator</span><span class="chip" style="padding-right:8px">Teknisi</span><span class="chip" style="padding-right:8px">Manajemen</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/7">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rUps1" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="UPS On Battery" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3" selected="">Manajemen (2)</option><option value="1" selected="">Operator (2)</option><option value="2" selected="">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="UPS utama" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/7/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+    <details class="item" id="rule-8">
+      <summary>
+        <div><div class="row-title">UPS utama</div>
+          <div class="faint"><span class="tag">rUps2</span> · “UPS Low Battery”</div></div>
+        <div class="hide-sm"><span class="chip" style="padding-right:8px">Operator</span><span class="chip" style="padding-right:8px">Teknisi</span><span class="chip" style="padding-right:8px">Manajemen</span></div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:flex-end">
+          <span class="chev"><i class="fi" aria-hidden="true"></i></span></div>
+      </summary>
+      <div class="panel">
+        <form method="post" action="/rules/8">
+          
+<div class="form-grid rule">
+  <label class="field"><span>Alarm tag</span><input name="tag" required="" value="rUps2" placeholder="e.g. rT2"></label>
+  <label class="field wide"><span>Alarm message <small>(empty = any message of this tag)</small></span>
+    <input name="message" value="UPS Low Battery" placeholder="e.g. T2 Hi Alarm DC lama"></label>
+  <label class="field groups"><span>Notify groups</span>
+    <select name="group_ids" multiple="" size="4">
+      <option value="3" selected="">Manajemen (2)</option><option value="1" selected="">Operator (2)</option><option value="2" selected="">Teknisi (2)</option>
+    </select><small>Ctrl/⌘-click to pick several</small></label>
+  <label class="field"><span>Description</span><input name="description" value="UPS utama" placeholder="Shown in the console"></label>
+</div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <label class="check"><input type="checkbox" name="enabled" value="true" checked=""> Rule enabled</label>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+        <form method="post" action="/rules/8/delete" onsubmit="return confirm('Delete this rule? Matching alarms will become unrouted.')">
+          <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete rule</button></form>
+      </div>
+    </details>
+    
+  </section>
+</div>
+
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="footer-in">
+        <span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+
+</body></html>

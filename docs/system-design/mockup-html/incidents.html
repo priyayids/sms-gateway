@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incidents · DJP</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/djp-theme.css">
+
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    
+    <a class="project" href="overview.html">DJP</a>
+    <nav aria-label="Main">
+      
+      <p class="nav-label">Monitor</p>
+      
+      <a href="overview.html">Overview</a>
+      
+      <a href="incidents.html" aria-current="page">Incidents</a>
+      
+      <a href="messages.html">Messages</a>
+      
+      
+      <p class="nav-label">Configure</p>
+      
+      <a href="alarm-groups.html">Alarm groups</a>
+      
+      <a href="rules.html">Rules</a>
+      
+      <a href="contacts.html">Contacts</a>
+      
+      <a href="settings.html">Settings</a>
+      
+      
+    </nav>
+    <div class="me">
+      <span>admin</span>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="page">
+      <header class="pagehead">
+        <div>
+          <h1>Incidents</h1>
+          <p>Every alarm the gateway has seen from AVEVA, newest first.</p>
+        </div>
+        <div class="pagehead-actions"><a class="btn btn-secondary" href="/incidents/export?state=&amp;from=&amp;to="><i class="fi" aria-hidden="true"></i> Export Excel</a></div>
+      </header>
+      <main class="content">
+        
+        
+        
+
+<form method="get" class="toolbar date-filter" aria-label="Filter by raise date">
+  <input type="hidden" name="state" value="">
+  <label>From <input type="date" name="from" value=""></label>
+  <label>To <input type="date" name="to" value=""></label>
+  <button class="btn btn-secondary btn-sm"><i class="fi" aria-hidden="true"></i> Filter</button>
+  
+</form>
+<nav class="tabs" aria-label="Filter by status">
+  
+  <a href="incidents.html" aria-current="page">All<span class="n">9</span></a>
+  
+  <a href="incidents.html">Open<span class="n">3</span></a>
+  
+  <a href="incidents.html">Closed<span class="n">4</span></a>
+  
+  <a href="incidents.html">Unrouted<span class="n">2</span></a>
+  
+</nav>
+
+<section class="card">
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Alarm</th><th>Raised</th><th>Status</th><th>Notified</th><th class="num">Actions</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">Pintu Ruang Server Terbuka</a>
+      <div class="faint"><span class="tag">rDoor1</span> · #9 · value 1</div></td>
+    <td title="06 Nov 2026, 20:49:20">2 d ago<div class="faint">06 Nov, 20:49</div></td>
+    <td><span class="badge unrouted">unrouted</span></td>
+    <td><span class="faint">nobody, no rule</span>
+      </td>
+    <td class="actions">
+      
+      <a class="btn btn-secondary btn-sm" href="/rules?tag=rDoor1&amp;message=Pintu%20Ruang%20Server%20Terbuka#new"><i class="fi" aria-hidden="true"></i> Create rule</a>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">Pintu Ruang Server Terbuka</a>
+      <div class="faint"><span class="tag">rDoor1</span> · #8 · value 1</div></td>
+    <td title="08 Nov 2026, 23:14:20">1 h ago<div class="faint">08 Nov, 23:14</div></td>
+    <td><span class="badge unrouted">unrouted</span></td>
+    <td><span class="faint">nobody, no rule</span>
+      </td>
+    <td class="actions">
+      
+      <a class="btn btn-secondary btn-sm" href="/rules?tag=rDoor1&amp;message=Pintu%20Ruang%20Server%20Terbuka#new"><i class="fi" aria-hidden="true"></i> Create rule</a>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">T2 Lo Alarm DC lama</a>
+      <div class="faint"><span class="tag">rT2</span> · #7 · value 17.6</div></td>
+    <td title="07 Nov 2026, 00:09:20">2 d ago<div class="faint">07 Nov, 00:09</div></td>
+    <td><span class="badge closed">closed</span></td>
+    <td>1× sent</td>
+    <td class="actions">
+      
+      <a class="btn btn-ghost btn-sm" href="incident-open.html">Details</a>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">AC Presisi 1 Fault</a>
+      <div class="faint"><span class="tag">rAc1</span> · #6 · value 1</div></td>
+    <td title="07 Nov 2026, 23:29:20">1 d ago<div class="faint">07 Nov, 23:29</div></td>
+    <td><span class="badge closed">closed</span></td>
+    <td>1× sent</td>
+    <td class="actions">
+      
+      <a class="btn btn-ghost btn-sm" href="incident-open.html">Details</a>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">T1 Hi Alarm DC baru</a>
+      <div class="faint"><span class="tag">rT1</span> · #5 · value 27.8</div></td>
+    <td title="08 Nov 2026, 09:29:20">15 h ago<div class="faint">08 Nov, 09:29</div></td>
+    <td><span class="badge closed">closed</span></td>
+    <td>1× sent</td>
+    <td class="actions">
+      
+      <a class="btn btn-ghost btn-sm" href="incident-open.html">Details</a>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td><a class="row-title" href="incident-closed.html">UPS On Battery</a>
+      <div class="faint"><span class="tag">rUps1</span> · #4 · value 1</div></td>
+    <td title="08 Nov 2026, 19:29:20">5 h ago<div class="faint">08 Nov, 19:29</div></td>
+    <td><span class="badge closed">closed</span></td>
+    <td>1× sent</td>
+    <td class="actions">
+      
+      <a class="btn btn-ghost btn-sm" href="incident-closed.html">Details</a>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">RH1 Hi Alarm DC baru</a>
+      <div class="faint"><span class="tag">rH1</span> · #3 · value 71.2</div></td>
+    <td title="08 Nov 2026, 22:19:20">2 h ago<div class="faint">08 Nov, 22:19</div></td>
+    <td><span class="badge open">open</span></td>
+    <td>1× sent</td>
+    <td class="actions">
+      
+      <a class="btn btn-ghost btn-sm" href="incident-open.html">Details</a>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">Water Leak Ruang UPS</a>
+      <div class="faint"><span class="tag">rLeak1</span> · #2 · value 1</div></td>
+    <td title="08 Nov 2026, 23:42:20">48 min ago<div class="faint">08 Nov, 23:42</div></td>
+    <td><span class="badge open">open</span></td>
+    <td>1× sent</td>
+    <td class="actions">
+      
+      <a class="btn btn-ghost btn-sm" href="incident-open.html">Details</a>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">T2 Hi Alarm DC lama</a>
+      <div class="faint"><span class="tag">rT2</span> · #1 · value 28.4</div></td>
+    <td title="09 Nov 2026, 00:11:20">19 min ago<div class="faint">09 Nov, 00:11</div></td>
+    <td><span class="badge open">open</span></td>
+    <td>1× sent</td>
+    <td class="actions">
+      
+      <a class="btn btn-ghost btn-sm" href="incident-open.html">Details</a>
+      
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+</div>
+</section>
+
+
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="footer-in">
+        <span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+
+
+
+</body></html>

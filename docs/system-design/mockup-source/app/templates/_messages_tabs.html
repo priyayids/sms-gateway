@@ -1,0 +1,6 @@
+<nav class="tabs" aria-label="Filter messages">
+  {% for st, label in [('', 'All'), ('queued', 'Queued'), ('sent', 'Sent'), ('failed', 'Failed')] %}
+  <a href="/messages?{{ {'status': st, 'from': date_from, 'to': date_to}|urlencode }}" {% if st == status and not inbox %}aria-current="page"{% endif %}>{{ label }}<span class="n">{{ statuses.values()|sum if not st else statuses.get(st, 0) }}</span></a>
+  {% endfor %}
+  <a href="/messages/inbox?{{ {'from': date_from, 'to': date_to}|urlencode }}" {% if inbox %}aria-current="page"{% endif %}>Inbox</a>
+</nav>

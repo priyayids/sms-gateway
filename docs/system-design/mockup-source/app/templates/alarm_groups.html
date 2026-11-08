@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% set title = "Alarm groups" %}
+{% block subtitle %}<p>Tick who gets an SMS for each AVEVA alarm.</p>{% endblock %}
+{% block actions %}
+<form method="post" action="/rules/import" class="inline">
+  <button class="btn btn-secondary" {% if not project %}disabled title="Set the AVEVA project folder in Settings first"{% endif %}>{{ icon('download') }} Sync from AVEVA project</button>
+</form>
+{% endblock %}
+{% block content %}
+<div class="stack">
+  {% if not project %}
+  <div class="alert warn">{{ icon('alert') }}<div>Set the <a href="/settings">AVEVA project folder</a> to import its alarm list.</div></div>
+  {% endif %}
+  {% if gone %}
+  <div class="alert warn">{{ icon('alert') }}<div style="flex:1">{{ gone }} alarm{{ 's are' if gone != 1 else ' is' }} no longer in the AVEVA project.
+    {{ 'They are' if gone != 1 else 'It is' }} kept with {{ 'their' if gone != 1 else 'its' }} groups, marked <span class="badge unrouted">not in project</span> below.</div>
+    <form method="post" action="/rules/delete-gone" onsubmit="return confirm('Delete {{ gone }} alarm(s) and their group settings?')">
+      <button class="btn btn-danger btn-sm">{{ icon('trash') }} Delete them</button></form></div>
+  {% endif %}
+  {% if not groups %}
+  <div class="alert warn">{{ icon('alert') }}<div>Create <a href="/people">contact groups</a> first; they become the columns here.</div></div>
+  {% endif %}
+
+  <section class="card">
+    <div class="card-head">
+      <form method="get" class="toolbar" role="search">
+        <label class="sr-only" for="q">Filter alarms</label>
+        <input id="q" type="search" name="q" value="{{ q }}" placeholder="Filter by tag, message or description">
+        <button class="btn btn-secondary btn-sm">{{ icon('search') }} Filter</button>
+        {% if q %}<a class="btn btn-ghost btn-sm" href="/alarm-groups">Clear</a>{% endif %}
+      </form>
+      <span class="sub">{{ rules|length }} alarm{{ 's' if rules|length != 1 }}</span>
+    </div>
+    {% if rules %}
+    <form method="post" action="/alarm-groups">
+      <input type="hidden" name="q" value="{{ q }}">
+      <div class="matrix">
+        <table>
+          <thead>
+            <tr>
+              <th>Tag</th><th>Alarm message</th>
+            {% for g in groups %}
+            <th class="g"><label title="Tick all visible rows for {{ g.name }}">{{ g.name }}<br>
+              <input type="checkbox" data-col="n{{ g.id }}" aria-label="Notify {{ g.name }} for all visible alarms"></label></th>
+            {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+          {% for r in rules %}
+          <tr>
+            <td><span class="tag">{{ r.tag }}</span><input type="hidden" name="shown" value="{{ r.id }}"></td>
+            <td><div class="row-title">{{ r.message or 'any message' }}{% if r.in_project is sameas false %} <span class="badge unrouted">not in project</span>{% endif %}</div>{% if r.description %}<div class="faint">{{ r.description }}</div>{% endif %}</td>
+            {% for g in groups %}
+            <td class="g"><input type="checkbox" name="cell" value="{{ r.id }}:{{ g.id }}" data-col="n{{ g.id }}"
+              aria-label="Notify {{ g.name }}: {{ r.message or r.tag }}" {% if g in r.groups %}checked{% endif %}></td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if groups %}
+      <div class="savebar"><span class="faint">Changes apply to new alarms after you save.</span>
+        <button class="btn btn-primary">Save assignments</button></div>
+      {% endif %}
+    </form>
+    {% else %}
+    <div class="empty">{{ icon('grid') }}<b>{{ 'No alarms match “' ~ q ~ '”' if q else 'No alarms yet' }}</b>
+      {% if not q %}Sync the alarm list from the AVEVA project, or create rules by hand.{% endif %}</div>
+    {% endif %}
+  </section>
+</div>
+<script>
+  // header checkbox ticks/unticks its whole column
+  document.querySelectorAll('thead input[data-col]').forEach(h => h.addEventListener('change', () =>
+    document.querySelectorAll('tbody input[data-col="' + h.dataset.col + '"]').forEach(c => c.checked = h.checked)));
+</script>
+{% endblock %}

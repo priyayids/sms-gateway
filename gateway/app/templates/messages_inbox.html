@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
 {% set title = "Messages" %}
+{% block title %}Inbox · Messages{% endblock %}
 {% block subtitle %}<p>Messages received on the router's SIM, read live from the router when this page opens.</p>{% endblock %}
 {% block content %}
 {% set inbox = true %}

@@ -1,14 +1,21 @@
 # First-run check on a real Windows machine, used by the GitHub build. Run as Administrator from the repository root.
-# Installs the deploy folder as a Scheduled Task with a dead router address, so it can't send SMS.
+# Installs by running the exe the way a double-click does, with a dead router address, so it can't send SMS.
 $ErrorActionPreference = "Stop"
 $dir = "C:\SMSGateway"
+function Invoke-Exe($exe, $arguments = @()) {
+    $p = if ($arguments) { Start-Process $exe -ArgumentList $arguments -PassThru } else { Start-Process $exe -PassThru }
+    if (-not $p.WaitForExit(180000)) { throw "$exe $arguments is stuck, probably on an error message" }
+    if ($p.ExitCode) { throw "$exe $arguments exited with $($p.ExitCode)" }
+}
 New-Item -ItemType Directory -Force "$dir\alarm" | Out-Null
-Copy-Item deploy\* $dir
 '{"alarm_dir":"C:\\SMSGateway\\alarm","rut_url":"https://127.0.0.1:9","rut_user":"x","rut_password":"x"}' |
     Set-Content "$dir\config.json" -Encoding Ascii
 try {
-    powershell -ExecutionPolicy Bypass -File "$dir\install-service.ps1"
-    if ($LASTEXITCODE) { throw "install-service.ps1 failed" }
+    Invoke-Exe (Resolve-Path deploy\sms-gateway.exe)
+    foreach ($link in "$env:PUBLIC\Desktop\SMS Gateway.lnk", "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\SMS Gateway\Stop SMS Gateway.lnk") {
+        if (-not (Test-Path $link)) { throw "Missing shortcut: $link" }
+    }
+    if ((Get-Acl "$dir\config.json").AccessToString -match "BUILTIN\\Users") { throw "Normal users can read config.json" }
 
     $base = "http://localhost:8000"
     foreach ($i in 1..60) {
@@ -51,7 +58,25 @@ finally {
     if (Test-Path "$dir\logs\gateway.log") { Get-Content "$dir\logs\gateway.log" -Tail 25 }
 }
 
-powershell -ExecutionPolicy Bypass -File "$dir\uninstall-service.ps1"
+# Crash the server: the supervisor must bring it back
+Get-CimInstance Win32_Process -Filter "Name='sms-gateway.exe'" | Where-Object CommandLine -match '--serve' |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+Start-Sleep 3
+foreach ($i in 1..60) {
+    try { Invoke-WebRequest "http://localhost:8000/login" -UseBasicParsing -TimeoutSec 2 | Out-Null; break }
+    catch { if ($i -eq 60) { throw "The console didn't come back after a crash" }; Start-Sleep 2 }
+}
+Write-Host "Restarted after a crash"
+
+# A second run is an update: the data must survive and the console must come back
+Invoke-Exe (Resolve-Path deploy\sms-gateway.exe)
+foreach ($i in 1..60) {
+    try { Invoke-WebRequest "http://localhost:8000/login" -UseBasicParsing -TimeoutSec 2 | Out-Null; break }
+    catch { if ($i -eq 60) { throw "The console didn't start after the update" }; Start-Sleep 2 }
+}
+
+Invoke-Exe "$dir\sms-gateway.exe" "--uninstall"
+if (Test-Path "$env:PUBLIC\Desktop\SMS Gateway.lnk") { throw "Uninstall left the desktop shortcut" }
 foreach ($f in "smsgw.db", "config.json", "logs\gateway.log") {
     if (-not (Test-Path "$dir\$f")) { throw "Uninstall lost $f" }
 }

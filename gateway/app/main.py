@@ -1,5 +1,6 @@
 import logging
 import logging.handlers
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -14,9 +15,9 @@ from app.workers import Workers
 
 (HOME / "logs").mkdir(parents=True, exist_ok=True)
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", handlers=[
-    logging.StreamHandler(),
     logging.handlers.RotatingFileHandler(HOME / "logs" / "gateway.log", maxBytes=5_000_000, backupCount=5,
                                          encoding="utf-8"),
+    *([logging.StreamHandler()] if sys.stderr else []),  # the windowless exe has no stderr
 ])
 log = logging.getLogger(__name__)
 

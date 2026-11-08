@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% set live = true %}
+{% set title = "Overview" %}
+{% block content %}
+{% set r = health.router %}
+{% set lag = health.watcher_lag_s %}
+{% if not health.ok %}
+<div class="alert warn" role="alert">{{ icon('alert') }}<div><b>Attention needed.</b> Some alarms may not be texted. See System below.</div></div>
+{% endif %}
+
+<div class="stats">
+  <a class="stat" href="/incidents?state=open"><span class="label">Open alarms</span>
+    <span class="value {{ 'is-red' if states.get('open') }}">{{ states.get('open', 0) }}</span><span class="hint">waiting for normal</span></a>
+  <a class="stat" href="/messages?status=sent"><span class="label">SMS sent today</span>
+    <span class="value">{{ sent_today }}</span><span class="hint">{{ health.queued }} queued</span></a>
+  <a class="stat" href="/messages?status=failed"><span class="label">Failed SMS</span>
+    <span class="value {{ 'is-red' if health.failed }}">{{ health.failed }}</span><span class="hint">after all retries</span></a>
+  <a class="stat" href="/incidents?state=unrouted"><span class="label">Unrouted</span>
+    <span class="value">{{ states.get('unrouted', 0) }}</span><span class="hint">no group, nobody texted</span></a>
+</div>
+
+<div class="split">
+  <section class="block">
+    <div class="block-head"><h2>Active alarms</h2><a href="/incidents" class="more">All incidents →</a></div>
+    {% include "_incidents_table.html" %}
+  </section>
+
+  <aside>
+    <section class="block">
+      <div class="block-head"><h2>System</h2><span class="state {{ 'ok' if health.ok else 'bad' }}">{{ 'Operational' if health.ok else 'Degraded' }}</span></div>
+      <dl class="sys">
+        <dt><span class="dot {{ 'ok' if health.alarm_dir_ok and lag is not none and lag < 60 else 'bad' }}"></span>AVEVA alarm feed</dt>
+        <dd>{% if not health.alarm_dir_ok %}Alarm folder not reachable{% elif lag is none %}Not read yet{% else %}Read {{ lag|round|int }} s ago{% endif %}</dd>
+        <dt><span class="dot {{ 'ok' if r else 'bad' }}"></span>RUT240 router</dt>
+        <dd>{% if r %}Reachable, API login OK{% elif health.errors.get('router_error') %}{{ health.errors.router_error }}{% else %}Not checked yet{% endif %}</dd>
+        {% set sim_ok = r and r.registered %}
+        <dt><span class="dot {{ 'ok' if sim_ok else ('warn' if r else 'bad') }}"></span>SIM &amp; network</dt>
+        <dd>{% if r %}{{ r.netstate }}{% if r.operator and r.operator != 'N/A' %} · {{ r.operator }}{% endif %} · {{ r.network }}{% else %}Unknown{% endif %}
+          {% if r and r.signal_dbm is number %}<br>Signal {{ r.signal_dbm }} dBm{% if r.rsrp_dbm is number %} · RSRP {{ r.rsrp_dbm }} dBm{% endif %}{% endif %}
+          {% if r and not sim_ok %}<br>SMS can't be delivered until the SIM registers.{% endif %}</dd>
+        <dt><span class="dot {{ 'ok' if not health.failed else 'warn' }}"></span>Delivery queue</dt>
+        <dd>{{ health.queued }} queued · {{ health.failed }} failed</dd>
+        {% for k, v in health.errors.items() if k != 'router_error' %}
+        <dt><span class="dot bad"></span>{{ k.replace('_error', '')|capitalize }} error</dt><dd>{{ v }}</dd>
+        {% endfor %}
+      </dl>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Recent SMS</h2><a href="/messages" class="more">All messages →</a></div>
+      <ol class="feed">
+        {% for m in messages %}
+        <li><span class="when mono">{{ (m.sent_at or m.created_at)|local('%H:%M') }}</span>
+          <div><div><span class="dir">to</span> {{ m.phone }} <span class="badge {{ m.status }}">{{ m.status }}</span></div>
+            <div class="body">{{ m.body.replace('\n', ' · ') }}</div></div></li>
+        {% else %}
+        <li class="empty-row">No messages yet.</li>
+        {% endfor %}
+      </ol>
+    </section>
+  </aside>
+</div>
+{% endblock %}

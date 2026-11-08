@@ -15,4 +15,4 @@ for pkg in ("tzdata", "argon2", "openpyxl", "reportlab"):
 
 a = Analysis([os.path.join(ROOT, "run.py")], pathex=[ROOT], binaries=binaries, datas=datas, hiddenimports=hiddenimports)
 pyz = PYZ(a.pure)
-exe = EXE(pyz, a.scripts, a.binaries, a.datas, name="sms-gateway", console=True, upx=False)
+exe = EXE(pyz, a.scripts, a.binaries, a.datas, name="sms-gateway", console=False, upx=False)

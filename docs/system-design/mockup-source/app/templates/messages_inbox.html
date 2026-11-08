@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% set title = "Messages" %}
+{% block subtitle %}<p>Messages received on the router's SIM, read live from the router when this page opens.</p>{% endblock %}
+{% block content %}
+{% set inbox = true %}
+{% with filter_label="Filter by router date", hidden_name="", clear_url="/messages/inbox" %}{% include "_date_filter.html" %}{% endwith %}
+{% include "_messages_tabs.html" %}
+{% if error %}
+<div class="alert warn" role="alert">{{ icon('alert') }}<div>Can't read the router inbox: {{ error }}</div></div>
+{% else %}
+{% set hidden_dates %}<input type="hidden" name="from" value="{{ date_from }}"><input type="hidden" name="to" value="{{ date_to }}">{% endset %}
+{% if used * 5 >= total * 4 and total %}
+<div class="alert warn" role="alert">{{ icon('alert') }}<div>SIM storage is nearly full. The router may delete old messages to make room.</div></div>
+{% endif %}
+<section class="card">
+  <div class="card-head"><h2>Inbox</h2>
+    <div class="head-actions"><span class="sub">{{ used }} of {{ total }} SIM slots used</span>
+      {% if all_keys %}
+      <form method="post" action="/messages/inbox/delete" onsubmit="return confirm(this.dataset.confirm)"
+        data-confirm="Delete all {{ all_keys|length }} message{{ 's' if all_keys|length != 1 }} from the SIM?{% if date_from or date_to %} This is the whole inbox, including any outside these dates.{% endif %} This can't be undone.">
+        {% for k in all_keys %}<input type="hidden" name="key" value="{{ k }}">{% endfor %}{{ hidden_dates }}
+        <button class="btn btn-danger btn-sm">{{ icon('trash') }} Delete all</button></form>
+      {% endif %}
+    </div></div>
+  {% if messages %}
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Router time</th><th>From</th><th>Message</th><th>Status</th><th class="num"></th></tr></thead>
+    <tbody>
+    {% for m in messages %}
+    <tr>
+      <td style="white-space:nowrap">{{ m.date }}</td>
+      <td style="white-space:nowrap">{{ m.sender }}</td>
+      <td><pre class="sms">{{ m.message }}</pre></td>
+      <td>{{ m.status }}</td>
+      <td class="actions"><form class="inline" method="post" action="/messages/inbox/delete" onsubmit="return confirm(this.dataset.confirm)"
+        data-confirm="Delete this message from the SIM? This can't be undone.">
+        <input type="hidden" name="key" value="{{ m.key }}">{{ hidden_dates }}
+        <button class="btn btn-ghost btn-sm" aria-label="Delete message from {{ m.sender }}, {{ m.date }}">Delete</button></form></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="empty">{{ icon('message') }}{% if date_from or date_to %}<b>No messages in these dates</b>Clear the dates to see the whole inbox.{% else %}<b>No received messages</b>SMS sent to the router's SIM appear here.{% endif %}</div>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

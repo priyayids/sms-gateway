@@ -1,0 +1,655 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages · DJP</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/djp-theme.css">
+
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    
+    <a class="project" href="overview.html">DJP</a>
+    <nav aria-label="Main">
+      
+      <p class="nav-label">Monitor</p>
+      
+      <a href="overview.html">Overview</a>
+      
+      <a href="incidents.html">Incidents</a>
+      
+      <a href="messages.html" aria-current="page">Messages</a>
+      
+      
+      <p class="nav-label">Configure</p>
+      
+      <a href="alarm-groups.html">Alarm groups</a>
+      
+      <a href="rules.html">Rules</a>
+      
+      <a href="contacts.html">Contacts</a>
+      
+      <a href="settings.html">Settings</a>
+      
+      
+    </nav>
+    <div class="me">
+      <span>admin</span>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="page">
+      <header class="pagehead">
+        <div>
+          <h1>Messages</h1>
+          <p>Every SMS sent through the RUT240, newest first.</p>
+        </div>
+        <div class="pagehead-actions"></div>
+      </header>
+      <main class="content">
+        
+        
+        
+
+<form method="get" class="toolbar date-filter" aria-label="Filter by message date">
+  <input type="hidden" name="status" value="">
+  <label>From <input type="date" name="from" value=""></label>
+  <label>To <input type="date" name="to" value=""></label>
+  <button class="btn btn-secondary btn-sm"><i class="fi" aria-hidden="true"></i> Filter</button>
+  
+</form>
+<nav class="tabs" aria-label="Filter messages">
+  
+  <a href="messages.html" aria-current="page">All<span class="n">46</span></a>
+  
+  <a href="messages.html">Queued<span class="n">1</span></a>
+  
+  <a href="messages.html">Sent<span class="n">44</span></a>
+  
+  <a href="messages.html">Failed<span class="n">1</span></a>
+  
+  <a href="/messages/inbox?from=&amp;to=">Inbox</a>
+</nav>
+<section class="card">
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Time</th><th>Number</th><th>Message</th><th>Status</th><th class="num"></th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td style="white-space:nowrap" title="09 Nov 2026, 00:28:20">09 Nov, 00:28
+      <div class="faint">2 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000016<div class="faint"><a href="incident-open.html">incident #2</a></div></td>
+    <td><pre class="sms">(DJP)
+Water Leak Ruang UPS &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge queued">queued</span><div class="faint">1 attempt</div>
+      <div class="faint">next 00:30:20</div></td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="09 Nov 2026, 00:12:20">09 Nov, 00:12
+      <div class="faint">18 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000015<div class="faint"><a href="incident-open.html">incident #1</a></div></td>
+    <td><pre class="sms">(DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre><div class="err-text">Router not reachable: read operation timed out</div></td>
+    <td><span class="badge failed">failed</span><div class="faint">6 attempts</div>
+      </td>
+    <td class="actions"><form class="inline" method="post" action="/messages/45/retry">
+      <button class="btn btn-secondary btn-sm"><i class="fi" aria-hidden="true"></i> Retry</button></form></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="09 Nov 2026, 00:11:24">09 Nov, 00:11
+      <div class="faint">19 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000016<div class="faint"><a href="incident-open.html">incident #1</a></div></td>
+    <td><pre class="sms">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="09 Nov 2026, 00:11:24">09 Nov, 00:11
+      <div class="faint">19 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000015<div class="faint"><a href="incident-open.html">incident #1</a></div></td>
+    <td><pre class="sms">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="09 Nov 2026, 00:11:24">09 Nov, 00:11
+      <div class="faint">19 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000014<div class="faint"><a href="incident-open.html">incident #1</a></div></td>
+    <td><pre class="sms">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="09 Nov 2026, 00:11:24">09 Nov, 00:11
+      <div class="faint">19 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000013<div class="faint"><a href="incident-open.html">incident #1</a></div></td>
+    <td><pre class="sms">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="09 Nov 2026, 00:11:24">09 Nov, 00:11
+      <div class="faint">19 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000012<div class="faint"><a href="incident-open.html">incident #1</a></div></td>
+    <td><pre class="sms">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="09 Nov 2026, 00:11:24">09 Nov, 00:11
+      <div class="faint">19 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000011<div class="faint"><a href="incident-open.html">incident #1</a></div></td>
+    <td><pre class="sms">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 23:42:24">08 Nov, 23:42
+      <div class="faint">48 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000016<div class="faint"><a href="incident-open.html">incident #2</a></div></td>
+    <td><pre class="sms">08/11/2026 23:42:24 (DJP)
+Water Leak Ruang UPS &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 23:42:24">08 Nov, 23:42
+      <div class="faint">48 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000015<div class="faint"><a href="incident-open.html">incident #2</a></div></td>
+    <td><pre class="sms">08/11/2026 23:42:24 (DJP)
+Water Leak Ruang UPS &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 23:42:24">08 Nov, 23:42
+      <div class="faint">48 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000014<div class="faint"><a href="incident-open.html">incident #2</a></div></td>
+    <td><pre class="sms">08/11/2026 23:42:24 (DJP)
+Water Leak Ruang UPS &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 23:42:24">08 Nov, 23:42
+      <div class="faint">48 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000013<div class="faint"><a href="incident-open.html">incident #2</a></div></td>
+    <td><pre class="sms">08/11/2026 23:42:24 (DJP)
+Water Leak Ruang UPS &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 23:42:24">08 Nov, 23:42
+      <div class="faint">48 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000012<div class="faint"><a href="incident-open.html">incident #2</a></div></td>
+    <td><pre class="sms">08/11/2026 23:42:24 (DJP)
+Water Leak Ruang UPS &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 23:42:24">08 Nov, 23:42
+      <div class="faint">48 min ago</div></td>
+    <td style="white-space:nowrap">+6281200000011<div class="faint"><a href="incident-open.html">incident #2</a></div></td>
+    <td><pre class="sms">08/11/2026 23:42:24 (DJP)
+Water Leak Ruang UPS &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 22:19:24">08 Nov, 22:19
+      <div class="faint">2 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000014<div class="faint"><a href="incident-open.html">incident #3</a></div></td>
+    <td><pre class="sms">08/11/2026 22:19:24 (DJP)
+RH1 Hi Alarm DC baru &gt; Alarm
+Value: 71.2</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 22:19:24">08 Nov, 22:19
+      <div class="faint">2 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000013<div class="faint"><a href="incident-open.html">incident #3</a></div></td>
+    <td><pre class="sms">08/11/2026 22:19:24 (DJP)
+RH1 Hi Alarm DC baru &gt; Alarm
+Value: 71.2</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 22:19:24">08 Nov, 22:19
+      <div class="faint">2 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000012<div class="faint"><a href="incident-open.html">incident #3</a></div></td>
+    <td><pre class="sms">08/11/2026 22:19:24 (DJP)
+RH1 Hi Alarm DC baru &gt; Alarm
+Value: 71.2</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 22:19:24">08 Nov, 22:19
+      <div class="faint">2 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000011<div class="faint"><a href="incident-open.html">incident #3</a></div></td>
+    <td><pre class="sms">08/11/2026 22:19:24 (DJP)
+RH1 Hi Alarm DC baru &gt; Alarm
+Value: 71.2</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:41:20">08 Nov, 19:41
+      <div class="faint">4 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000016<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:41:20 (DJP)
+UPS On Battery &gt; Normalise
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:41:20">08 Nov, 19:41
+      <div class="faint">4 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000015<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:41:20 (DJP)
+UPS On Battery &gt; Normalise
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:41:20">08 Nov, 19:41
+      <div class="faint">4 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000014<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:41:20 (DJP)
+UPS On Battery &gt; Normalise
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:41:20">08 Nov, 19:41
+      <div class="faint">4 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000013<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:41:20 (DJP)
+UPS On Battery &gt; Normalise
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:41:20">08 Nov, 19:41
+      <div class="faint">4 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000012<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:41:20 (DJP)
+UPS On Battery &gt; Normalise
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:41:20">08 Nov, 19:41
+      <div class="faint">4 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000011<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:41:20 (DJP)
+UPS On Battery &gt; Normalise
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:29:24">08 Nov, 19:29
+      <div class="faint">5 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000016<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:29:24 (DJP)
+UPS On Battery &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:29:24">08 Nov, 19:29
+      <div class="faint">5 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000015<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:29:24 (DJP)
+UPS On Battery &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:29:24">08 Nov, 19:29
+      <div class="faint">5 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000014<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:29:24 (DJP)
+UPS On Battery &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:29:24">08 Nov, 19:29
+      <div class="faint">5 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000013<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:29:24 (DJP)
+UPS On Battery &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:29:24">08 Nov, 19:29
+      <div class="faint">5 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000012<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:29:24 (DJP)
+UPS On Battery &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 19:29:24">08 Nov, 19:29
+      <div class="faint">5 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000011<div class="faint"><a href="incident-closed.html">incident #4</a></div></td>
+    <td><pre class="sms">08/11/2026 19:29:24 (DJP)
+UPS On Battery &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 10:09:20">08 Nov, 10:09
+      <div class="faint">14 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000014<div class="faint"><a href="incident-open.html">incident #5</a></div></td>
+    <td><pre class="sms">08/11/2026 10:09:20 (DJP)
+T1 Hi Alarm DC baru &gt; Normalise
+Value: 27.8</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 10:09:20">08 Nov, 10:09
+      <div class="faint">14 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000013<div class="faint"><a href="incident-open.html">incident #5</a></div></td>
+    <td><pre class="sms">08/11/2026 10:09:20 (DJP)
+T1 Hi Alarm DC baru &gt; Normalise
+Value: 27.8</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 10:09:20">08 Nov, 10:09
+      <div class="faint">14 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000012<div class="faint"><a href="incident-open.html">incident #5</a></div></td>
+    <td><pre class="sms">08/11/2026 10:09:20 (DJP)
+T1 Hi Alarm DC baru &gt; Normalise
+Value: 27.8</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 10:09:20">08 Nov, 10:09
+      <div class="faint">14 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000011<div class="faint"><a href="incident-open.html">incident #5</a></div></td>
+    <td><pre class="sms">08/11/2026 10:09:20 (DJP)
+T1 Hi Alarm DC baru &gt; Normalise
+Value: 27.8</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 09:29:24">08 Nov, 09:29
+      <div class="faint">15 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000014<div class="faint"><a href="incident-open.html">incident #5</a></div></td>
+    <td><pre class="sms">08/11/2026 09:29:24 (DJP)
+T1 Hi Alarm DC baru &gt; Alarm
+Value: 27.8</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 09:29:24">08 Nov, 09:29
+      <div class="faint">15 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000013<div class="faint"><a href="incident-open.html">incident #5</a></div></td>
+    <td><pre class="sms">08/11/2026 09:29:24 (DJP)
+T1 Hi Alarm DC baru &gt; Alarm
+Value: 27.8</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 09:29:24">08 Nov, 09:29
+      <div class="faint">15 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000012<div class="faint"><a href="incident-open.html">incident #5</a></div></td>
+    <td><pre class="sms">08/11/2026 09:29:24 (DJP)
+T1 Hi Alarm DC baru &gt; Alarm
+Value: 27.8</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 09:29:24">08 Nov, 09:29
+      <div class="faint">15 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000011<div class="faint"><a href="incident-open.html">incident #5</a></div></td>
+    <td><pre class="sms">08/11/2026 09:29:24 (DJP)
+T1 Hi Alarm DC baru &gt; Alarm
+Value: 27.8</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 01:29:20">08 Nov, 01:29
+      <div class="faint">23 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000014<div class="faint"><a href="incident-open.html">incident #6</a></div></td>
+    <td><pre class="sms">08/11/2026 01:29:20 (DJP)
+AC Presisi 1 Fault &gt; Normalise
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="08 Nov 2026, 01:29:20">08 Nov, 01:29
+      <div class="faint">23 h ago</div></td>
+    <td style="white-space:nowrap">+6281200000013<div class="faint"><a href="incident-open.html">incident #6</a></div></td>
+    <td><pre class="sms">08/11/2026 01:29:20 (DJP)
+AC Presisi 1 Fault &gt; Normalise
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="07 Nov 2026, 23:29:24">07 Nov, 23:29
+      <div class="faint">1 d ago</div></td>
+    <td style="white-space:nowrap">+6281200000014<div class="faint"><a href="incident-open.html">incident #6</a></div></td>
+    <td><pre class="sms">07/11/2026 23:29:24 (DJP)
+AC Presisi 1 Fault &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="07 Nov 2026, 23:29:24">07 Nov, 23:29
+      <div class="faint">1 d ago</div></td>
+    <td style="white-space:nowrap">+6281200000013<div class="faint"><a href="incident-open.html">incident #6</a></div></td>
+    <td><pre class="sms">07/11/2026 23:29:24 (DJP)
+AC Presisi 1 Fault &gt; Alarm
+Value: 1</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="07 Nov 2026, 00:59:20">07 Nov, 00:59
+      <div class="faint">1 d ago</div></td>
+    <td style="white-space:nowrap">+6281200000012<div class="faint"><a href="incident-open.html">incident #7</a></div></td>
+    <td><pre class="sms">07/11/2026 00:59:20 (DJP)
+T2 Lo Alarm DC lama &gt; Normalise
+Value: 17.6</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="07 Nov 2026, 00:59:20">07 Nov, 00:59
+      <div class="faint">1 d ago</div></td>
+    <td style="white-space:nowrap">+6281200000011<div class="faint"><a href="incident-open.html">incident #7</a></div></td>
+    <td><pre class="sms">07/11/2026 00:59:20 (DJP)
+T2 Lo Alarm DC lama &gt; Normalise
+Value: 17.6</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="07 Nov 2026, 00:09:24">07 Nov, 00:09
+      <div class="faint">2 d ago</div></td>
+    <td style="white-space:nowrap">+6281200000012<div class="faint"><a href="incident-open.html">incident #7</a></div></td>
+    <td><pre class="sms">07/11/2026 00:09:24 (DJP)
+T2 Lo Alarm DC lama &gt; Alarm
+Value: 17.6</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  <tr>
+    <td style="white-space:nowrap" title="07 Nov 2026, 00:09:24">07 Nov, 00:09
+      <div class="faint">2 d ago</div></td>
+    <td style="white-space:nowrap">+6281200000011<div class="faint"><a href="incident-open.html">incident #7</a></div></td>
+    <td><pre class="sms">07/11/2026 00:09:24 (DJP)
+T2 Lo Alarm DC lama &gt; Alarm
+Value: 17.6</pre></td>
+    <td><span class="badge sent">sent</span><div class="faint">1 attempt</div>
+      </td>
+    <td class="actions"></td>
+  </tr>
+  
+  </tbody>
+</table>
+</div>
+</section>
+
+
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="footer-in">
+        <span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+
+
+
+</body></html>

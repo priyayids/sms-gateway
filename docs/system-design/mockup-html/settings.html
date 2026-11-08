@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · DJP</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/djp-theme.css">
+
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    
+    <a class="project" href="overview.html">DJP</a>
+    <nav aria-label="Main">
+      
+      <p class="nav-label">Monitor</p>
+      
+      <a href="overview.html">Overview</a>
+      
+      <a href="incidents.html">Incidents</a>
+      
+      <a href="messages.html">Messages</a>
+      
+      
+      <p class="nav-label">Configure</p>
+      
+      <a href="alarm-groups.html">Alarm groups</a>
+      
+      <a href="rules.html">Rules</a>
+      
+      <a href="contacts.html">Contacts</a>
+      
+      <a href="settings.html" aria-current="page">Settings</a>
+      
+      
+    </nav>
+    <div class="me">
+      <span>admin</span>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="page">
+      <header class="pagehead">
+        <div>
+          <h1>Settings</h1>
+          
+        </div>
+        <div class="pagehead-actions"></div>
+      </header>
+      <main class="content">
+        
+        
+        
+<div class="grid-main">
+  <form method="post" action="/settings" class="card">
+    
+<div class="settings-row">
+  <div><p class="section-title">Project<span class="tip" tabindex="0" role="img" aria-label="Name shown at the top of the console and in every SMS. Replace with a logo later." data-tip="Name shown at the top of the console and in every SMS. Replace with a logo later.">?</span></p></div>
+  <div class="form-grid two">
+      <label class="field"><span>Project name<span class="tip" tabindex="0" role="img" aria-label="Shown at the top of the console and as {site} in SMS." data-tip="Shown at the top of the console and as {site} in SMS.">?</span></span><input name="site_name" value="DJP" maxlength="40" required=""></label>
+      <label class="field"><span>Time zone</span><input name="site_tz" value="Asia/Jakarta" placeholder="Asia/Jakarta"></label>
+    </div>
+</div>
+
+
+    
+<div class="settings-row">
+  <div><p class="section-title">AVEVA Edge<span class="tip" tabindex="0" role="img" aria-label="Where the AVEVA project lives on this PC. The alarm list is imported from it and its alarm history is watched." data-tip="Where the AVEVA project lives on this PC. The alarm list is imported from it and its alarm history is watched.">?</span></p></div>
+  <div class="form-grid two">
+      <label class="field full"><span>Project folder<span class="tip" tabindex="0" role="img" aria-label="The AVEVA Edge project folder; it must contain Database\tagl.txt." data-tip="The AVEVA Edge project folder; it must contain Database\tagl.txt.">?</span></span>
+        <span class="input-row"><input name="project_path" id="project-path" value="C:\Users\Public\Documents\AVEVA Edge 2020 Projects\DJP\" placeholder="C:\Users\Public\Documents\AVEVA Edge 2020 Projects\DJP">
+          <button type="button" class="btn btn-secondary" id="browse-open">Browse</button></span>
+        <small class="ok-text">Found Database\tagl.txt</small></label>
+      <label class="field full"><span>Alarm log folder<span class="tip" tabindex="0" role="img" aria-label="Leave empty to use the Alarm folder inside the project." data-tip="Leave empty to use the Alarm folder inside the project.">?</span></span>
+        <input name="alarm_dir" value="" placeholder="empty = &lt;project folder&gt;\Alarm">
+        <small class="ok-text">C:\Users\Public\Documents\AVEVA Edge 2020 Projects\DJP\Alarm: found</small></label>
+      <label class="field full"><span>On first start<span class="tip" tabindex="0" role="img" aria-label="What to do with alarms already logged today when the gateway starts for the first time." data-tip="What to do with alarms already logged today when the gateway starts for the first time.">?</span></span>
+        <select name="alarm_start_at">
+          <option value="end" selected="">Skip today's existing alarms</option>
+          <option value="beginning">Text today's existing alarms</option>
+        </select></label>
+    </div>
+</div>
+
+
+    
+<div class="settings-row">
+  <div><p class="section-title">Teltonika router<span class="tip" tabindex="0" role="img" aria-label="The RUT240 that sends the SMS (RutOS 7 REST API). Use a router user that may send SMS." data-tip="The RUT240 that sends the SMS (RutOS 7 REST API). Use a router user that may send SMS.">?</span></p></div>
+  <div class="form-grid two">
+      <label class="field full"><span>Router address</span><input name="rut_url" value="https://192.168.1.1" placeholder="https://192.168.1.1"></label>
+      <label class="field"><span>Username</span><input name="rut_user" value="smsgw" autocomplete="off"></label>
+      <label class="field"><span>Password</span><input name="rut_password" type="password" autocomplete="new-password" placeholder="•••••••• (unchanged)"></label>
+      <label class="field"><span>Modem ID<span class="tip" tabindex="0" role="img" aria-label="Modem ID on the router, usually 1-1." data-tip="Modem ID on the router, usually 1-1.">?</span></span><input name="rut_modem" value="1-1"></label>
+      <label class="check" style="align-self:end;height:34px"><input type="checkbox" name="rut_verify_tls"> Verify TLS certificate</label>
+    </div>
+</div>
+
+
+    
+<div class="settings-row">
+  <div><p class="section-title">Alerts<span class="tip" tabindex="0" role="img" aria-label="How SMS look and behave." data-tip="How SMS look and behave.">?</span></p></div>
+  <div class="form-grid two">
+      
+      <label class="field full"><span>Alarm SMS<span class="tip" tabindex="0" role="img" aria-label="Placeholders: {time} {site} {tag} {message} {value} {id}" data-tip="Placeholders: {time} {site} {tag} {message} {value} {id}">?</span></span>
+        <textarea name="alarm_sms" rows="5" maxlength="300" required="">{time} ({site})
+{message} &gt; Alarm
+Value: {value}</textarea>
+        <pre class="sms preview">09/11/2026 00:30 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28</pre>
+        <small>Example · 60 characters</small></label>
+      <label class="field full"><span>Back-to-normal SMS<span class="tip" tabindex="0" role="img" aria-label="Placeholders: {time} {site} {tag} {message} {value} {id}" data-tip="Placeholders: {time} {site} {tag} {message} {value} {id}">?</span></span>
+        <textarea name="normal_sms" rows="4" maxlength="300" required="">{time} ({site})
+{message} &gt; Normalise
+Value: {value}</textarea>
+        <pre class="sms preview">09/11/2026 00:30 (DJP)
+T2 Hi Alarm DC lama &gt; Normalise
+Value: 28</pre></label>
+      <label class="check" style="grid-column:1/-1"><input type="checkbox" name="send_on_normal" checked=""> Send SMS when an alarm returns to normal</label>
+      <label class="check" style="grid-column:1/-1"><input type="checkbox" name="repeat_enabled"> Repeat the alarm SMS while the alarm stays active</label>
+      <label class="field"><span>Repeat every (min)<span class="tip" tabindex="0" role="img" aria-label="Minutes between repeats, 1 to 30." data-tip="Minutes between repeats, 1 to 30.">?</span></span><input name="repeat_interval_min" type="number" min="1" max="30" required="" value="10"></label>
+      <label class="field"><span>Maximum repeats<span class="tip" tabindex="0" role="img" aria-label="Per alarm, 1 to 20. Stops earlier when the alarm returns to normal. Applies to alarms raised after you switch it on." data-tip="Per alarm, 1 to 20. Stops earlier when the alarm returns to normal. Applies to alarms raised after you switch it on.">?</span></span><input name="repeat_max" type="number" min="1" max="20" required="" value="3"></label>
+    </div>
+</div>
+
+
+    
+<div class="settings-row">
+  <div><p class="section-title">Web server<span class="tip" tabindex="0" role="img" aria-label="Port of this admin console. Takes effect after a restart." data-tip="Port of this admin console. Takes effect after a restart.">?</span></p></div>
+  <div class="form-grid two">
+      <label class="field"><span>Port</span><input name="web_port" type="number" min="1" max="65535" value="8000"></label>
+    </div>
+</div>
+
+
+    <div class="savebar"><span class="faint mono">C:\SMSGateway\config.json</span><button class="btn btn-primary">Save settings</button></div>
+  </form>
+
+  <aside class="stack">
+    <section class="card" id="test-alarm">
+      <div class="card-head"><h2>Test alarm<span class="tip" tabindex="0" role="img" aria-label="Feeds a fake AVEVA alarm into the gateway. It is routed like a real one and the SMS is really sent to the alarm's groups." data-tip="Feeds a fake AVEVA alarm into the gateway. It is routed like a real one and the SMS is really sent to the alarm's groups.">?</span></h2></div>
+      <form method="post" action="/test-alarm" class="card-body" style="display:grid;gap:16px">
+        
+        <label class="field"><span>Alarm<span class="tip" tabindex="0" role="img" aria-label="Only alarms that have a group are listed." data-tip="Only alarms that have a group are listed.">?</span></span>
+          <select name="alarm"><option value="rAc1|AC Presisi 1 Fault">rAc1 · AC Presisi 1 Fault</option><option value="rAc2|AC Presisi 2 Fault">rAc2 · AC Presisi 2 Fault</option><option value="rFire|Fire Panel Alarm">rFire · Fire Panel Alarm</option><option value="rH1|RH1 Hi Alarm DC baru">rH1 · RH1 Hi Alarm DC baru</option><option value="rH2|RH2 Hi Alarm DC lama">rH2 · RH2 Hi Alarm DC lama</option><option value="rLeak1|Water Leak Ruang UPS">rLeak1 · Water Leak Ruang UPS</option><option value="rT1|T1 Hi Alarm DC baru">rT1 · T1 Hi Alarm DC baru</option><option value="rT2|T2 Hi Alarm DC lama">rT2 · T2 Hi Alarm DC lama</option><option value="rT2|T2 Lo Alarm DC lama">rT2 · T2 Lo Alarm DC lama</option><option value="rUps1|UPS On Battery">rUps1 · UPS On Battery</option><option value="rUps2|UPS Low Battery">rUps2 · UPS Low Battery</option></select></label>
+        <label class="field"><span>Value</span><input name="value" value="28" inputmode="decimal"></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" name="action" value="raise">Raise</button>
+          <button class="btn btn-secondary" name="action" value="normal">Back to normal</button>
+        </div>
+        
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Test SMS<span class="tip" tabindex="0" role="img" aria-label="Goes through the normal queue. Check Messages for the result." data-tip="Goes through the normal queue. Check Messages for the result.">?</span></h2></div>
+      <form method="post" action="/settings/test-sms" class="card-body" style="display:grid;gap:16px">
+        <label class="field"><span>Mobile number</span><input name="phone" type="tel" required="" placeholder="0812… or +62812…"></label>
+        <label class="field"><span>Text</span><textarea name="text" rows="3" maxlength="300">Test from SMS gateway (DJP)</textarea></label>
+        <button class="btn btn-secondary">Queue test SMS</button>
+      </form>
+    </section>
+
+    <section class="card" id="sim-credit">
+      <div class="card-head"><h2>SIM credit<span class="tip" tabindex="0" role="img" aria-label="Asks the operator with *888# through the router. The reply can take up to a minute." data-tip="Asks the operator with *888# through the router. The reply can take up to a minute.">?</span></h2></div>
+      <form method="post" action="/settings/sim-credit" class="card-body" style="display:grid;gap:16px" onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = 'Asking the operator…'">
+        <button class="btn btn-secondary">Check credit</button>
+      </form>
+    </section>
+
+    <section class="card" id="account">
+      <div class="card-head"><h2>Account</h2><span class="sub">admin</span></div>
+      <form method="post" action="/account/password" class="card-body" style="display:grid;gap:16px">
+        <label class="field"><span>Current password</span><input name="current" type="password" required="" autocomplete="current-password"></label>
+        <label class="field"><span>New password<span class="tip" tabindex="0" role="img" aria-label="At least 8 characters." data-tip="At least 8 characters.">?</span></span><input name="new" type="password" minlength="8" required="" autocomplete="new-password"></label>
+        <label class="field"><span>Repeat new password</span><input name="new2" type="password" minlength="8" required="" autocomplete="new-password"></label>
+        <button class="btn btn-secondary">Change password</button>
+      </form>
+    </section>
+  </aside>
+</div>
+
+<dialog class="browse" id="browse" aria-labelledby="browse-title">
+  <h2 id="browse-title">Select project folder</h2>
+  <p class="browse-path mono" id="browse-path"></p>
+  <p class="browse-note" id="browse-note" role="status"></p>
+  <ul class="browse-list" id="browse-list"></ul>
+  <div class="browse-actions">
+    <button type="button" class="btn btn-ghost" id="browse-cancel">Cancel</button>
+    <button type="button" class="btn btn-primary" id="browse-use">Use this folder</button>
+  </div>
+</dialog>
+
+
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="footer-in">
+        <span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+
+</body></html>

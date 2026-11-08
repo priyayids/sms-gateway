@@ -273,3 +273,12 @@ body.bare { background: var(--paper); }
 .browse-list .browse-up { color: var(--ink-2); }
 .browse-empty { padding: 9px 12px; color: var(--ink-3); }
 .browse-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* help mark: the description shows on hover or keyboard focus */
+.tip { position: relative; display: inline-grid; place-items: center; width: 15px; height: 15px; margin-left: 6px; border: 1px solid var(--rule-strong); border-radius: 50%;
+  font: 600 10px/1 var(--sans, inherit); color: var(--ink-3); text-transform: none; letter-spacing: 0; vertical-align: 1px; cursor: help; }
+.tip:hover, .tip:focus-visible { color: var(--ink); border-color: var(--ink-3); }
+.tip::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); z-index: 20; width: max-content; max-width: 260px;
+  padding: 8px 10px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left; white-space: normal;
+  border-radius: 4px; opacity: 0; visibility: hidden; transition: opacity .12s; pointer-events: none; }
+.tip:hover::after, .tip:focus-visible::after { opacity: 1; visibility: visible; }

@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · DJP</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/djp-theme.css">
+
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    
+    <a class="project" href="overview.html">DJP</a>
+    <nav aria-label="Main">
+      
+      <p class="nav-label">Monitor</p>
+      
+      <a href="overview.html" aria-current="page">Overview</a>
+      
+      <a href="incidents.html">Incidents</a>
+      
+      <a href="messages.html">Messages</a>
+      
+      
+      <p class="nav-label">Configure</p>
+      
+      <a href="alarm-groups.html">Alarm groups</a>
+      
+      <a href="rules.html">Rules</a>
+      
+      <a href="contacts.html">Contacts</a>
+      
+      <a href="settings.html">Settings</a>
+      
+      
+    </nav>
+    <div class="me">
+      <span>admin</span>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="page">
+      <header class="pagehead">
+        <div>
+          <h1>Overview</h1>
+          
+        </div>
+        <div class="pagehead-actions"></div>
+      </header>
+      <main class="content">
+        
+        
+        
+
+
+
+
+<div class="stats">
+  <a class="stat" href="incidents.html"><span class="label">Open alarms</span>
+    <span class="value is-red">3</span><span class="hint">waiting for normal</span></a>
+  <a class="stat" href="messages.html"><span class="label">SMS sent today</span>
+    <span class="value">6</span><span class="hint">1 queued</span></a>
+  <a class="stat" href="messages.html"><span class="label">Failed SMS</span>
+    <span class="value is-red">1</span><span class="hint">after all retries</span></a>
+  <a class="stat" href="incidents.html"><span class="label">Unrouted</span>
+    <span class="value">2</span><span class="hint">no group, nobody texted</span></a>
+</div>
+
+<div class="split">
+  <section class="block">
+    <div class="block-head"><h2>Active alarms</h2><a href="incidents.html" class="more">All incidents →</a></div>
+    
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Alarm</th><th>Raised</th><th>Status</th><th>Notified</th><th class="num">Actions</th></tr></thead>
+  <tbody>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">RH1 Hi Alarm DC baru</a>
+      <div class="faint"><span class="tag">rH1</span> · #3 · value 71.2</div></td>
+    <td title="08 Nov 2026, 22:19:20">2 h ago<div class="faint">08 Nov, 22:19</div></td>
+    <td><span class="badge open">open</span></td>
+    <td>1× sent</td>
+    <td class="actions">
+      
+      <a class="btn btn-ghost btn-sm" href="incident-open.html">Details</a>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">Water Leak Ruang UPS</a>
+      <div class="faint"><span class="tag">rLeak1</span> · #2 · value 1</div></td>
+    <td title="08 Nov 2026, 23:42:20">47 min ago<div class="faint">08 Nov, 23:42</div></td>
+    <td><span class="badge open">open</span></td>
+    <td>1× sent</td>
+    <td class="actions">
+      
+      <a class="btn btn-ghost btn-sm" href="incident-open.html">Details</a>
+      
+    </td>
+  </tr>
+  
+  <tr>
+    <td><a class="row-title" href="incident-open.html">T2 Hi Alarm DC lama</a>
+      <div class="faint"><span class="tag">rT2</span> · #1 · value 28.4</div></td>
+    <td title="09 Nov 2026, 00:11:20">18 min ago<div class="faint">09 Nov, 00:11</div></td>
+    <td><span class="badge open">open</span></td>
+    <td>1× sent</td>
+    <td class="actions">
+      
+      <a class="btn btn-ghost btn-sm" href="incident-open.html">Details</a>
+      
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+</div>
+
+  </section>
+
+  <aside>
+    <section class="block">
+      <div class="block-head"><h2>System</h2><span class="state ok">Operational</span></div>
+      <dl class="sys">
+        <dt><span class="dot ok"></span>AVEVA alarm feed</dt>
+        <dd>Read 0 s ago</dd>
+        <dt><span class="dot ok"></span>RUT240 router</dt>
+        <dd>Reachable, API login OK</dd>
+        
+        <dt><span class="dot ok"></span>SIM &amp; network</dt>
+        <dd>Registered, home · Telkomsel · 4G (LTE)
+          <br>Signal -71 dBm · RSRP -98 dBm
+          </dd>
+        <dt><span class="dot warn"></span>Delivery queue</dt>
+        <dd>1 queued · 1 failed</dd>
+        
+      </dl>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Recent SMS</h2><a href="messages.html" class="more">All messages →</a></div>
+      <ol class="feed">
+        
+        <li><span class="when mono">00:28</span>
+          <div><div><span class="dir">to</span> +6281200000016 <span class="badge queued">queued</span></div>
+            <div class="body">(DJP) · Water Leak Ruang UPS &gt; Alarm · Value: 1</div></div></li>
+        
+        <li><span class="when mono">00:12</span>
+          <div><div><span class="dir">to</span> +6281200000015 <span class="badge failed">failed</span></div>
+            <div class="body">(DJP) · T2 Hi Alarm DC lama &gt; Alarm · Value: 28.4</div></div></li>
+        
+        <li><span class="when mono">00:11</span>
+          <div><div><span class="dir">to</span> +6281200000016 <span class="badge sent">sent</span></div>
+            <div class="body">09/11/2026 00:11:24 (DJP) · T2 Hi Alarm DC lama &gt; Alarm · Value: 28.4</div></div></li>
+        
+        <li><span class="when mono">00:11</span>
+          <div><div><span class="dir">to</span> +6281200000015 <span class="badge sent">sent</span></div>
+            <div class="body">09/11/2026 00:11:24 (DJP) · T2 Hi Alarm DC lama &gt; Alarm · Value: 28.4</div></div></li>
+        
+        <li><span class="when mono">00:11</span>
+          <div><div><span class="dir">to</span> +6281200000014 <span class="badge sent">sent</span></div>
+            <div class="body">09/11/2026 00:11:24 (DJP) · T2 Hi Alarm DC lama &gt; Alarm · Value: 28.4</div></div></li>
+        
+        <li><span class="when mono">00:11</span>
+          <div><div><span class="dir">to</span> +6281200000013 <span class="badge sent">sent</span></div>
+            <div class="body">09/11/2026 00:11:24 (DJP) · T2 Hi Alarm DC lama &gt; Alarm · Value: 28.4</div></div></li>
+        
+        <li><span class="when mono">00:11</span>
+          <div><div><span class="dir">to</span> +6281200000012 <span class="badge sent">sent</span></div>
+            <div class="body">09/11/2026 00:11:24 (DJP) · T2 Hi Alarm DC lama &gt; Alarm · Value: 28.4</div></div></li>
+        
+        <li><span class="when mono">00:11</span>
+          <div><div><span class="dir">to</span> +6281200000011 <span class="badge sent">sent</span></div>
+            <div class="body">09/11/2026 00:11:24 (DJP) · T2 Hi Alarm DC lama &gt; Alarm · Value: 28.4</div></div></li>
+        
+      </ol>
+    </section>
+  </aside>
+</div>
+
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="footer-in">
+        <span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+
+
+
+</body></html>

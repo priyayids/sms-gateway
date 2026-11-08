@@ -371,10 +371,10 @@ LOGS = [
 ]
 
 DEPLOY = [
-    ("0", "Check first", "Server reaches RUT240 (Test-NetConnection 192.168.1.1 -Port 443) · router signal · build PC with internet · clock UTC+7 · port 8000 free · old gateway running?"),
+    ("0", "Check first", "Server reaches RUT240 (router page opens in a browser) · router signal · clock UTC+7 · old gateway running?"),
     ("1", "Build", "GitHub Actions, or a Windows PC with internet: packaging\\build.bat"),
-    ("2", "Copy", "deploy folder to C:\\SMSGateway"),
-    ("3", "Install", "install-service.ps1 as Admin"),
+    ("2", "Copy", "sms-gateway.exe to the server"),
+    ("3", "Install", "Double-click the exe and answer Yes. The console opens; a desktop shortcut opens it from then on. It starts at boot and restarts after a crash"),
     ("4", "Settings", "Browse to the project folder (green) · router address/user · change admin password · alarm groups"),
     ("5", "Test", "Test SMS · Test alarm · one real AVEVA alarm · reports · reboot without login"),
     ("6", "Cut over", "Move old gateway startup shortcuts to a backup folder · reboot · one SMS per alarm · first backup"),
@@ -571,7 +571,7 @@ a {{ color: var(--accent); }}
   <figure><div class="scroll">{arch()}</div>
   <figcaption>The watcher reads only new lines of today's alarm file; the engine turns them into incidents and queued SMS in one transaction; the sender drains the queue through the router.</figcaption></figure>
   <figure><div class="scroll">{startup()}</div>
-  <figcaption>Startup. The database file is created if it's missing, and an empty database gets the default user admin / admin123. If the file is damaged, the program logs why and exits, and the Scheduled Task restarts it.</figcaption></figure>
+  <figcaption>Startup. The database file is created if it's missing, and an empty database gets the default user admin / admin123. If the file is damaged, the program logs why and exits, and the supervisor restarts it.</figcaption></figure>
 </section>
 
 <section id="flow">
@@ -633,7 +633,7 @@ a {{ color: var(--accent); }}
   <ol class="phases">{deploy_html}</ol>
   <div class="risk"><b>Check first:</b> the RUT240 is cabled to the development PC at 192.168.1.1, while the AVEVA PC is on Wi-Fi 192.168.55.x. The AVEVA PC must reach the router before anything can be sent. The exe has not been built on Windows yet; the runbook has a run-from-source fallback. The 2012 gateway may still run on that PC: switch it off only after phase 6 passes.</div>
   <h3>Rollback</h3>
-  <p>Run uninstall-service.ps1 as Administrator, move the old startup shortcuts back, reboot. Nothing in the AVEVA project is changed by the gateway.</p>
+  <p>Start Menu → SMS Gateway → Uninstall SMS Gateway, move the old startup shortcuts back, reboot. Nothing in the AVEVA project is changed by the gateway.</p>
 </section>
 
 <footer><span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span><span class="mono">docs/PROJECT.md · docs/DEPLOY-WINDOWS.md</span></footer>

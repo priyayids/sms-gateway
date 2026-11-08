@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident #1 · DJP</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/djp-theme.css">
+
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    
+    <a class="project" href="overview.html">DJP</a>
+    <nav aria-label="Main">
+      
+      <p class="nav-label">Monitor</p>
+      
+      <a href="overview.html">Overview</a>
+      
+      <a href="incidents.html" aria-current="page">Incidents</a>
+      
+      <a href="messages.html">Messages</a>
+      
+      
+      <p class="nav-label">Configure</p>
+      
+      <a href="alarm-groups.html">Alarm groups</a>
+      
+      <a href="rules.html">Rules</a>
+      
+      <a href="contacts.html">Contacts</a>
+      
+      <a href="settings.html">Settings</a>
+      
+      
+    </nav>
+    <div class="me">
+      <span>admin</span>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="page">
+      <header class="pagehead">
+        <div>
+          <h1>T2 Hi Alarm DC lama</h1>
+          <p><a class="back" href="incidents.html"><i class="fi" aria-hidden="true"></i> Incidents</a>
+  · #1 · <span class="tag">rT2</span></p>
+        </div>
+        <div class="pagehead-actions">
+
+<a class="btn btn-secondary" href="/incidents/1/report.pdf"><i class="fi" aria-hidden="true"></i> PDF report</a>
+</div>
+      </header>
+      <main class="content">
+        
+        
+        
+<div class="grid-main">
+  <section class="card">
+    <div class="card-head"><h2>SMS history</h2><span class="sub">7 messages</span></div>
+    <div class="card-body">
+      
+      <ol class="timeline">
+        
+        <li>
+          <span class="mark" style="background:var(--green)"></span>
+          <div><b>SMS to +6281200000011</b> <span class="badge sent">sent</span>
+            <span class="when">· 09 Nov 2026, 00:11:24</span></div>
+          <pre class="sms muted">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre>
+          
+        </li>
+        
+        <li>
+          <span class="mark" style="background:var(--green)"></span>
+          <div><b>SMS to +6281200000012</b> <span class="badge sent">sent</span>
+            <span class="when">· 09 Nov 2026, 00:11:24</span></div>
+          <pre class="sms muted">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre>
+          
+        </li>
+        
+        <li>
+          <span class="mark" style="background:var(--green)"></span>
+          <div><b>SMS to +6281200000013</b> <span class="badge sent">sent</span>
+            <span class="when">· 09 Nov 2026, 00:11:24</span></div>
+          <pre class="sms muted">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre>
+          
+        </li>
+        
+        <li>
+          <span class="mark" style="background:var(--green)"></span>
+          <div><b>SMS to +6281200000014</b> <span class="badge sent">sent</span>
+            <span class="when">· 09 Nov 2026, 00:11:24</span></div>
+          <pre class="sms muted">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre>
+          
+        </li>
+        
+        <li>
+          <span class="mark" style="background:var(--green)"></span>
+          <div><b>SMS to +6281200000015</b> <span class="badge sent">sent</span>
+            <span class="when">· 09 Nov 2026, 00:11:24</span></div>
+          <pre class="sms muted">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre>
+          
+        </li>
+        
+        <li>
+          <span class="mark" style="background:var(--green)"></span>
+          <div><b>SMS to +6281200000016</b> <span class="badge sent">sent</span>
+            <span class="when">· 09 Nov 2026, 00:11:24</span></div>
+          <pre class="sms muted">09/11/2026 00:11:24 (DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre>
+          
+        </li>
+        
+        <li>
+          <span class="mark" style="background:var(--red)"></span>
+          <div><b>SMS to +6281200000015</b> <span class="badge failed">failed</span>
+            <span class="when">· 09 Nov 2026, 00:12:20</span></div>
+          <pre class="sms muted">(DJP)
+T2 Hi Alarm DC lama &gt; Alarm
+Value: 28.4</pre>
+          <div class="err-text">Router not reachable: read operation timed out (attempt 6)</div>
+        </li>
+        
+      </ol>
+      
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>Details</h2><span class="badge open">open</span></div>
+    <div class="card-body">
+      <dl class="kv" style="grid-template-columns:120px 1fr">
+        <dt>Raised</dt><dd>09 Nov 2026, 00:11:20<div class="faint">19 min ago</div></dd>
+        <dt>Value</dt><dd>28.4</dd>
+        <dt>Rule</dt><dd><a href="/rules#rule-2">Suhu DC lama</a></dd>
+        <dt>Normalized</dt><dd>–</dd>
+        <dt>Repeats</dt><dd>0</dd>
+        
+      </dl>
+    </div>
+  </section>
+</div>
+
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="footer-in">
+        <span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+
+
+
+</body></html>

@@ -1,30 +1,30 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
 {% set title = "Settings" %}
+{% macro tip(text) %}<span class="tip" tabindex="0" role="img" aria-label="{{ text|striptags }}" data-tip="{{ text|striptags }}">?</span>{% endmacro %}
 {% macro row(title, desc) %}
 <div class="settings-row">
-  <div><p class="section-title">{{ title }}</p><p class="section-desc">{{ desc }}</p></div>
+  <div><p class="section-title">{{ title }}{{ tip(desc) }}</p></div>
   <div class="form-grid two">{{ caller() }}</div>
 </div>
 {% endmacro %}
-{% block subtitle %}<p>Saved to <code>{{ config_file }}</code> and applied right away.</p>{% endblock %}
 {% block content %}
 <div class="grid-main">
   <form method="post" action="/settings" class="card">
     {% call row("Project", "Name shown at the top of the console and in every SMS. Replace with a logo later.") %}
-      <label class="field"><span>Project name</span><input name="site_name" value="{{ settings.site_name }}" maxlength="40" required><small>Shown at the top of the console and as <code>{site}</code> in SMS</small></label>
-      <label class="field"><span>Time zone</span><input name="site_tz" value="{{ settings.site_tz }}"><small>e.g. Asia/Jakarta</small></label>
+      <label class="field"><span>Project name{{ tip("Shown at the top of the console and as {site} in SMS.") }}</span><input name="site_name" value="{{ settings.site_name }}" maxlength="40" required></label>
+      <label class="field"><span>Time zone</span><input name="site_tz" value="{{ settings.site_tz }}" placeholder="Asia/Jakarta"></label>
     {% endcall %}
 
     {% call row("AVEVA Edge", "Where the AVEVA project lives on this PC. The alarm list is imported from it and its alarm history is watched.") %}
-      <label class="field full"><span>Project folder</span>
+      <label class="field full"><span>Project folder{{ tip("The AVEVA Edge project folder; it must contain Database\\tagl.txt.") }}</span>
         <span class="input-row"><input name="project_path" id="project-path" value="{{ settings.project_path }}" placeholder="C:\Users\Public\Documents\AVEVA Edge 2020 Projects\DJP">
           <button type="button" class="btn btn-secondary" id="browse-open">Browse</button></span>
         {% if settings.project_path %}<small class="{{ 'ok-text' if checks.project else 'bad-text' }}">{{ 'Found Database\\tagl.txt' if checks.project else 'Database\\tagl.txt not found in this folder' }}</small>{% endif %}</label>
-      <label class="field full"><span>Alarm log folder</span>
+      <label class="field full"><span>Alarm log folder{{ tip("Leave empty to use the Alarm folder inside the project.") }}</span>
         <input name="alarm_dir" value="{{ settings.alarm_dir }}" placeholder="empty = <project folder>\Alarm">
         <small class="{{ 'ok-text' if checks.alarm_dir else 'bad-text' }}">{{ settings.alarm_path }}: {{ 'found' if checks.alarm_dir else 'not found' }}</small></label>
-      <label class="field"><span>On first start</span>
+      <label class="field full"><span>On first start{{ tip("What to do with alarms already logged today when the gateway starts for the first time.") }}</span>
         <select name="alarm_start_at">
           <option value="end" {% if settings.alarm_start_at == 'end' %}selected{% endif %}>Skip today's existing alarms</option>
           <option value="beginning" {% if settings.alarm_start_at != 'end' %}selected{% endif %}>Text today's existing alarms</option>
@@ -36,44 +36,39 @@
       <label class="field"><span>Username</span><input name="rut_user" value="{{ settings.rut_user }}" autocomplete="off"></label>
       <label class="field"><span>Password</span><input name="rut_password" type="password" autocomplete="new-password"
         placeholder="{{ '•••••••• (unchanged)' if settings.rut_password else 'not set' }}"></label>
-      <label class="field"><span>Modem ID</span><input name="rut_modem" value="{{ settings.rut_modem }}"></label>
+      <label class="field"><span>Modem ID{{ tip("Modem ID on the router, usually 1-1.") }}</span><input name="rut_modem" value="{{ settings.rut_modem }}"></label>
       <label class="check" style="align-self:end;height:34px"><input type="checkbox" name="rut_verify_tls" {% if settings.rut_verify_tls %}checked{% endif %}> Verify TLS certificate</label>
     {% endcall %}
 
     {% call row("Alerts", "How SMS look and behave.") %}
       {% set legend %}Placeholders: {% for f in sms_fields %}<code>{{ '{' ~ f ~ '}' }}</code> {% endfor %}{% endset %}
-      <label class="field full"><span>Alarm SMS</span>
+      <label class="field full"><span>Alarm SMS{{ tip(legend) }}</span>
         <textarea name="alarm_sms" rows="5" maxlength="300" required>{{ settings.alarm_sms }}</textarea>
-        <small>{{ legend }}</small>
         {% if previews.alarm_sms %}<pre class="sms preview">{{ previews.alarm_sms }}</pre>
         <small>Example · {{ previews.alarm_sms|length }} characters{% if previews.alarm_sms|length > 160 %} · over 160, sent as 2 SMS{% endif %}</small>{% endif %}</label>
-      <label class="field full"><span>Back-to-normal SMS</span>
+      <label class="field full"><span>Back-to-normal SMS{{ tip(legend) }}</span>
         <textarea name="normal_sms" rows="4" maxlength="300" required>{{ settings.normal_sms }}</textarea>
         {% if previews.normal_sms %}<pre class="sms preview">{{ previews.normal_sms }}</pre>{% endif %}</label>
       <label class="check" style="grid-column:1/-1"><input type="checkbox" name="send_on_normal" {% if settings.send_on_normal %}checked{% endif %}> Send SMS when an alarm returns to normal</label>
       <label class="check" style="grid-column:1/-1"><input type="checkbox" name="repeat_enabled" {% if settings.repeat_enabled %}checked{% endif %}> Repeat the alarm SMS while the alarm stays active</label>
-      <label class="field"><span>Repeat every</span><input name="repeat_interval_min" type="number" min="1" max="30" required value="{{ settings.repeat_interval_min }}">
-        <small>Minutes, 1 to 30</small></label>
-      <label class="field"><span>Maximum repeats</span><input name="repeat_max" type="number" min="1" max="20" required value="{{ settings.repeat_max }}">
-        <small>Per alarm, 1 to 20. Stops earlier when the alarm returns to normal. Applies to alarms raised after you switch it on.</small></label>
+      <label class="field"><span>Repeat every (min){{ tip("Minutes between repeats, 1 to 30.") }}</span><input name="repeat_interval_min" type="number" min="1" max="30" required value="{{ settings.repeat_interval_min }}"></label>
+      <label class="field"><span>Maximum repeats{{ tip("Per alarm, 1 to 20. Stops earlier when the alarm returns to normal. Applies to alarms raised after you switch it on.") }}</span><input name="repeat_max" type="number" min="1" max="20" required value="{{ settings.repeat_max }}"></label>
     {% endcall %}
 
     {% call row("Web server", "Port of this admin console. Takes effect after a restart.") %}
       <label class="field"><span>Port</span><input name="web_port" type="number" min="1" max="65535" value="{{ settings.web_port }}"></label>
     {% endcall %}
 
-    <div class="savebar"><span class="faint">Empty password fields keep the saved password.</span><button class="btn btn-primary">Save settings</button></div>
+    <div class="savebar"><span class="faint mono">{{ config_file }}</span><button class="btn btn-primary">Save settings</button></div>
   </form>
 
   <aside class="stack">
     <section class="card" id="test-alarm">
-      <div class="card-head"><h2>Test alarm</h2></div>
+      <div class="card-head"><h2>Test alarm{{ tip("Feeds a fake AVEVA alarm into the gateway. It is routed like a real one and the SMS is really sent to the alarm's groups.") }}</h2></div>
       <form method="post" action="/test-alarm" class="card-body" style="display:grid;gap:16px">
-        <p class="section-desc" style="margin:0">Feeds a fake AVEVA alarm into the gateway. It is routed like a real one and the SMS is <b>really sent</b> to the alarm's groups.</p>
         {% if test_alarms %}
-        <label class="field"><span>Alarm</span>
-          <select name="alarm">{% for tag, message in test_alarms %}<option value="{{ tag }}|{{ message }}">{{ tag }} · {{ message }}</option>{% endfor %}</select>
-          <small>Only alarms that have a group are listed.</small></label>
+        <label class="field"><span>Alarm{{ tip("Only alarms that have a group are listed.") }}</span>
+          <select name="alarm">{% for tag, message in test_alarms %}<option value="{{ tag }}|{{ message }}">{{ tag }} · {{ message }}</option>{% endfor %}</select></label>
         <label class="field"><span>Value</span><input name="value" value="28" inputmode="decimal"></label>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-primary" name="action" value="raise">Raise</button>
@@ -86,20 +81,18 @@
     </section>
 
     <section class="card">
-      <div class="card-head"><h2>Test SMS</h2></div>
+      <div class="card-head"><h2>Test SMS{{ tip("Goes through the normal queue. Check Messages for the result.") }}</h2></div>
       <form method="post" action="/settings/test-sms" class="card-body" style="display:grid;gap:16px">
         <label class="field"><span>Mobile number</span><input name="phone" type="tel" required placeholder="0812… or +62812…"></label>
-        <label class="field"><span>Text</span><textarea name="text" rows="3" maxlength="300">Test from SMS gateway ({{ settings.site_name }})</textarea>
-          <small>Goes through the normal queue. Check Messages for the result.</small></label>
+        <label class="field"><span>Text</span><textarea name="text" rows="3" maxlength="300">Test from SMS gateway ({{ settings.site_name }})</textarea></label>
         <button class="btn btn-secondary">Queue test SMS</button>
       </form>
     </section>
 
     <section class="card" id="sim-credit">
-      <div class="card-head"><h2>SIM credit</h2></div>
+      <div class="card-head"><h2>SIM credit{{ tip("Asks the operator with " ~ settings.balance_ussd ~ " through the router. The reply can take up to a minute.") }}</h2></div>
       <form method="post" action="/settings/sim-credit" class="card-body" style="display:grid;gap:16px"
             onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = 'Asking the operator…'">
-        <p class="section-desc" style="margin:0">Asks the operator with <code>{{ settings.balance_ussd }}</code> through the router. The reply can take up to a minute.</p>
         <button class="btn btn-secondary">Check credit</button>
       </form>
     </section>
@@ -108,7 +101,7 @@
       <div class="card-head"><h2>Account</h2><span class="sub">{{ user }}</span></div>
       <form method="post" action="/account/password" class="card-body" style="display:grid;gap:16px">
         <label class="field"><span>Current password</span><input name="current" type="password" required autocomplete="current-password"></label>
-        <label class="field"><span>New password</span><input name="new" type="password" minlength="8" required autocomplete="new-password"><small>At least 8 characters</small></label>
+        <label class="field"><span>New password{{ tip("At least 8 characters.") }}</span><input name="new" type="password" minlength="8" required autocomplete="new-password"></label>
         <label class="field"><span>Repeat new password</span><input name="new2" type="password" minlength="8" required autocomplete="new-password"></label>
         <button class="btn btn-secondary">Change password</button>
       </form>

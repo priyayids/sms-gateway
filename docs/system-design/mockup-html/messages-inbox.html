@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages · DJP</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/djp-theme.css">
+
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    
+    <a class="project" href="overview.html">DJP</a>
+    <nav aria-label="Main">
+      
+      <p class="nav-label">Monitor</p>
+      
+      <a href="overview.html">Overview</a>
+      
+      <a href="incidents.html">Incidents</a>
+      
+      <a href="messages.html" aria-current="page">Messages</a>
+      
+      
+      <p class="nav-label">Configure</p>
+      
+      <a href="alarm-groups.html">Alarm groups</a>
+      
+      <a href="rules.html">Rules</a>
+      
+      <a href="contacts.html">Contacts</a>
+      
+      <a href="settings.html">Settings</a>
+      
+      
+    </nav>
+    <div class="me">
+      <span>admin</span>
+      <form method="post" action="/logout"><button class="link">Sign out</button></form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="page">
+      <header class="pagehead">
+        <div>
+          <h1>Messages</h1>
+          <p>Messages received on the router's SIM, read live from the router when this page opens.</p>
+        </div>
+        <div class="pagehead-actions"></div>
+      </header>
+      <main class="content">
+        
+        
+        
+
+
+<form method="get" class="toolbar date-filter" aria-label="Filter by router date">
+  
+  <label>From <input type="date" name="from" value=""></label>
+  <label>To <input type="date" name="to" value=""></label>
+  <button class="btn btn-secondary btn-sm"><i class="fi" aria-hidden="true"></i> Filter</button>
+  
+</form>
+<nav class="tabs" aria-label="Filter messages">
+  
+  <a href="messages.html">All<span class="n">46</span></a>
+  
+  <a href="messages.html">Queued<span class="n">1</span></a>
+  
+  <a href="messages.html">Sent<span class="n">44</span></a>
+  
+  <a href="messages.html">Failed<span class="n">1</span></a>
+  
+  <a href="/messages/inbox?from=&amp;to=" aria-current="page">Inbox</a>
+</nav>
+
+
+
+<section class="card">
+  <div class="card-head"><h2>Inbox</h2>
+    <div class="head-actions"><span class="sub">3 of 50 SIM slots used</span>
+      
+      <form method="post" action="/messages/inbox/delete" onsubmit="return confirm(this.dataset.confirm)" data-confirm="Delete all 3 messages from the SIM? This can't be undone.">
+        <input type="hidden" name="key" value="3|d|s"><input type="hidden" name="key" value="2|d|s"><input type="hidden" name="key" value="1|d|s"><input type="hidden" name="from" value=""><input type="hidden" name="to" value="">
+        <button class="btn btn-danger btn-sm"><i class="fi" aria-hidden="true"></i> Delete all</button></form>
+      
+    </div></div>
+  
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Router time</th><th>From</th><th>Message</th><th>Status</th><th class="num"></th></tr></thead>
+    <tbody>
+    
+    <tr>
+      <td style="white-space:nowrap">2026-11-08 22:29:20</td>
+      <td style="white-space:nowrap">+6281200000011</td>
+      <td><pre class="sms">Diterima, teknisi menuju ruang server.</pre></td>
+      <td>read</td>
+      <td class="actions"><form class="inline" method="post" action="/messages/inbox/delete" onsubmit="return confirm(this.dataset.confirm)" data-confirm="Delete this message from the SIM? This can't be undone.">
+        <input type="hidden" name="key" value="3|d|s"><input type="hidden" name="from" value=""><input type="hidden" name="to" value="">
+        <button class="btn btn-ghost btn-sm" aria-label="Delete message from +6281200000011, 2026-11-08 22:29:20">Delete</button></form></td>
+    </tr>
+    
+    <tr>
+      <td style="white-space:nowrap">2026-11-07 22:29:20</td>
+      <td style="white-space:nowrap">TELKOMSEL</td>
+      <td><pre class="sms">Sisa pulsa Anda Rp 48.500. Aktif s.d. 30-12-2026.</pre></td>
+      <td>read</td>
+      <td class="actions"><form class="inline" method="post" action="/messages/inbox/delete" onsubmit="return confirm(this.dataset.confirm)" data-confirm="Delete this message from the SIM? This can't be undone.">
+        <input type="hidden" name="key" value="2|d|s"><input type="hidden" name="from" value=""><input type="hidden" name="to" value="">
+        <button class="btn btn-ghost btn-sm" aria-label="Delete message from TELKOMSEL, 2026-11-07 22:29:20">Delete</button></form></td>
+    </tr>
+    
+    <tr>
+      <td style="white-space:nowrap">2026-11-05 21:29:20</td>
+      <td style="white-space:nowrap">+6281200000012</td>
+      <td><pre class="sms">Mohon info status suhu DC lama.</pre></td>
+      <td>read</td>
+      <td class="actions"><form class="inline" method="post" action="/messages/inbox/delete" onsubmit="return confirm(this.dataset.confirm)" data-confirm="Delete this message from the SIM? This can't be undone.">
+        <input type="hidden" name="key" value="1|d|s"><input type="hidden" name="from" value=""><input type="hidden" name="to" value="">
+        <button class="btn btn-ghost btn-sm" aria-label="Delete message from +6281200000012, 2026-11-05 21:29:20">Delete</button></form></td>
+    </tr>
+    
+    </tbody>
+  </table>
+  </div>
+  
+</section>
+
+
+      </main>
+    </div>
+    <footer class="footer">
+      <div class="footer-in">
+        <span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+
+</body></html>

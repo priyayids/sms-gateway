@@ -2,7 +2,8 @@
 set -u
 H=/tmp/run; mkdir -p $H/alarm; cp /work/out/sms-gateway.exe $H/; cd $H
 echo '{"alarm_dir":"Z:\\tmp\\run\\alarm","rut_url":"https://127.0.0.1:9","rut_user":"x","rut_password":"x","web_port":8000}' > config.json
-script -qfc "wine ./sms-gateway.exe" out.log > /dev/null 2>&1 &
+# Started by Windows with no terminal, like the Scheduled Task. Wine fails if started directly with redirected streams.
+wine cmd /c start /b sms-gateway.exe --service > out.log 2>&1 &
 for i in $(seq 1 90); do curl -s -m2 -o /dev/null localhost:8000/login && break; sleep 2; done
 J=$H/cj; curl -s -o /dev/null -w 'login %{http_code}\n' -c $J -d 'username=admin&password=admin123' localhost:8000/login
 for p in / /incidents /messages /messages/inbox /alarm-groups /rules /people /settings /settings/browse?path=Z:%5Ctmp; do curl -s -o /dev/null -b $J -w "%{http_code} $p\n" "localhost:8000$p"; done
@@ -14,5 +15,13 @@ curl -s -b $J -o x.xlsx -w 'xlsx %{http_code} %{size_download}\n' localhost:8000
 curl -s -b $J -o r.pdf -w 'pdf %{http_code} %{size_download}\n' localhost:8000/incidents/1/report.pdf
 curl -s -m5 localhost:8000/healthz | cut -c1-200; echo
 ls -la $H | cut -c20-; grep -ciE 'traceback|database is locked' logs/gateway.log; tail -4 logs/gateway.log | cut -c1-130
+
+# Crash the server: the supervisor must bring it back
+PID=$(grep -a 'Started server process' logs/gateway.log | tail -1 | sed 's/.*\[\([0-9]*\)\].*/\1/')
+wine taskkill /F /PID "$PID" > /dev/null 2>&1; sleep 2
+echo "after kill: $(curl -s -m2 -o /dev/null -w '%{http_code}' localhost:8000/login)"
+for i in $(seq 1 40); do [ "$(curl -s -m2 -o /dev/null -w '%{http_code}' localhost:8000/login)" = 200 ] && break; sleep 2; done
+echo "after restart: $(curl -s -m2 -o /dev/null -w '%{http_code}' localhost:8000/login)"
+grep -a 'supervisor' logs/gateway.log | cut -c1-110
 
 echo "--- out.log"; tail -5 out.log | cut -c1-200
