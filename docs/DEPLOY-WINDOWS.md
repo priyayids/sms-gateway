@@ -17,7 +17,7 @@ The install steps are in [gateway/README.md](../gateway/README.md#install-on-win
 
 ## 1. Prepare
 
-1. Get `sms-gateway.exe`: [README Step 1](../gateway/README.md#step-1-get-the-exe).
+1. Get `sms-gateway.exe` version 2026-11-09 (DJP design): [deploy/2026-11-09](../deploy/2026-11-09) or the [v2026-11-09 release](https://github.com/priyayids/sms-gateway/releases/tag/v2026-11-09). Other ways: [README Step 1](../gateway/README.md#step-1-get-the-exe). Also bring the previous exe from [deploy/2026-11-05-generic-design](../deploy/2026-11-05-generic-design), in case you need to roll back.
 2. Get the list of people, phone numbers and which alarms each one should receive.
 
 ## 2. Check on the server
@@ -62,7 +62,9 @@ Only after Step 4 passes:
 
 ## Rollback
 
-Start Menu → **SMS Gateway → Uninstall SMS Gateway**. This stops it and removes the startup task, firewall rule and shortcuts. Move the old startup shortcuts back from `legacy-startup-backup\` and reboot. The old gateway is back as it was.
+**To the previous version (2026-11-05, generic design):** double-click the old `sms-gateway.exe` and answer **Yes**. It installs over the new one; data and settings stay, because 2026-11-09 only changed the screens. Press Ctrl+F5 in the browser. Steps: `INSTALL.txt` → *ROLL BACK TO THE PREVIOUS VERSION*.
+
+**To the old 2012 gateway:** Start Menu → **SMS Gateway → Uninstall SMS Gateway**. This stops it and removes the startup task, firewall rule and shortcuts. Move the old startup shortcuts back from `legacy-startup-backup\` and reboot. The old gateway is back as it was.
 
 ## Fallback: run from source (if the exe build fails)
 

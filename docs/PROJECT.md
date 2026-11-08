@@ -549,6 +549,7 @@ sms-gateway/
     PROJECT.md              this file
     DEPLOY-WINDOWS.md       DJP go-live
     project-visual.html     visual version (diagrams); printed to ~/Documents/SMS-Alarm-Gateway-Reference.pdf
+    system-design/          DJP design system: mockup, screenshots, theme source, favicon
     tools/build_visual.py   regenerates project-visual.html (python3 docs/tools/build_visual.py docs/project-visual.html)
     tools/make_pdf.py       prints it to PDF (cd gateway && uv run --with playwright python ../docs/tools/make_pdf.py)
     tools/build_protocol.py regenerates the protocol guide (~/Documents/SMS-Gateway-Protocol.html); print_protocol.py prints it to PDF
@@ -572,6 +573,7 @@ sms-gateway/
       cli.py                init-db, create-user, router-status, simulate
       templates/            Jinja2 pages
       static/app.css, static/fonts/   styles, IBM Plex (OFL)
+      static/djp-theme.css, static/djp/, static/favicon.ico   DJP design system (loaded after app.css)
     tests/                  pytest (uses a temporary database)
     packaging/
       sms-gateway.spec      PyInstaller build
@@ -579,9 +581,11 @@ sms-gateway/
       smoke-test.ps1        installs and exercises the exe on Windows (GitHub build)
       remove-old-sms-gateway.bat  clears an earlier install on a server; never stops other programs
       wine/                 builds the exe on Linux with Wine in Docker
-  deploy/                   ← what goes to the server
-    sms-gateway.exe         built, not stored in git; double-click to install or update
-    INSTALL.txt             short install guide
+  deploy/                   ← what goes to the server, one folder per version
+    2026-11-09/             current, DJP design (release v2026-11-09)
+      sms-gateway.exe       built, not stored in git; double-click to install or update
+      INSTALL.txt           install, update, rollback, reinstall
+    2026-11-05-generic-design/   previous version, generic design; kept to roll back
   .github/workflows/build-windows.yml   builds the deploy folder on real Windows
 ```
 

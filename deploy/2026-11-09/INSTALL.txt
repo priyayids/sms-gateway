@@ -1,6 +1,7 @@
 SMS GATEWAY - INSTALL ON WINDOWS
 ================================
-Version 2026-11-09. Previous version: 2026-11-05 (deploy\sms-gateway.exe).
+Version 2026-11-09. DJP design.
+Previous version: 2026-11-05, generic design (deploy\2026-11-05-generic-design).
 
 What's new: DJP look (navy and gold, DJP logo), simpler Settings page (help is
 behind the "?" marks), new sign-in page, SMS favicon and clearer browser tab

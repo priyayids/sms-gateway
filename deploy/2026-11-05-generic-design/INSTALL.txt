@@ -1,5 +1,7 @@
 SMS GATEWAY - INSTALL ON WINDOWS
 ================================
+Version 2026-11-05, GENERIC DESIGN (plain console, before the DJP theme).
+Superseded by deploy\2026-11-09 (DJP design). Keep this exe only to roll back.
 
 Sends an SMS through a Teltonika RUT240 when an AVEVA Edge alarm is raised and
 when it returns to normal. AVEVA Edge must already be running on this server.

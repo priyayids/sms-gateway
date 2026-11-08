@@ -27,12 +27,13 @@ Not needed on the server: Python, uv, Docker, IIS, a database server or internet
 
 ### Step 1: Get the exe
 
-Everything for the server is `sms-gateway.exe` in the repository's [`deploy`](../deploy) folder, with a short guide in `INSTALL.txt`.
+Everything for the server is `sms-gateway.exe` plus a short guide, `INSTALL.txt`. Each version has its own folder in [`deploy`](../deploy): the current one is [`deploy/2026-11-09`](../deploy/2026-11-09) (DJP design); [`deploy/2026-11-05-generic-design`](../deploy/2026-11-05-generic-design) is the previous version, kept only to roll back.
 
 The exe (about 32 MB) isn't stored in git, so get it one of these ways:
+- **GitHub release:** download `sms-gateway.exe` from the [v2026-11-09 release](https://github.com/priyayids/sms-gateway/releases/tag/v2026-11-09).
 - **GitHub:** on the repository's Actions page, run **Build Windows deploy folder** and download `sms-gateway-deploy`. This needs no Windows PC.
 - **A Windows PC with internet and uv:** run `gateway\packaging\build.bat`.
-- **Linux with Docker:** run `gateway/packaging/wine/build-exe.sh` from the repository root. It builds under Wine, so test the exe on real Windows.
+- **Linux with Docker:** run `gateway/packaging/wine/build-exe.sh <commit> deploy/<date>` from the repository root. It builds under Wine, so test the exe on real Windows.
 
 ### Step 2: Install
 
@@ -275,4 +276,4 @@ uv run pytest -q     # uses a temporary database and docs/samples/*.alh
 | `app/aveva_project.py` | Read alarm definitions from `<project>/Database/tagl.txt` (Alarm groups → Sync) |
 | `app/settings.py` | Settings from env / `config.json` / `.env`; `save()` used by the Settings page |
 | `run.py`, `packaging/` | Entry point, PyInstaller spec, `build.bat`, Windows smoke test |
-| `../deploy/` | What goes to the server: exe, install and uninstall scripts, `INSTALL.txt` |
+| `../deploy/<date>/` | What goes to the server, one folder per version: exe (not in git), `INSTALL.txt` |
