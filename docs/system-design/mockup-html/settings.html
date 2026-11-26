@@ -67,15 +67,15 @@
 
     
 <div class="settings-row">
-  <div><p class="section-title">AVEVA Edge<span class="tip" tabindex="0" role="img" aria-label="Where the AVEVA project lives on this PC. The alarm list is imported from it and its alarm history is watched." data-tip="Where the AVEVA project lives on this PC. The alarm list is imported from it and its alarm history is watched.">?</span></p></div>
+  <div><p class="section-title">MConex<span class="tip" tabindex="0" role="img" aria-label="Where the MConex project lives on this PC. The alarm list is imported from it and its alarm history is watched." data-tip="Where the MConex project lives on this PC. The alarm list is imported from it and its alarm history is watched.">?</span></p></div>
   <div class="form-grid two">
-      <label class="field full"><span>Project folder<span class="tip" tabindex="0" role="img" aria-label="The AVEVA Edge project folder; it must contain Database\tagl.txt." data-tip="The AVEVA Edge project folder; it must contain Database\tagl.txt.">?</span></span>
-        <span class="input-row"><input name="project_path" id="project-path" value="C:\Users\Public\Documents\AVEVA Edge 2020 Projects\DJP\" placeholder="C:\Users\Public\Documents\AVEVA Edge 2020 Projects\DJP">
+      <label class="field full"><span>Project folder<span class="tip" tabindex="0" role="img" aria-label="The MConex project folder; it must contain Database\tagl.txt." data-tip="The MConex project folder; it must contain Database\tagl.txt.">?</span></span>
+        <span class="input-row"><input name="project_path" id="project-path" value="C:\Users\Public\Documents\MConex 2020 Projects\DJP\" placeholder="C:\Users\Public\Documents\MConex 2020 Projects\DJP">
           <button type="button" class="btn btn-secondary" id="browse-open">Browse</button></span>
         <small class="ok-text">Found Database\tagl.txt</small></label>
       <label class="field full"><span>Alarm log folder<span class="tip" tabindex="0" role="img" aria-label="Leave empty to use the Alarm folder inside the project." data-tip="Leave empty to use the Alarm folder inside the project.">?</span></span>
         <input name="alarm_dir" value="" placeholder="empty = &lt;project folder&gt;\Alarm">
-        <small class="ok-text">C:\Users\Public\Documents\AVEVA Edge 2020 Projects\DJP\Alarm: found</small></label>
+        <small class="ok-text">C:\Users\Public\Documents\MConex 2020 Projects\DJP\Alarm: found</small></label>
       <label class="field full"><span>On first start<span class="tip" tabindex="0" role="img" aria-label="What to do with alarms already logged today when the gateway starts for the first time." data-tip="What to do with alarms already logged today when the gateway starts for the first time.">?</span></span>
         <select name="alarm_start_at">
           <option value="end" selected="">Skip today's existing alarms</option>
@@ -140,7 +140,7 @@ Value: 28</pre></label>
 
   <aside class="stack">
     <section class="card" id="test-alarm">
-      <div class="card-head"><h2>Test alarm<span class="tip" tabindex="0" role="img" aria-label="Feeds a fake AVEVA alarm into the gateway. It is routed like a real one and the SMS is really sent to the alarm's groups." data-tip="Feeds a fake AVEVA alarm into the gateway. It is routed like a real one and the SMS is really sent to the alarm's groups.">?</span></h2></div>
+      <div class="card-head"><h2>Test alarm<span class="tip" tabindex="0" role="img" aria-label="Feeds a fake MConex alarm into the gateway. It is routed like a real one and the SMS is really sent to the alarm's groups." data-tip="Feeds a fake MConex alarm into the gateway. It is routed like a real one and the SMS is really sent to the alarm's groups.">?</span></h2></div>
       <form method="post" action="/test-alarm" class="card-body" style="display:grid;gap:16px">
         
         <label class="field"><span>Alarm<span class="tip" tabindex="0" role="img" aria-label="Only alarms that have a group are listed." data-tip="Only alarms that have a group are listed.">?</span></span>

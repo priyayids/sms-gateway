@@ -35,7 +35,7 @@ def test_install_copies_exe_then_sets_up_startup_firewall_shortcut(win):
     installer.main([])
     assert (installer.INSTALL_DIR / "sms-gateway.exe").read_text() == "new"
     script = win["ps"][0]
-    assert "$port = 8000" in script and "@PORT@" not in script
+    assert "$port = 8001" in script and "@PORT@" not in script
     assert '-Argument "--service"' in script
     assert '"--open $port"' in script
     assert "*S-1-5-32-544:(OI)(CI)F" in script  # config.json holds passwords
@@ -70,7 +70,7 @@ def test_port_taken_by_another_program_stops_before_any_change(win, monkeypatch)
     monkeypatch.setattr(installer, "_listening", lambda port: True)
     with pytest.raises(SystemExit):
         installer.main([])
-    assert "Port 8000" in win["box"][0]
+    assert "Port 8001" in win["box"][0]
     assert not win["ps"]
     assert not (installer.INSTALL_DIR / "sms-gateway.exe").exists()
 
@@ -84,22 +84,22 @@ def test_stop_never_kills_this_process(win):
 def test_shortcut_opens_browser_without_uac_when_running(win, monkeypatch):
     monkeypatch.setattr(installer, "_listening", lambda port: True)
     monkeypatch.setattr(installer, "_is_admin", lambda: False)
-    installer.main(["--open", "8000"])
-    assert win["browser"] == ["http://localhost:8000"]
+    installer.main(["--open", "8001"])
+    assert win["browser"] == ["http://localhost:8001"]
     assert win["elevate"] == []
 
 
 def test_shortcut_starts_a_stopped_gateway_then_opens_browser(win, monkeypatch):
     answers = iter([False, False, True])
     monkeypatch.setattr(installer, "_listening", lambda port: next(answers))
-    installer.main(["--open", "8000"])
+    installer.main(["--open", "8001"])
     assert win["elevate"] == [("schtasks.exe", '/Run /TN "SMS Gateway"')]
-    assert win["browser"] == ["http://localhost:8000"]
+    assert win["browser"] == ["http://localhost:8001"]
 
 
 def test_shortcut_explains_when_it_never_starts(win):
     with pytest.raises(SystemExit):
-        installer.main(["--open", "8000"])
+        installer.main(["--open", "8001"])
     assert "gateway.log" in win["box"][0]
     assert win["browser"] == []
 

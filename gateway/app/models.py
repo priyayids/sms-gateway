@@ -71,7 +71,8 @@ class Rule(Base):
     message: Mapped[str | None] = mapped_column(String(255))  # None = any message of this tag
     description: Mapped[str] = mapped_column(String(255), default="")
     enabled: Mapped[bool] = mapped_column(default=True)
-    in_project: Mapped[bool | None] = mapped_column(default=None)  # set by Import: still defined in the AVEVA project?
+    alarm_type: Mapped[int | None] = mapped_column(default=None)  # set by Import: tag + type find the alarm after a reword
+    in_project: Mapped[bool | None] = mapped_column(default=None)  # set by Import: still defined in the MConex project?
     groups: Mapped[list[Group]] = relationship(secondary=rule_groups)
 
 
@@ -119,3 +120,4 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     username: Mapped[str] = mapped_column(String(50), unique=True)
     password_hash: Mapped[str] = mapped_column(String(255))
+    role: Mapped[str] = mapped_column(String(20), default="admin")  # admin | superadmin (only superadmin opens Settings)

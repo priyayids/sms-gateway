@@ -1,7 +1,7 @@
 [project]
 name = "sms-gateway"
 version = "0.1.0"
-description = "SMS alerts for AVEVA Edge alarms via Teltonika RUT240"
+description = "SMS alerts for MConex alarms via Teltonika RUT240"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",

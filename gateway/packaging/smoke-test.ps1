@@ -17,7 +17,7 @@ try {
     }
     if ((Get-Acl "$dir\config.json").AccessToString -match "BUILTIN\\Users") { throw "Normal users can read config.json" }
 
-    $base = "http://localhost:8000"
+    $base = "http://localhost:8001"
     foreach ($i in 1..60) {
         try { Invoke-WebRequest "$base/login" -UseBasicParsing -TimeoutSec 2 | Out-Null; break }
         catch { if ($i -eq 60) { throw "The console didn't start" }; Start-Sleep 2 }
@@ -63,7 +63,7 @@ Get-CimInstance Win32_Process -Filter "Name='sms-gateway.exe'" | Where-Object Co
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
 Start-Sleep 3
 foreach ($i in 1..60) {
-    try { Invoke-WebRequest "http://localhost:8000/login" -UseBasicParsing -TimeoutSec 2 | Out-Null; break }
+    try { Invoke-WebRequest "http://localhost:8001/login" -UseBasicParsing -TimeoutSec 2 | Out-Null; break }
     catch { if ($i -eq 60) { throw "The console didn't come back after a crash" }; Start-Sleep 2 }
 }
 Write-Host "Restarted after a crash"
@@ -71,7 +71,7 @@ Write-Host "Restarted after a crash"
 # A second run is an update: the data must survive and the console must come back
 Invoke-Exe (Resolve-Path deploy\sms-gateway.exe)
 foreach ($i in 1..60) {
-    try { Invoke-WebRequest "http://localhost:8000/login" -UseBasicParsing -TimeoutSec 2 | Out-Null; break }
+    try { Invoke-WebRequest "http://localhost:8001/login" -UseBasicParsing -TimeoutSec 2 | Out-Null; break }
     catch { if ($i -eq 60) { throw "The console didn't start after the update" }; Start-Sleep 2 }
 }
 

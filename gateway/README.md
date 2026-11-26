@@ -2,15 +2,15 @@
 
 Full reference (architecture, ERD, routes, logs): [../docs/PROJECT.md](../docs/PROJECT.md) · Deploy: [../docs/DEPLOY-WINDOWS.md](../docs/DEPLOY-WINDOWS.md)
 
-Sends an SMS through a Teltonika RUT240 when an AVEVA Edge alarm is raised and when it returns to normal. It is one-way: nobody replies or acknowledges in the gateway.
+Sends an SMS through a Teltonika RUT240 when an MConex alarm is raised and when it returns to normal. It is one-way: nobody replies or acknowledges in the gateway.
 One program (FastAPI + background threads, shipped as `sms-gateway.exe` for Windows) with a built-in SQLite database. There's no database to install.
 
 ## Install on Windows (production)
 
-The gateway runs on the same Windows server as AVEVA Edge, and needs no internet there. AVEVA Edge and its project must already be running: this guide doesn't set them up, and the gateway only reads their files.
+The gateway runs on the same Windows server as MConex, and needs no internet there. MConex and its project must already be running: this guide doesn't set them up, and the gateway only reads their files.
 
 ```
-AVEVA Edge ──writes──► Alarm\alYYMMDD.alh ──read every 1 s──► sms-gateway.exe ──HTTPS──► RUT240 + SIM ──SMS──► phones
+MConex ──writes──► Alarm\alYYMMDD.alh ──read every 1 s──► sms-gateway.exe ──HTTPS──► RUT240 + SIM ──SMS──► phones
                                                                      │
                                                          smsgw.db + config.json
 ```
@@ -19,7 +19,7 @@ AVEVA Edge ──writes──► Alarm\alYYMMDD.alh ──read every 1 s──�
 
 | Component | Where | Notes |
 |---|---|---|
-| AVEVA Edge, already running with alarm history on | Server | Writes `<project>\Alarm\alYYMMDD.alh`. Separate service, not installed here |
+| MConex, already running with alarm history on | Server | Writes `<project>\Alarm\alYYMMDD.alh`. Separate service, not installed here |
 | Teltonika RUT240, RutOS 7, with an active SIM | Reachable from the server over HTTPS | You need its address, a user and password, and a good signal |
 | 64-bit Windows, 10 or Server 2016 or newer | Server | Set the correct date and time zone: alarm file names use the date |
 
@@ -48,22 +48,22 @@ In about a minute your browser opens the console. The install did this:
 
 The exe you copied can be deleted afterwards.
 
-Two things the gateway can't do itself, so set them up on the server: **power-on after a power cut** (BIOS setting *Restore on AC power loss*), and **starting AVEVA Edge at boot**. Without AVEVA there are no alarms to send, and **Overview can still show Operational**, because it can't tell "AVEVA is off" from "no alarms today".
+Two things the gateway can't do itself, so set them up on the server: **power-on after a power cut** (BIOS setting *Restore on AC power loss*), and **starting MConex at boot**. Without MConex there are no alarms to send, and **Overview can still show Operational**, because it can't tell "MConex is off" from "no alarms today".
 
 ### Step 3: Configure in the browser
 
-Sign in at `http://localhost:8000` as **admin / admin123**, then open **Settings**, fill these in and press **Save settings**:
+Sign in at `http://localhost:8001` as **superadmin / superadmin123** (only the superadmin sees **Settings**; the operators' login is **admin / admin123**), then open **Settings**, fill these in and press **Save settings**:
 
 | Section | Value |
 |---|---|
 | Project | Project name and time zone, e.g. `DJP`, `Asia/Jakarta` |
-| AVEVA Edge | Press **Browse** and pick the project folder, marked *AVEVA project*, or type the path, e.g. `C:\Users\mini pc\Documents\Aveva Edge 2020 Projects\DJP`. Browse shows the server's folders, even from another PC. Use a local path, not a mapped drive. The hints must turn green after saving |
+| MConex | Press **Browse** and pick the project folder, marked *MConex project*, or type the path, e.g. `C:\Users\mini pc\Documents\Aveva Edge 2020 Projects\DJP`. Browse shows the server's folders, even from another PC. Use a local path, not a mapped drive. The hints must turn green after saving |
 | Teltonika router | Address, user and password. Modem ID is normally `1-1` |
 
 Then:
-1. Change the admin password in **Settings → Account**.
+1. Change both passwords: sign in as each user and click the user name at the bottom of the side menu (**Account**).
 2. Add the people and groups in **Contacts**.
-3. Press **Alarm groups → Sync from AVEVA project** to load the alarm list.
+3. Press **Alarm groups → Sync from MConex project** to load the alarm list.
 4. Tick who gets each alarm in **Alarm groups**. An alarm with no group is recorded but texts nobody.
 
 ### Step 4: Test
@@ -72,10 +72,9 @@ Then:
 |---|---|
 | **Overview** | **Operational**, with the network `Registered` |
 | **Settings → Test SMS** to your phone | Arrives within seconds |
-| **Settings → Test alarm**: Raise, then Back to normal | Both SMS arrive. **These go to the alarm's real recipients** |
-| A real AVEVA alarm that has a group | SMS within about 5 seconds |
+| A real MConex alarm that has a group, then let it return to normal | Alarm SMS within about 5 seconds, then the back-to-normal SMS. **These go to the alarm's real recipients** |
 | **Incidents**: Export Excel, then open an incident and download the PDF report | Both open |
-| Reboot the server **without logging in**, then open `http://<server-ip>:8000` from another PC | The console works and Overview is Operational |
+| Reboot the server **without logging in**, then open `http://<server-ip>:8001` from another PC | The console works and Overview is Operational |
 
 If an old SMS system is still running, switch it off only after these pass. Until then, a real alarm can send two SMS. For DJP, see the [runbook](../docs/DEPLOY-WINDOWS.md).
 
@@ -85,7 +84,7 @@ If an old SMS system is still running, switch it off only after these pass. Unti
 |---|---|
 | Open or start | Double-click **SMS Gateway** on the desktop. If the gateway is stopped, it starts it first, and Windows asks for permission once |
 | Stop | Start Menu → **SMS Gateway → Stop SMS Gateway** |
-| Status | **Overview** in the console, or `http://localhost:8000/healthz` |
+| Status | **Overview** in the console, or `http://localhost:8001/healthz` |
 | Read the log | `C:\SMSGateway\logs\gateway.log`, in Notepad |
 | Remove | Start Menu → **SMS Gateway → Uninstall SMS Gateway**. Keeps `config.json`, logs and the database |
 
@@ -127,7 +126,7 @@ Format (JSON). You only need the keys you want to change:
   "repeat_interval_min": 10,
   "repeat_max": 3,
   "flood_threshold": 10,
-  "web_port": 8000,
+  "web_port": 8001,
   "session_secret": "a-long-random-string"
 }
 ```
@@ -140,7 +139,7 @@ Two format rules if you edit by hand:
 |---|---|---|---|
 | `site_name` | `DJP` | Shown in the console and as `{site}` in SMS | Yes |
 | `site_tz` | `Asia/Jakarta` | Time zone for SMS times, reports and date filters | Yes |
-| `project_path` | empty | AVEVA project folder | Yes |
+| `project_path` | empty | MConex project folder | Yes |
 | `alarm_dir` | empty | Alarm log folder. Empty means `<project>\Alarm` | Yes |
 | `alarm_start_at` | `end` | Very first start: `end` skips today's existing alarms, `beginning` texts them | Yes |
 | `rut_url`, `rut_user`, `rut_password` | `https://192.168.1.1`, empty, empty | Router address and login | Yes |
@@ -151,7 +150,7 @@ Two format rules if you edit by hand:
 | `repeat_enabled` | `false` | Resend the alarm SMS while it stays active | Yes |
 | `repeat_interval_min` | `10` | Minutes between repeats, 1 to 30 | Yes |
 | `repeat_max` | `3` | Repeats per alarm, 1 to 20 | Yes |
-| `web_port` | `8000` | Console port. Double-click `sms-gateway.exe` again to apply it to the gateway, shortcut and firewall rule | Yes |
+| `web_port` | `8001` | Console port. Double-click `sms-gateway.exe` again to apply it to the gateway, shortcut and firewall rule | Yes |
 | `flood_threshold` | `10` | More new alarms than this at once sends one summary per person | File only |
 | `web_host` | `0.0.0.0` | Network address the console listens on | File only |
 | `session_secret` | Generated on first start | Signs console logins. Changing it signs everyone out | File only |
@@ -202,7 +201,7 @@ Tables are described in [PROJECT.md](../docs/PROJECT.md#4-data-model).
 | Console doesn't open at all | Read the end of `logs\gateway.log`. `file is not a database`: `smsgw.db` is damaged, so restore a backup. Port in use: the installer names the port, so close the other program or change `web_port` |
 | `database is locked` in the log | Another program has `smsgw.db` open, such as DB Browser or antivirus. Close it, and work on a copy |
 | **Alarm folder not reachable** | Wrong project folder, or a mapped drive. Use a local path |
-| Alarm feed is fine but no incidents | AVEVA has written no alarm today, or the alarm has no group (see **Incidents → Unrouted**) |
+| Alarm feed is fine but no incidents | MConex has written no alarm today, or the alarm has no group (see **Incidents → Unrouted**) |
 | Message `failed` | Read the error on **Messages**. `Router not reachable`: network. `login failed`: router user or password |
 | `/healthz` returns 503 and Overview says `Searching` | The modem isn't registered, so SMS can't go out. Check the antennas and router position, then try the SIM in a phone |
 | SMS late, or stuck on `queued` with `The read operation timed out` | The router didn't answer within 15 s, usually a weak signal. The gateway retries after 30 s, 1, 2, 5 and 10 min, then marks it `failed`. Check the antennas and position |
@@ -210,7 +209,7 @@ Tables are described in [PROJECT.md](../docs/PROJECT.md#4-data-model).
 | **Check credit** times out | Same cause as SMS timeouts: the router isn't getting an answer from the mobile network. Check the signal, then try the SIM in a phone and dial the code there |
 | SMS `sent` but not received | The router accepted it. Check the SIM's credit and the phone number |
 | Can't open the console from another PC | Double-click `sms-gateway.exe` again to recreate the firewall rule |
-| Forgot the admin password | Stop the gateway. Open the **live** `smsgw.db` in DB Browser, run `DELETE FROM users;`, press **Write Changes** and close it. Start the gateway: `admin / admin123` is created again |
+| Forgot the admin password | Stop the gateway. Open the **live** `smsgw.db` in DB Browser, run `DELETE FROM users;`, press **Write Changes** and close it. Start the gateway: `admin / admin123` and `superadmin / superadmin123` are created again. Forgot only the superadmin password: run `DELETE FROM users WHERE role = 'superadmin';` instead |
 
 ## Develop (Linux or Windows)
 
@@ -218,8 +217,8 @@ Tables are described in [PROJECT.md](../docs/PROJECT.md#4-data-model).
 cd gateway
 cp .env.example .env              # optional: everything can be set on the Settings page (writes config.json)
 uv sync
-uv run python run.py              # http://localhost:8000
-# creates smsgw.db here; first sign-in: admin / admin123 (change it in Settings → Account)
+uv run python run.py              # http://localhost:8001
+# creates smsgw.db here; first sign-in: superadmin / superadmin123 (Settings) or admin / admin123; change them under Account
 uv run python -m app.cli router-status
 ```
 Settings priority: environment variables > `config.json` (Settings page) > `.env`. Tables are created at startup.
@@ -228,7 +227,7 @@ Tests use a temporary database, so they need no setup and never touch `smsgw.db`
 ## How alarms reach the router
 
 ```
-AVEVA writes <project>\Alarm\alYYMMDD.alh ──(watcher reads new lines every 1 s)──► engine: incident + one queued SMS per phone
+MConex writes <project>\Alarm\alYYMMDD.alh ──(watcher reads new lines every 1 s)──► engine: incident + one queued SMS per phone
    ──(sender, every 5 s)──► RUT240 REST API over HTTPS: POST /api/login → bearer token,
                             POST /api/messages/actions/send {"data": {"number", "message", "modem": "1-1"}}
    ──► SIM ──► operator's phone
@@ -249,9 +248,7 @@ Health: `GET /api/modems/status` once a minute.
 
 ## Test
 
-Easiest: **Settings → Test alarm** (raise / back to normal). It runs the real flow, so the SMS is really sent.
-
-Or write fake alarm lines into the alarm folder (same format AVEVA uses; needs a writable folder, so not the read-only share):
+Raise a real alarm in MConex, or write fake alarm lines into the alarm folder (same format MConex uses; needs a writable folder, so not the read-only share):
 ```bash
 uv run python -m app.cli simulate rT2 "T2 Hi Alarm DC lama"          # raise
 uv run python -m app.cli simulate rT2 "T2 Hi Alarm DC lama" normal   # back to normal
@@ -273,7 +270,7 @@ uv run pytest -q     # uses a temporary database and docs/samples/*.alh
 | `app/reports.py` | Incidents Excel export, incident PDF report |
 | `app/db.py`, `app/models.py` | SQLite connection and locking; tables |
 | `app/cli.py` | `init-db`, `create-user`, `router-status`, `simulate` |
-| `app/aveva_project.py` | Read alarm definitions from `<project>/Database/tagl.txt` (Alarm groups → Sync) |
+| `app/mconex_project.py` | Read alarm definitions from `<project>/Database/tagl.txt` (Alarm groups → Sync) |
 | `app/settings.py` | Settings from env / `config.json` / `.env`; `save()` used by the Settings page |
 | `run.py`, `packaging/` | Entry point, PyInstaller spec, `build.bat`, Windows smoke test |
 | `../deploy/<date>/` | What goes to the server, one folder per version: exe (not in git), `INSTALL.txt` |

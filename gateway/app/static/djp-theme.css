@@ -51,6 +51,7 @@ a.back .fi { font-size: 12px; margin-right: 2px; }
 .sidebar nav a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, .1); border-left-color: var(--gold); }
 .sidebar nav a[aria-current="page"]::before { color: var(--gold); }
 .me { color: #afb4d4; border-top-color: rgba(255, 255, 255, .14); }
+.me a { color: inherit; text-decoration: none; } .me a:hover { color: #fff; }
 .me button.link { color: #d9dffa; } .me button.link:hover { color: #fff; }
 .me button.link::before { font-family: "FA Solid"; font-weight: 900; content: "\f2f5"; margin-right: 6px; font-size: 12px; }
 

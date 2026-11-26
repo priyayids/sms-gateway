@@ -1,6 +1,6 @@
 @echo off
 rem Double-click on the server. Removes earlier installs of the new gateway (sms-gateway.exe) so it can be installed clean.
-rem It never stops any other program, including the 2012 gateway (XAMPP, php, gammu) or AVEVA Edge.
+rem It never stops any other program, including the 2012 gateway (XAMPP, php, gammu) or MConex.
 set "BAT=%~f0"
 fltmc >nul 2>&1
 if not errorlevel 1 goto elevated
@@ -13,7 +13,7 @@ pause
 exit /b
 ::POWERSHELL
 $dir = "C:\SMSGateway"
-$port = 8000
+$port = 8001
 try { Start-Transcript -Path (Join-Path (Split-Path $env:BAT) "remove-log.txt") -Append | Out-Null } catch {}
 
 Write-Host "`n=== 1. Startup task ==="

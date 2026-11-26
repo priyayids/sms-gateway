@@ -2,7 +2,7 @@
 {% set live = true %}
 {% set title = "Incidents" %}
 {% from "_icons.html" import icon %}
-{% block subtitle %}<p>Every alarm the gateway has seen from AVEVA, newest first.</p>{% endblock %}
+{% block subtitle %}<p>Every alarm the gateway has seen from MConex, newest first.</p>{% endblock %}
 {% block actions %}<a class="btn btn-secondary" href="/incidents/export?{{ {'state': state, 'from': date_from, 'to': date_to}|urlencode }}">{{ icon('download') }} Export Excel</a>{% endblock %}
 {% block content %}
 {% with filter_label="Filter by raise date", hidden_name="state", hidden_value=state, clear_url="/incidents" ~ ("?state=" ~ state if state else "") %}{% include "_date_filter.html" %}{% endwith %}

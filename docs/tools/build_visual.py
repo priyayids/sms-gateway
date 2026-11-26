@@ -133,8 +133,8 @@ def arch():
 
     parts = [
         '<rect class="frame" x="10" y="10" width="820" height="440"/>',
-        '<text class="frame-label" x="24" y="32">WINDOWS PC · AVEVA EDGE</text>',
-        node(30, 60, 160, 50, "AVEVA runtime", "writes alarm history"),
+        '<text class="frame-label" x="24" y="32">WINDOWS PC · MConex EDGE</text>',
+        node(30, 60, 160, 50, "MConex runtime", "writes alarm history"),
         node(30, 170, 160, 50, "alYYMMDD.alh", "Project\\Alarm", "store"),
         node(30, 300, 160, 50, "tagl.txt", "Project\\Database", "store"),
         '<rect class="frame inner" x="250" y="50" width="560" height="380"/>',
@@ -163,7 +163,7 @@ def arch():
         arrow("M790 185 H900", "HTTPS login + send", 845, 177),
         arrow("M1000 216 V340", "SMS", 1020, 285),
     ]
-    return f'''<svg viewBox="0 0 1090 570" role="img" aria-label="Architecture: AVEVA writes the alarm file on the Windows PC; inside sms-gateway.exe the watcher feeds the engine, which stores incidents and queued SMS in the SQLite file; the sender sends them through the RUT240 to phones.">
+    return f'''<svg viewBox="0 0 1090 570" role="img" aria-label="Architecture: MConex writes the alarm file on the Windows PC; inside sms-gateway.exe the watcher feeds the engine, which stores incidents and queued SMS in the SQLite file; the sender sends them through the RUT240 to phones.">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="mk-fill"/></marker></defs>
 {"".join(parts)}
 </svg>'''
@@ -171,7 +171,7 @@ def arch():
 
 # ------------------------------------------------------------- sequence ----
 def sequence():
-    lanes = ["AVEVA file", "Watcher", "Engine", "SQLite", "Sender", "RUT240", "Phone"]
+    lanes = ["MConex file", "Watcher", "Engine", "SQLite", "Sender", "RUT240", "Phone"]
     x0, gap = 70, 146
     xs = [x0 + gap * i for i in range(len(lanes))]
     steps = [  # (from, to, label, kind)
@@ -271,14 +271,14 @@ DICT = {
         "active": "false = paused: stays in groups, not texted"}),
     "groups": ("Named lists of contacts. A contact can be in several groups.", {}),
     "group_members": ("Contact ↔ group. Both FKs ON DELETE CASCADE.", {}),
-    "rules": ("One per alarm (tag + message) or per tag (message NULL). Created by hand or by Sync from AVEVA project.", {
+    "rules": ("One per alarm (tag + message) or per tag (message NULL). Created by hand or by Sync from MConex project.", {
         "message": "NULL = every message of the tag; an exact-message rule wins over a tag-wide one",
-        "description": "synced from the AVEVA tag description",
+        "description": "synced from the MConex tag description",
         "in_project": "set by Sync: true / false (removed from project) / NULL (never synced)"}),
     "rule_groups": ("Rule ↔ group: who gets the alarm. Both FKs ON DELETE CASCADE. A rule with no groups is ignored.", {}),
     "incidents": ("One alarm occurrence from raise to back to normal.", {
         "rule_id": "ON DELETE SET NULL; NULL = unrouted",
-        "value": "value at raise, as AVEVA logs it (28.000000)",
+        "value": "value at raise, as MConex logs it (28.000000)",
         "state": "open · closed · unrouted",
         "next_action_at": "when the tick must look again; NULL = nothing pending"}),
     "messages": ("Outbox. Every SMS is first queued here, then sent by the sender thread.", {
@@ -286,7 +286,7 @@ DICT = {
         "status": "queued → sent | failed",
         "error": "last router error, shown on the Messages page"}),
     "file_offsets": ("Watcher bookmark per alarm file: read only new complete lines.", {}),
-    "users": ("Console accounts, argon2 hashes. Empty database → admin / admin123.", {}),
+    "users": ("Console accounts, argon2 hashes, role admin or superadmin. Empty database → admin / admin123 + superadmin / superadmin123.", {}),
 }
 
 
@@ -315,10 +315,11 @@ ROUTES = [
         ("GET", "/alarm-groups?q=", "Alarm × group matrix, filter"),
         ("GET", "/rules", "Rules with recipients"),
         ("GET", "/people", "Contacts and groups"),
-        ("GET", "/settings", "Configuration, test alarm, test SMS, account"),
+        ("GET", "/settings", "Configuration, test SMS, SIM credit (superadmin only)"),
+        ("GET", "/account", "Change own password"),
     ]),
     ("Actions (POST, sign-in required)", [
-        ("POST", "/rules/import", "Sync from AVEVA project"),
+        ("POST", "/rules/import", "Sync from MConex project"),
         ("POST", "/rules/delete-gone", "Delete rules marked not in project"),
         ("POST", "/alarm-groups", "Save group ticks (rows shown only)"),
         ("POST", "/rules · /rules/{id} · /rules/{id}/delete", "Create, update, delete a rule"),
@@ -330,7 +331,6 @@ ROUTES = [
         ("GET", "/settings/browse?path=", "Folder picker: the server's folder names, never files"),
         ("POST", "/settings/test-sms", "Queue a plain test SMS"),
         ("POST", "/settings/sim-credit", "Ask the operator for the SIM credit (fixed USSD code)"),
-        ("POST", "/test-alarm", "Fake alarm raise / normal, really sent"),
         ("POST", "/account/password", "Change own password"),
     ]),
     ("Machine and auth", [
@@ -343,7 +343,7 @@ ROUTES = [
 CONFIG = [
     ("site_name", "DJP", "Project name: top-left and {site} in SMS"),
     ("site_tz", "Asia/Jakarta", "Time zone for SMS times"),
-    ("project_path", "—", "AVEVA project folder (tagl.txt + Alarm)"),
+    ("project_path", "—", "MConex project folder (tagl.txt + Alarm)"),
     ("alarm_dir", "empty", "empty = <project>\\Alarm"),
     ("alarm_start_at", "end", "skip today's history on the very first start"),
     ("rut_url / rut_user / rut_password", "https://192.168.1.1", "RUT240 address and user"),
@@ -376,7 +376,7 @@ DEPLOY = [
     ("2", "Copy", "sms-gateway.exe to the server"),
     ("3", "Install", "Double-click the exe and answer Yes. The console opens; a desktop shortcut opens it from then on. It starts at boot and restarts after a crash"),
     ("4", "Settings", "Browse to the project folder (green) · router address/user · change admin password · alarm groups"),
-    ("5", "Test", "Test SMS · Test alarm · one real AVEVA alarm · reports · reboot without login"),
+    ("5", "Test", "Test SMS · one real MConex alarm · reports · reboot without login"),
     ("6", "Cut over", "Move old gateway startup shortcuts to a backup folder · reboot · one SMS per alarm · first backup"),
 ]
 
@@ -547,7 +547,7 @@ a {{ color: var(--accent); }}
   <div>
     <p class="eyebrow">Project reference · PT Cube Teknologi Indonesia</p>
     <h1>SMS Alarm Gateway</h1>
-    <p class="lead">AVEVA Edge alarms → SMS through a Teltonika RUT240, one-way, with optional repeat. Site DJP.</p>
+    <p class="lead">MConex alarms → SMS through a Teltonika RUT240, one-way, with optional repeat. Site DJP.</p>
   </div>
   <div class="meta">State 4 Nov 2026<br>Python 3.12 · FastAPI · SQLite<br>Windows, sms-gateway.exe</div>
 </header>
@@ -567,7 +567,7 @@ a {{ color: var(--accent); }}
 
 <section id="architecture">
   <div class="sec-head"><span class="sec-no">01</span><div><h2>Architecture</h2>
-  <p class="lead">One program on the AVEVA PC: a web console and three background threads. One SQLite file holds everything and doubles as the SMS queue, so a restart loses nothing and never sends twice.</p></div></div>
+  <p class="lead">One program on the MConex PC: a web console and three background threads. One SQLite file holds everything and doubles as the SMS queue, so a restart loses nothing and never sends twice.</p></div></div>
   <figure><div class="scroll">{arch()}</div>
   <figcaption>The watcher reads only new lines of today's alarm file; the engine turns them into incidents and queued SMS in one transaction; the sender drains the queue through the router.</figcaption></figure>
   <figure><div class="scroll">{startup()}</div>
@@ -576,11 +576,11 @@ a {{ color: var(--accent); }}
 
 <section id="flow">
   <div class="sec-head"><span class="sec-no">02</span><div><h2>Alarm → SMS</h2>
-  <p class="lead">From an AVEVA alarm line to a delivered SMS. Steps 3 to 7 commit together, which is what makes re-reading the file safe.</p></div></div>
+  <p class="lead">From an MConex alarm line to a delivered SMS. Steps 3 to 7 commit together, which is what makes re-reading the file safe.</p></div></div>
   <figure><div class="scroll">{sequence()}</div>
   <figcaption>Dedup key is (tag, message, raised_at). Rules: an exact-message rule beats a tag-wide one; rules with no groups are ignored, so the alarm becomes unrouted. Router failures retry with backoff, then the SMS is marked failed and can be retried from Messages.</figcaption></figure>
   <div class="grid2">
-    <div><h3>Other mechanisms</h3>{tbl(["Mechanism", "Behaviour"], [("Back to normal", "Line with active=0; back-to-normal SMS with the value at that moment; incident closed"), ("Repeat", "One Settings switch, off by default: every 1–30 min, up to 1–20 times, while open"), ("AVEVA ack lines", "Read and ignored; only back to normal closes an incident"), ("SMS time", "From the alarm log, not the gateway clock"), ("Flood guard", "More than 10 new alarms in one read → one summary SMS per person"), ("First start", "Begins at the end of today's file: history is not texted")])}</div>
+    <div><h3>Other mechanisms</h3>{tbl(["Mechanism", "Behaviour"], [("Back to normal", "Line with active=0; back-to-normal SMS with the value at that moment; incident closed"), ("Repeat", "One Settings switch, off by default: every 1–30 min, up to 1–20 times, while open"), ("MConex ack lines", "Read and ignored; only back to normal closes an incident"), ("SMS time", "From the alarm log, not the gateway clock"), ("Flood guard", "More than 10 new alarms in one read → one summary SMS per person"), ("First start", "Begins at the end of today's file: history is not texted")])}</div>
   </div>
 </section>
 
@@ -631,9 +631,9 @@ a {{ color: var(--accent); }}
   <div class="sec-head"><span class="sec-no">09</span><div><h2>Deploy plan · Windows</h2>
   <p class="lead">Seven steps. Full commands are in gateway/README.md; DJP checks and cut-over are in docs/DEPLOY-WINDOWS.md.</p></div></div>
   <ol class="phases">{deploy_html}</ol>
-  <div class="risk"><b>Check first:</b> the RUT240 is cabled to the development PC at 192.168.1.1, while the AVEVA PC is on Wi-Fi 192.168.55.x. The AVEVA PC must reach the router before anything can be sent. The exe has not been built on Windows yet; the runbook has a run-from-source fallback. The 2012 gateway may still run on that PC: switch it off only after phase 6 passes.</div>
+  <div class="risk"><b>Check first:</b> the RUT240 is cabled to the development PC at 192.168.1.1, while the MConex PC is on Wi-Fi 192.168.55.x. The MConex PC must reach the router before anything can be sent. The exe has not been built on Windows yet; the runbook has a run-from-source fallback. The 2012 gateway may still run on that PC: switch it off only after phase 6 passes.</div>
   <h3>Rollback</h3>
-  <p>Start Menu → SMS Gateway → Uninstall SMS Gateway, move the old startup shortcuts back, reboot. Nothing in the AVEVA project is changed by the gateway.</p>
+  <p>Start Menu → SMS Gateway → Uninstall SMS Gateway, move the old startup shortcuts back, reboot. Nothing in the MConex project is changed by the gateway.</p>
 </section>
 
 <footer><span>© 2026 PT Cube Teknologi Indonesia. All rights reserved.</span><span class="mono">docs/PROJECT.md · docs/DEPLOY-WINDOWS.md</span></footer>

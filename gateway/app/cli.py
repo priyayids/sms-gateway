@@ -36,7 +36,7 @@ def main(argv: list[str]) -> int:
             s.commit()
         print(f"user {argv[1]} saved")
     elif cmd == "simulate" and len(argv) >= 3:
-        # append an AVEVA-format line to today's alarm file (for testing without AVEVA)
+        # append an MConex-format line to today's alarm file (for testing without MConex)
         tag, message = argv[1], argv[2]
         kind = argv[3] if len(argv) > 3 else "raise"  # raise | normal
         fmt = "%d/%m/%Y|%H:%M:%S.%f"

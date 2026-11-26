@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% set title = "Account" %}
+{% macro tip(text) %}<span class="tip" tabindex="0" role="img" aria-label="{{ text }}" data-tip="{{ text }}">?</span>{% endmacro %}
+{% block content %}
+<div class="grid-main">
+  <div class="stack">
+    <section class="card" id="account">
+      <div class="card-head"><h2>Change password</h2><span class="sub">{{ user }}</span></div>
+      <form method="post" action="/account/password" class="card-body" style="display:grid;gap:16px">
+        <label class="field"><span>Current password</span><input name="current" type="password" required autocomplete="current-password"></label>
+        <label class="field"><span>New password{{ tip("At least 8 characters.") }}</span><input name="new" type="password" minlength="8" required autocomplete="new-password"></label>
+        <label class="field"><span>Repeat new password</span><input name="new2" type="password" minlength="8" required autocomplete="new-password"></label>
+        <button class="btn btn-secondary">Change password</button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

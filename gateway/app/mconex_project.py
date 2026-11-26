@@ -1,6 +1,6 @@
-"""Read alarm definitions from an AVEVA Edge project's tag database (<project>/Database/tagl.txt).
+"""Read alarm definitions from an MConex project's tag database (<project>/Database/tagl.txt).
 
-Same source the legacy gateway's "Alarm Group → Import" used. Layout (verified on DJP, AVEVA Edge 2020):
+Same source the legacy gateway's "Alarm Group → Import" used. Layout (verified on DJP, MConex 2020):
 
     #3|rT2|0|2| |Temp Sensor Server Room 2|1|0| |        tag: id | name | array size | type | | description
     #Alarm
@@ -19,6 +19,7 @@ class AlarmDef:
     tag: str
     message: str
     description: str
+    kind: int = 0  # alarm type (2 Hi, 4 Lo, ...): one per tag, so tag + kind identifies the alarm when its message is reworded
 
 
 def tag_file(project: Path) -> Path:
@@ -47,7 +48,7 @@ def parse(text: str) -> list[AlarmDef]:
                 b = f[12 + 7 * n: 19 + 7 * n]
                 if len(b) < 7 or not b[4].strip():
                     continue
-                defs.append(AlarmDef(name, b[4].strip(), desc))
+                defs.append(AlarmDef(name, b[4].strip(), desc, int(b[0]) if b[0].strip().isdigit() else 0))
     return defs
 
 

@@ -46,7 +46,7 @@ def fill(template: str, inc, at: datetime, value: str | None = None) -> str:
     """Render an SMS template from Settings. `value` overrides the incident's (raise-time) value."""
     value = inc.value if value is None else value
     try:
-        value = f"{float(value):g}"  # AVEVA logs 28.000000
+        value = f"{float(value):g}"  # MConex logs 28.000000
     except (TypeError, ValueError):
         value = value or ""
     return template.format(time=_local(at), site=settings.site_name, tag=inc.tag, message=inc.message,
@@ -117,7 +117,7 @@ def process_events(s: Session, events: list[AlarmEvent], now: datetime) -> None:
             Incident.tag == ev.tag, Incident.message == ev.message, Incident.raised_at == ev.raised_at))
         if ev.kind == "raised":
             if inc:
-                continue  # already seen (re-read line or AVEVA re-logged it)
+                continue  # already seen (re-read line or MConex re-logged it)
             rule = match_rule(s, ev.tag, ev.message)
             inc = Incident(rule=rule, tag=ev.tag, message=ev.message, value=ev.value, raised_at=ev.raised_at,
                            state="open" if rule else "unrouted", created_at=now)

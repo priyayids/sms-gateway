@@ -18,7 +18,7 @@ class Settings(BaseSettings):
 
     session_secret: str = "change-me"
 
-    # AVEVA project folder (has Database\tagl.txt and Alarm\alYYMMDD.alh)
+    # MConex project folder (has Database\tagl.txt and Alarm\alYYMMDD.alh)
     project_path: str = ""
     # alarm history folder; empty = <project_path>\Alarm
     alarm_dir: str = ""
@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     demo_login: str = ""  # "user:password" prefilled on the login page; development only, never in production
 
     web_host: str = "0.0.0.0"
-    web_port: int = 8000
+    web_port: int = 8001
 
     watch_interval_s: float = 1.0
     tick_interval_s: float = 10.0

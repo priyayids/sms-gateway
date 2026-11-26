@@ -1,4 +1,4 @@
-"""Read AVEVA Edge alarm history files (alYYMMDD.alh).
+"""Read MConex alarm history files (alYYMMDD.alh).
 
 One line per alarm state change, 28 '|'-separated fields (format 005, see docs/PROJECT.md §3.5).
 Windows writes UTF-16 LE, IoT View on Linux writes UTF-8; both start with a BOM.
@@ -18,7 +18,7 @@ class AlarmEvent:
     value: str
     raised_at: datetime
     active: bool  # False = normalized
-    ack_pending: bool  # False = acknowledged in AVEVA; the gateway ignores those lines
+    ack_pending: bool  # False = acknowledged in MConex; the gateway ignores those lines
     normalized_at: datetime | None
 
     @property

@@ -35,3 +35,8 @@ def init_db() -> None:
     from app import models  # noqa: F401  (registers tables)
 
     Base.metadata.create_all(engine)
+    # columns added after go-live: create_all won't add them to an existing table
+    with engine.begin() as c:
+        for table, column, ddl in (("rules", "alarm_type", "INTEGER"), ("users", "role", "VARCHAR(20) NOT NULL DEFAULT 'admin'")):
+            if column not in {row[1] for row in c.exec_driver_sql(f"PRAGMA table_info({table})")}:
+                c.exec_driver_sql(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}")

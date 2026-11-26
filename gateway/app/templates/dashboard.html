@@ -30,7 +30,7 @@
     <section class="block">
       <div class="block-head"><h2>System</h2><span class="state {{ 'ok' if health.ok else 'bad' }}">{{ 'Operational' if health.ok else 'Degraded' }}</span></div>
       <dl class="sys">
-        <dt><span class="dot {{ 'ok' if health.alarm_dir_ok and lag is not none and lag < 60 else 'bad' }}"></span>AVEVA alarm feed</dt>
+        <dt><span class="dot {{ 'ok' if health.alarm_dir_ok and lag is not none and lag < 60 else 'bad' }}"></span>MConex alarm feed</dt>
         <dd>{% if not health.alarm_dir_ok %}Alarm folder not reachable{% elif lag is none %}Not read yet{% else %}Read {{ lag|round|int }} s ago{% endif %}</dd>
         <dt><span class="dot {{ 'ok' if r else 'bad' }}"></span>RUT240 router</dt>
         <dd>{% if r %}Reachable, API login OK{% elif health.errors.get('router_error') %}{{ health.errors.router_error }}{% else %}Not checked yet{% endif %}</dd>

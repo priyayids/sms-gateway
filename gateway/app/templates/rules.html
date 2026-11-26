@@ -13,7 +13,7 @@
   <label class="field"><span>Description</span><input name="description" value="{{ r.description if r else '' }}" placeholder="Shown in the console"></label>
 </div>
 {% endmacro %}
-{% block subtitle %}<p>Decide who gets an SMS for which AVEVA alarm. Repeat SMS is set in <a href="/settings">Settings</a>.</p>{% endblock %}
+{% block subtitle %}<p>Decide who gets an SMS for which MConex alarm. Repeat SMS is set in <a href="/settings">Settings</a>.</p>{% endblock %}
 {% block actions %}<a class="btn btn-primary" href="#new" onclick="document.getElementById('new').open=true">{{ icon('plus') }} New rule</a>{% endblock %}
 {% block content %}
 <div class="stack">

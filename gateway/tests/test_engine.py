@@ -80,7 +80,7 @@ def test_flood_sends_summary_with_alarm_log_time(s, setup):
     assert s.query(Incident).filter_by(state="open").count() == 12
 
 
-def test_aveva_ack_line_is_ignored(s, setup):
+def test_mconex_ack_line_is_ignored(s, setup):
     engine.process_events(s, [RAISED], T0)
     t1, t2 = T0 + timedelta(minutes=2), T0 + timedelta(minutes=5)
     engine.process_events(s, [replace(RAISED, ack_pending=False)], t1)

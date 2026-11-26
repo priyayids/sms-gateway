@@ -16,8 +16,7 @@ from sqlalchemy.orm import Session
 
 from app import engine, reports
 from app import settings as cfg
-from app.alarm_file import AlarmEvent
-from app.aveva_project import read_alarm_defs, tag_file
+from app.mconex_project import read_alarm_defs, tag_file
 from app.db import SessionLocal
 from app.models import Contact, Group, Incident, Message, Rule, User
 from app.rut240 import RouterError, Rut240, sms_time
@@ -61,6 +60,12 @@ def user(request: Request) -> str:
     return name
 
 
+def superadmin(request: Request, u: str = Depends(user)) -> str:
+    if request.session.get("role") != "superadmin":
+        raise HTTPException(303, headers={"Location": "/?" + urlencode({"msg": "Settings are for the superadmin only", "err": 1})})
+    return u
+
+
 def back(url: str, msg: str = "", error: bool = False) -> RedirectResponse:
     url, hash_, frag = url.partition("#")  # the query must come before a #fragment
     q = (("&" if "?" in url else "?") + f"msg={quote(msg)}" + ("&err=1" if error else "")) if msg else ""
@@ -100,7 +105,8 @@ def login(request: Request, username: str = Form(), password: str = Form(), s: S
     if not ok:
         return back("/login", "Wrong username or password", error=True)
     request.session["user"] = username
-    request.session["default_pw"] = password == DEFAULT_PASSWORD  # nag until it's changed
+    request.session["role"] = u.role
+    request.session["default_pw"] = password == DEFAULTS.get(username)  # nag until it's changed
     return back("/")
 
 
@@ -112,15 +118,17 @@ def logout(request: Request):
 
 # ---- first run ----
 
-DEFAULT_USER, DEFAULT_PASSWORD = "admin", "admin123"
+DEFAULTS = {"admin": "admin123", "superadmin": "superadmin123"}  # username: first password
 
 
 def ensure_default_admin() -> None:
-    """An empty database gets the default login; the console warns until its password is changed."""
+    """An empty database gets the default logins, and an older one its superadmin; the console warns until each password is changed."""
     with SessionLocal() as s:
         if not s.scalar(select(func.count()).select_from(User)):
-            s.add(User(username=DEFAULT_USER, password_hash=hasher.hash(DEFAULT_PASSWORD)))
-            s.commit()
+            s.add(User(username="admin", password_hash=hasher.hash(DEFAULTS["admin"])))
+        if not s.scalar(select(func.count()).where(User.role == "superadmin")):
+            s.add(User(username="superadmin", role="superadmin", password_hash=hasher.hash(DEFAULTS["superadmin"])))
+        s.commit()
 
 
 # ---- health (no login) ----
@@ -243,31 +251,42 @@ def rules(request: Request, tag: str = "", message: str = "", u: str = Depends(u
 
 @router.post("/rules/import")
 def import_rules(u: str = Depends(user), s: Session = Depends(db)):
-    """Sync the alarm list with the AVEVA project (legacy "Alarm Group → Import", without its reset).
+    """Sync the alarm list with the MConex project (legacy "Alarm Group → Import", without its reset).
 
-    New alarms are added with no groups. Existing rules keep their groups; only the
-    description follows the project. Alarms no longer in the project are flagged, never deleted here.
+    New alarms are added with no groups. Existing rules keep their groups; only the description follows
+    the project, and a reworded message (same tag and alarm type) updates the rule instead of adding one. Alarms no longer in the project are flagged, never deleted here.
     """
     if not settings.project_path:
-        return back("/settings", "Set the AVEVA project folder first", error=True)
+        return back("/settings", "Set the MConex project folder first", error=True)
     try:
         defs = read_alarm_defs(Path(settings.project_path))
     except OSError as e:
         return back("/alarm-groups", f"Can't read {tag_file(Path(settings.project_path))}: {e.strerror or e}", error=True)
     by_key = {(d.tag, d.message): d for d in defs}
+    by_type = {(d.tag, d.kind): d for d in defs if d.kind}
     tags = {d.tag for d in defs}
     added = updated = 0
     rules = s.scalars(select(Rule)).all()
+    have = {(r.tag, r.message) for r in rules}
     for r in rules:
         d = by_key.get((r.tag, r.message))
+        changed = False
+        if d is None and r.message is not None and r.alarm_type:
+            d = by_type.get((r.tag, r.alarm_type))
+            if d and (d.tag, d.message) not in have:  # message reworded in the project: same alarm, keep its groups
+                have.add((d.tag, d.message))
+                r.message, changed = d.message, True
+            else:
+                d = None
+        if d:
+            r.alarm_type = d.kind
         r.in_project = d is not None if r.message is not None else r.tag in tags  # tag-wide rule: tag still exists
         if d and d.description and r.description != d.description:
-            r.description = d.description
-            updated += 1
-    have = {(r.tag, r.message) for r in rules}
+            r.description, changed = d.description, True
+        updated += changed
     for key, d in by_key.items():
         if key not in have:
-            s.add(Rule(tag=d.tag, message=d.message, description=d.description, in_project=True))
+            s.add(Rule(tag=d.tag, message=d.message, description=d.description, alarm_type=d.kind, in_project=True))
             added += 1
     s.commit()
     gone = sum(1 for r in rules if r.in_project is False)
@@ -491,7 +510,7 @@ SETTING_BOOL = ("send_on_normal", "rut_verify_tls", "repeat_enabled")
 
 
 @router.get("/settings")
-def settings_page(request: Request, u: str = Depends(user), s: Session = Depends(db)):
+def settings_page(request: Request, u: str = Depends(superadmin), s: Session = Depends(db)):
     project = Path(settings.project_path) if settings.project_path else None
     checks = {
         "project": project is not None and tag_file(project).is_file(),
@@ -504,12 +523,11 @@ def settings_page(request: Request, u: str = Depends(user), s: Session = Depends
         except (KeyError, ValueError, IndexError):
             previews[k] = ""
     return page(request, "settings.html", user=u, checks=checks,
-                test_alarms=test_alarm_options(s),
                 config_file=CONFIG_FILE, previews=previews, sms_fields=engine.SMS_FIELDS)
 
 
 @router.get("/settings/browse")
-def browse_folders(path: str = "", u: str = Depends(user)):
+def browse_folders(path: str = "", u: str = Depends(superadmin)):
     """Folder picker: names of the server's folders only, never files. A browser dialog can't see them."""
     def item(name: str, full) -> dict:
         return {"name": name, "path": str(full), "project": os.path.isfile(tag_file(Path(full)))}
@@ -537,7 +555,7 @@ def browse_folders(path: str = "", u: str = Depends(user)):
 
 
 @router.post("/settings")
-async def save_settings(request: Request, u: str = Depends(user)):
+async def save_settings(request: Request, u: str = Depends(superadmin)):
     form = await request.form()
     try:
         changes = {k: str(form.get(k, "")).strip() for k in SETTING_TEXT}
@@ -563,7 +581,7 @@ async def save_settings(request: Request, u: str = Depends(user)):
 
 
 @router.post("/settings/sim-credit")
-def sim_credit(request: Request, u: str = Depends(user)):
+def sim_credit(request: Request, u: str = Depends(superadmin)):
     # a fixed code from settings, not user input: other USSD codes can spend credit or buy packages
     try:
         reply = " ".join(_router_client(request).ussd(settings.balance_ussd).split())
@@ -575,7 +593,7 @@ def sim_credit(request: Request, u: str = Depends(user)):
 
 
 @router.post("/settings/test-sms")
-def test_sms(request: Request, phone: str = Form(), text: str = Form("Test from SMS gateway"), u: str = Depends(user),
+def test_sms(request: Request, phone: str = Form(), text: str = Form("Test from SMS gateway"), u: str = Depends(superadmin),
              s: Session = Depends(db)):
     try:
         engine.queue(s, [engine.normalize_phone(phone)], text, utcnow())
@@ -584,6 +602,11 @@ def test_sms(request: Request, phone: str = Form(), text: str = Form("Test from 
     s.commit()
     wake_sender(request)
     return back("/messages", "Test SMS queued")
+
+
+@router.get("/account")
+def account(request: Request, u: str = Depends(user)):
+    return page(request, "account.html", user=u)
 
 
 @router.post("/account/password")
@@ -595,48 +618,12 @@ def change_password(request: Request, current: str = Form(), new: str = Form(), 
     except VerificationError:
         ok = False
     if not ok:
-        return back("/settings#account", "Current password is wrong", error=True)
+        return back("/account", "Current password is wrong", error=True)
     if len(new) < 8 or new != new2:
-        return back("/settings#account", "New passwords differ or are shorter than 8 characters", error=True)
-    if new == DEFAULT_PASSWORD:
-        return back("/settings#account", "Choose a password other than the default", error=True)
+        return back("/account", "New passwords differ or are shorter than 8 characters", error=True)
+    if new == DEFAULTS.get(u):
+        return back("/account", "Choose a password other than the default", error=True)
     me.password_hash = hasher.hash(new)
     s.commit()
     request.session["default_pw"] = False
-    return back("/settings", "Password changed")
-
-
-def test_alarm_options(s: Session) -> list[tuple[str, str]]:
-    """(tag, message) pairs that would text someone: routed exact rules, or the known messages of a routed tag."""
-    rules = s.scalars(select(Rule).where(Rule.enabled).order_by(Rule.tag, Rule.message)).all()
-    known: dict[str, list[str]] = {}
-    for r in rules:
-        if r.message:
-            known.setdefault(r.tag, []).append(r.message)
-    out = []
-    for r in rules:
-        if r.groups:
-            out += [(r.tag, r.message)] if r.message else [(r.tag, m) for m in known.get(r.tag) or [f"{r.tag} test alarm"]]
-    return list(dict.fromkeys(out))
-
-
-@router.post("/test-alarm")
-def test_alarm(request: Request, alarm: str = Form(), action: str = Form("raise"), value: str = Form(""),
-               u: str = Depends(user), s: Session = Depends(db)):
-    """Feed a fake AVEVA alarm line into the real engine: same routing, same SMS, really sent."""
-    tag, _, message = alarm.partition("|")
-    now = utcnow()
-    raised_at = now
-    if action != "raise":
-        inc = s.scalar(select(Incident).where(Incident.tag == tag, Incident.message == message,
-                                              Incident.state != "closed").order_by(Incident.id.desc()))
-        if inc is None:
-            return back("/settings#test-alarm", f"No active {message} to {action}; raise it first", error=True)
-        raised_at = inc.raised_at
-    ev = AlarmEvent(tag=tag, message=message, value=value.strip(), raised_at=raised_at, active=action != "normal",
-                    ack_pending=True, normalized_at=now if action == "normal" else None)
-    engine.process_events(s, [ev], now)
-    s.commit()
-    wake_sender(request)
-    label = {"raise": "raised", "normal": "back to normal"}.get(action, action)
-    return back("/incidents", f"Test alarm {label}: {message}")
+    return back("/account", "Password changed")

@@ -1,19 +1,19 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
 {% set title = "Alarm groups" %}
-{% block subtitle %}<p>Tick who gets an SMS for each AVEVA alarm.</p>{% endblock %}
+{% block subtitle %}<p>Tick who gets an SMS for each MConex alarm.</p>{% endblock %}
 {% block actions %}
 <form method="post" action="/rules/import" class="inline">
-  <button class="btn btn-secondary" {% if not project %}disabled title="Set the AVEVA project folder in Settings first"{% endif %}>{{ icon('download') }} Sync from AVEVA project</button>
+  <button class="btn btn-secondary" {% if not project %}disabled title="Set the MConex project folder in Settings first"{% endif %}>{{ icon('download') }} Sync from MConex project</button>
 </form>
 {% endblock %}
 {% block content %}
 <div class="stack">
   {% if not project %}
-  <div class="alert warn">{{ icon('alert') }}<div>Set the <a href="/settings">AVEVA project folder</a> to import its alarm list.</div></div>
+  <div class="alert warn">{{ icon('alert') }}<div>Set the <a href="/settings">MConex project folder</a> to import its alarm list.</div></div>
   {% endif %}
   {% if gone %}
-  <div class="alert warn">{{ icon('alert') }}<div style="flex:1">{{ gone }} alarm{{ 's are' if gone != 1 else ' is' }} no longer in the AVEVA project.
+  <div class="alert warn">{{ icon('alert') }}<div style="flex:1">{{ gone }} alarm{{ 's are' if gone != 1 else ' is' }} no longer in the MConex project.
     {{ 'They are' if gone != 1 else 'It is' }} kept with {{ 'their' if gone != 1 else 'its' }} groups, marked <span class="badge unrouted">not in project</span> below.</div>
     <form method="post" action="/rules/delete-gone" onsubmit="return confirm('Delete {{ gone }} alarm(s) and their group settings?')">
       <button class="btn btn-danger btn-sm">{{ icon('trash') }} Delete them</button></form></div>
@@ -67,7 +67,7 @@
     </form>
     {% else %}
     <div class="empty">{{ icon('grid') }}<b>{{ 'No alarms match “' ~ q ~ '”' if q else 'No alarms yet' }}</b>
-      {% if not q %}Sync the alarm list from the AVEVA project, or create rules by hand.{% endif %}</div>
+      {% if not q %}Sync the alarm list from the MConex project, or create rules by hand.{% endif %}</div>
     {% endif %}
   </section>
 </div>

@@ -105,7 +105,7 @@ def entity(x, y, w, name, cols, cls=""):
 ARCH = svg(1040, 480, (
     '<rect class="zone" x="210" y="20" width="490" height="345"/>'
     + lb(224, 42, "DJP SERVER  ·  sms-gateway.exe  ·  one Python process", "zl", "start")
-    + box(10, 60, 165, 74, "AVEVA Edge", ["separate service", "not changed by us"], "ext")
+    + box(10, 60, 165, 74, "MConex", ["separate service", "not changed by us"], "ext")
     + box(10, 196, 165, 74, "Alarm log", ["Alarm\\alYYMMDD.alh", "UTF-16 LE, | fields"], "store")
     + box(10, 306, 165, 74, "Tag database", ["Database\\tagl.txt", "alarm definitions"], "store")
     + ar("M92 134V196") + lb(100, 160, "appends", "", "start")
@@ -137,7 +137,7 @@ ARCH = svg(1040, 480, (
     + '<rect class="n key" x="100" y="440" width="16" height="12"/>' + lb(122, 451, "our code", "", "start")
     + '<rect class="n ext" x="10" y="464" width="16" height="12"/>' + lb(32, 475, "external", "", "start")
     + '<rect class="n db" x="100" y="464" width="16" height="12"/>' + lb(122, 475, "database", "", "start")
-), "Architecture: AVEVA writes files, three threads in one process read them, store to SQLite and send through the router to phones.")
+), "Architecture: MConex writes files, three threads in one process read them, store to SQLite and send through the router to phones.")
 
 
 def stage(x, n, title, fn, data, cls=""):
@@ -345,14 +345,14 @@ slide(SEC_OV, "The system on one page", f"""
 <div><b>37</b><span>HTTP routes: 15 GET, 22 POST</span></div><div><b>7</b><span>router API calls used</span></div><div><b>106</b><span>automated tests passing</span></div></div>
 <div class="cols">
 <div><h3>What it does</h3>{bullets([
- "Reads the alarm history files AVEVA Edge writes, about once a second.",
+ "Reads the alarm history files MConex writes, about once a second.",
  "Matches each alarm to a rule, then to groups of contacts.",
  "Sends an SMS through a Teltonika RUT240 when an alarm is raised and when it returns to normal.",
  "Records every alarm and SMS in SQLite, with a web console and Excel and PDF reports.",
  "Installs itself on Windows from one exe, and starts at boot with no login."])}</div>
 <div><h3>What it deliberately doesn't do</h3>{bullets([
  "**One-way only.** No acknowledge by SMS or web, and no escalation (decided 4 Nov 2026).",
- "**Doesn't touch AVEVA.** It only reads AVEVA's files, and never writes to them.",
+ "**Doesn't touch MConex.** It only reads MConex's files, and never writes to them.",
  "**No alerting about itself.** Status is shown on the console and `/healthz`; nobody is texted if the gateway fails.",
  "**One role.** Every console user is an admin."])}</div>
 <div><h3>Stack</h3>{table(["Layer", "Technology"], [
@@ -361,10 +361,10 @@ slide(SEC_OV, "The system on one page", f"""
 </div>""", "A one-way SMS alarm gateway for the EMS at DJP, 1,900 lines of Python.")
 
 slide(SEC_OV, "Architecture", ARCH + table(["Connection", "Protocol", "Direction", "Notes"], [
- ["AVEVA files → gateway", "Local file read", "Read only", "Alarm log every 1 s; `tagl.txt` only on Sync"],
+ ["MConex files → gateway", "Local file read", "Read only", "Alarm log every 1 s; `tagl.txt` only on Sync"],
  ["Gateway → RUT240", "HTTPS, JSON, bearer token", "Outbound :443", "One request per SMS, per phone; self-signed certificate"],
  ["Browser → gateway", "HTTP, HTML forms, signed cookie", "Inbound :8000", "LAN only; firewall rule added by the installer"],
- ["Monitor → gateway", "HTTP, JSON", "Inbound :8000", "`/healthz` needs no login"]], [24, 28, 14, 34]), "Everything runs in one program. AVEVA and the router are outside it, and files and HTTPS are the only connections.")
+ ["Monitor → gateway", "HTTP, JSON", "Inbound :8000", "`/healthz` needs no login"]], [24, 28, 14, 34]), "Everything runs in one program. MConex and the router are outside it, and files and HTTPS are the only connections.")
 
 slide(SEC_OV, "End to end: from alarm to phone", E2E + f"""
 <div class="cols c2"><div>{table(["Stage", "What's guaranteed", "Timing"], [
@@ -425,7 +425,7 @@ slide(SEC_PARSE, "Parsing the alarm file: format", pre("One real line from docs/
  ["0", "any", "`normalized`", "Close, send Normalise SMS"]], [15, 22, 28, 35])}
 <h3>Result: `AlarmEvent` (frozen dataclass)</h3>{pre("Parsed from the line above", 'AlarmEvent(tag="rH6", message="H6 Hi Alarm DC lama",' + chr(10) + '  value="71.672772", active=True, ack_pending=True,' + chr(10) + '  raised_at=2026-10-29 13:22:43.694+07:00,' + chr(10) + '  normalized_at=None)   # kind == "raised"')}
 <h3>Line rejected, returns `None`, read continues</h3>{bullets(["Fewer than 23 fields, or field 0 isn't digits (the `Alarm Summary` header, blank lines).","Date or time can't be parsed, or there is no raise date."])}</div></div>""",
-"AVEVA appends a new line for every state change. A raise and its normalize are two lines with the same raise time.")
+"MConex appends a new line for every state change. A raise and its normalize are two lines with the same raise time.")
 
 slide(SEC_PARSE, "Parsing the alarm file: reading safely", f"""
 <div class="cols c2"><div><h3>`read_new(path, offset)`, step by step</h3>
@@ -443,7 +443,7 @@ slide(SEC_PARSE, "Parsing the alarm file: reading safely", f"""
  "No saved position for yesterday: skipped, so history isn't replayed.",
  "No saved position for today: starts at the end only on the first read after process start, otherwise from 0."])}</div>
 <div><h3>Why this is safe</h3>{table(["Situation", "What protects it"], [
- ["AVEVA is mid-write", "Only complete lines are consumed"],
+ ["MConex is mid-write", "Only complete lines are consumed"],
  ["Crash after reading", "`s.commit()` stores events and offset together. A crash re-reads the same lines"],
  ["Line read twice", "Lookup on tag, message, raised_at, plus a database `UNIQUE` constraint"],
  ["File replaced or truncated", "Offset resets to 0, and the dedup prevents a second SMS"],
@@ -456,15 +456,15 @@ slide(SEC_PARSE, "Parsing the alarm file: reading safely", f"""
 "The reader must cope with a file another program is writing, and a process that can die at any moment.")
 
 tagl = "#3|rT2|0|2| |Temp Sensor Server Room 2|1|0| |\n#Alarm\n<[0]>|3|1|1|0.000000|0.000000| | | | | |2|2|0|1|0|T2 Hi Alarm DC lama|a|27.000000|4|0|1|0|T2 Lo Alarm DC lama|a|17.000000|"
-slide(SEC_PARSE, "Parsing the AVEVA project: alarm definitions", pre("Database\\tagl.txt: layout verified on DJP, AVEVA Edge 2020", tagl, "553 alarms at DJP") + f"""
-<div class="cols c2"><div><h3>`aveva_project.parse(text)`</h3>{table(["Line starts with", "Means", "Reads"], [
+slide(SEC_PARSE, "Parsing the MConex project: alarm definitions", pre("Database\\tagl.txt: layout verified on DJP, MConex 2020", tagl, "553 alarms at DJP") + f"""
+<div class="cols c2"><div><h3>`mconex_project.parse(text)`</h3>{table(["Line starts with", "Means", "Reads"], [
  ["`#` + digit", "A new tag", "Name (field 1), array size (2), description (5)"],
  ["`#` + word", "A section starts", "Remembers the section name"],
  ["`<[` in `#Alarm`", "Alarm line", "Field 11 = alarm count, then 7 fields per alarm"]], [22, 26, 52])}
 <h3>The 7 fields of each alarm</h3>
 {pre("From field 12 onward", "type | priority | group | ? | message | selection | limit" + chr(10) + "type: 1 HiHi, 2 Hi, 4 Lo, 8 LoLo, 16 Rate, 32 Dev+, 64 Dev-")}
 {note("Array tags are named `tag[i]`. DJP has none, so this path is unverified on real data. Each `AlarmDef` holds only tag, message and description.")}</div>
-<div><h3>`POST /rules/import`: Sync from AVEVA project</h3>{table(["Case", "Action"], [
+<div><h3>`POST /rules/import`: Sync from MConex project</h3>{table(["Case", "Action"], [
  ["In project, not in the database", "Add a rule with **no groups** (texts nobody yet), `in_project = true`"],
  ["In both", "Keep groups. Only the description follows the project"],
  ["In database, not in project", "`in_project = false`: flagged, **never deleted automatically**"],
@@ -530,7 +530,7 @@ slide(SEC_DB, "Schema: configuration tables", f"""
 <div class="cols c2"><div><h3>contacts: the people</h3>{table(["Column", "Type", "Rule"], [["id", "int", "PK"], ["name", "varchar(100)", "Required"], ["phone", "varchar(20)", "**UNIQUE**, E.164, from `normalize_phone()`"], ["active", "bool", "Default true; false = skipped, kept in groups"]], [20, 26, 54])}
 <h3>groups: named lists</h3>{table(["Column", "Type", "Rule"], [["id", "int", "PK"], ["name", "varchar(100)", "**UNIQUE**"], ["description", "varchar(255)", "Default empty"]], [20, 26, 54])}
 <h3>group_members: contact ↔ group (N:M)</h3>{table(["Column", "Type", "Rule"], [["group_id", "FK groups.id", "PK, ON DELETE CASCADE"], ["contact_id", "FK contacts.id", "PK, ON DELETE CASCADE"]], [20, 26, 54])}</div>
-<div><h3>rules: one alarm, or one tag</h3>{table(["Column", "Type", "Rule"], [["id", "int", "PK"], ["tag", "varchar(255)", "**INDEX**. AVEVA tag"], ["message", "varchar(255)", "Null = any message of this tag"], ["description", "varchar(255)", "From the tag database, or typed"], ["enabled", "bool", "Default true"], ["in_project", "bool, null", "Set by Sync. False = no longer in AVEVA"]], [20, 26, 54])}
+<div><h3>rules: one alarm, or one tag</h3>{table(["Column", "Type", "Rule"], [["id", "int", "PK"], ["tag", "varchar(255)", "**INDEX**. MConex tag"], ["message", "varchar(255)", "Null = any message of this tag"], ["description", "varchar(255)", "From the tag database, or typed"], ["enabled", "bool", "Default true"], ["in_project", "bool, null", "Set by Sync. False = no longer in MConex"]], [20, 26, 54])}
 <h3>rule_groups: rule ↔ group (N:M)</h3>{table(["Column", "Type", "Rule"], [["rule_id", "FK rules.id", "PK, ON DELETE CASCADE"], ["group_id", "FK groups.id", "PK, ON DELETE CASCADE"]], [20, 26, 54])}
 <h3>users: console login</h3>{table(["Column", "Type", "Rule"], [["id", "int", "PK"], ["username", "varchar(50)", "**UNIQUE**"], ["password_hash", "varchar(255)", "argon2"]], [27, 25, 48])}</div></div>""",
 "Who gets told about what. People edit these tables in the console; the engine only reads them.")
@@ -590,7 +590,7 @@ slide(SEC_DB, "Transactions and durability", f"""
  ["Tick", "Repeat SMS, counters, next time", "Runs again on the next tick"],
  ["Sender before HTTP", "Nothing held", "SMS stays queued"],
  ["Sender after HTTP", "One message's status", "**Between send and commit: that one SMS is sent again**"],
- ["Sync from AVEVA", "All rule changes", "All or nothing"],
+ ["Sync from MConex", "All rule changes", "All or nothing"],
  ["Save assignments", "All shown rows", "All or nothing"]], [24, 34, 42])}
 <h3>Backup and restore</h3>{bullets(["**Not automatic.** Stop the gateway, copy `smsgw.db*` and `config.json`, start it again.","On restore, delete the old `-wal` and `-shm` files first."])}</div></div>""",
 "Three threads and the web server all write to one file. These settings make that safe.")
@@ -649,7 +649,7 @@ slide(SEC_HTTP, "Routes: actions (`POST`), all form-encoded", table(["Path", "Fo
  ["`/rules`", "`tag, message, description, group_ids[]`", "Create rule", "`/rules`", ""],
  ["`/rules/{id}`", "same + `enabled`", "Update rule", "`/rules`", "Not found"],
  ["`/rules/{id}/delete`", "", "Delete rule", "`/rules`", ""],
- ["`/rules/import`", "", "Sync from AVEVA", "`/alarm-groups`", "Folder not set; can't read file"],
+ ["`/rules/import`", "", "Sync from MConex", "`/alarm-groups`", "Folder not set; can't read file"],
  ["`/rules/delete-gone`", "", "Delete flagged rules", "`/alarm-groups`", ""],
  ["`/alarm-groups`", "`shown[], cell[] (rule:group), q`", "Save the grid", "`/alarm-groups`", ""],
  ["`/messages/{id}/retry`", "", "Failed → queued, attempts 0", "`/messages`", ""],
@@ -691,7 +691,7 @@ slide(SEC_CODE, "Function map: core logic", f"""
 <div class="cols c3 fn"><div><h3>`alarm_file.py`: parse</h3>{table(["Function", "Does"], [
  ["`file_name(day)`", "`alYYMMDD.alh`"], ["`_ts(d, t, tz)`", "Date and time to datetime"], ["`parse_line(line)`", "Line → `AlarmEvent`, or None"],
  ["`read_new(path, offset)`", "New complete lines → events, offset"], ["`end_offset(path)`", "Offset after the last line"], ["`AlarmEvent.kind`", "raised, acked or normalized"]], [58, 42])}
-<h3>`aveva_project.py`: alarm list</h3>{table(["Function", "Does"], [["`tag_file(project)`", "Path of `tagl.txt`"], ["`parse(text)`", "Text → `AlarmDef` list"], ["`read_alarm_defs(project)`", "Read, decode, parse"]], [58, 42])}
+<h3>`mconex_project.py`: alarm list</h3>{table(["Function", "Does"], [["`tag_file(project)`", "Path of `tagl.txt`"], ["`parse(text)`", "Text → `AlarmDef` list"], ["`read_alarm_defs(project)`", "Read, decode, parse"]], [58, 42])}
 <h3>`rut240.py`: router client</h3>{table(["Function", "Does"], [["`sms_time(message)`", "Parse router date"], ["`_login()`", "Get a token"], ["`_call(method, path)`", "Auth, 401 retry, errors"], ["`send(number, text)`", "Send one SMS"], ["`ussd(code)`", "Ask operator, 70 s"], ["`inbox()`", "SIM messages, storage"], ["`remove_messages(ids)`", "Delete from SIM"], ["`status()`", "Modem summary"]], [58, 42])}</div>
 <div><h3>`engine.py`: decisions</h3>{table(["Function", "Does"], [
  ["`normalize_phone(raw)`", "To E.164, or ValueError"], ["`check_template(t)`", "Allow known placeholders only"], ["`fill(t, inc, at, value)`", "Render SMS text"],
@@ -726,7 +726,7 @@ slide(SEC_CODE, "Configuration", f"""
 <div class="cols c2"><div>{note("**Order of precedence:** environment variable > `config.json` (Settings page) > `.env` > default. Applied at once on Save, except the web port.")}
 {table(["Key", "Default", "UI", "Meaning"], [
  ["`site_name`", "`DJP`", "yes", "Console name, `{site}` in SMS"], ["`site_tz`", "`Asia/Jakarta`", "yes", "Display and SMS time"],
- ["`project_path`", "empty", "yes", "AVEVA project folder"], ["`alarm_dir`", "empty", "yes", "Empty = project\\Alarm"], ["`alarm_start_at`", "`end`", "yes", "Skip history on first start"],
+ ["`project_path`", "empty", "yes", "MConex project folder"], ["`alarm_dir`", "empty", "yes", "Empty = project\\Alarm"], ["`alarm_start_at`", "`end`", "yes", "Skip history on first start"],
  ["`rut_url`", "`https://192.168.1.1`", "yes", "Router address"], ["`rut_user`, `rut_password`", "empty", "yes", "Plain text in `config.json`"], ["`rut_modem`", "`1-1`", "yes", "Modem id"], ["`rut_verify_tls`", "false", "yes", "Self-signed certificate"],
  ["`web_port`", "`8000`", "yes", "Rerun the exe to apply"], ["`web_host`", "`0.0.0.0`", "no", "Listen address"]], [33, 26, 7, 34])}</div>
 <div>{table(["Key", "Default", "UI", "Meaning"], [
@@ -759,7 +759,7 @@ slide(SEC_FAIL, "Failures: alarm input", table(FAILHEAD, [
  ["Rule's contacts all inactive", "Not detected", "Incident `open`, **zero SMS**", "Looks like a normal open alarm", "Treat as unrouted, or warn", "GAP"],
  ["Wrong bias field", "`ValueError`", "Bias 0: time read as UTC", "Wrong alarm time", "Not seen in real files", "PARTIAL"],
  ["Wrong server clock or zone", "Not detected", "Looks for the wrong day's file", "No alarms", "Runbook check before go-live", "PARTIAL"],
- ["AVEVA stopped", "Not detected", "Nothing to read", "**Still Operational**", "Add an AVEVA process check", "GAP"],
+ ["MConex stopped", "Not detected", "Nothing to read", "**Still Operational**", "Add an MConex process check", "GAP"],
  ["Restart across midnight", "Not detected", "`first_run` skips today's earlier lines", "Alarms missing", "Skip history only on a fresh install", "GAP"],
  ["Stopped for 2 days or more", "Not detected", "Only yesterday and today are read", "Days missing", "Read all files since the last position", "GAP"],
  ["`tagl.txt` unreadable", "`OSError`", "Sync stops, nothing changed", "Red message", "Check the folder", "OK"],
@@ -813,7 +813,7 @@ slide(SEC_FAIL, "Failures: console and install", f"""
  ["New password short, different or default", "`change_password`", "Specific message"],
  ["Repeat out of range", "`save_settings`", "Not saved: reason"],
  ["Test alarm clear with nothing active", "`test_alarm`", "No active alarm; raise it first"],
- ["AVEVA folder not set, for Sync", "`import_rules`", "Set the folder first"],
+ ["MConex folder not set, for Sync", "`import_rules`", "Set the folder first"],
  ["Folder picker can't open a folder", "`browse_folders`", "Message in the dialog"],
  ["Damaged `tagl.txt` encoding", "Not caught", "HTTP 500 page"],
  ["Any other uncaught error", "FastAPI default", "HTTP 500, traceback in log"]], [36, 34, 30])}</div>
@@ -834,7 +834,7 @@ slide(SEC_STATUS, "Known gaps and recommended fixes", table(["", "Gap", "Impact"
  ["P1", "Router replies non-JSON", "One bad reply stalls the whole SMS queue until the router recovers", "Treat as `RouterError` in `_call()` and `_login()`", "Small", "Reproduced"],
  ["P1", "Damaged `config.json` at startup", "Server hangs with no log and no restart", "Catch errors in `run.py`, log, exit; atomic write in `save()`", "Small", "Under Wine"],
  ["P1", "`/healthz` ignores failed sends", "Status says OK while no SMS gets out", "Include recent failures in `ok`", "Small", "Seen 4 Nov"],
- ["P1", "AVEVA stopped isn't detected", "Operational shown while alarms are not being produced", "Check the AVEVA process (name needed from the server)", "Small", "By design"],
+ ["P1", "MConex stopped isn't detected", "Operational shown while alarms are not being produced", "Check the MConex process (name needed from the server)", "Small", "By design"],
  ["P1", "Restart across midnight skips the morning", "Alarms missed with no warning", "Skip history only when no offsets exist", "Small", "Reproduced"],
  ["P1", "Duplicate SMS after a timeout", "Phone gets the same alarm more than once", "Fix signal; measure real send time; tune timeout", "Test", "Risk"],
  ["P2", "Flood guard misses clears and bursts", "15 clears on 3 phones = 45 SMS", "Summarize clears; threshold over a time window", "Medium", "Reproduced"],
@@ -874,7 +874,7 @@ slide(SEC_STATUS, "Security", f"""
 slide(SEC_STATUS, "Test and go-live status", f"""
 <div class="cols c2"><div><h3>What has been verified</h3>{table(["Check", "Where", "Result"], [
  ["Automated tests: parsing, engine, DB, router client, web, installer", "Linux", "106 pass"],
- ["Real AVEVA file formats and 553-alarm Sync", "Real DJP samples", "Pass"],
+ ["Real MConex file formats and 553-alarm Sync", "Real DJP samples", "Pass"],
  ["Flood, abrupt kill, backup and restore, on the packaged app", "Linux", "Pass"],
  ["Exe: console, reports, alarm to incident, no terminal", "Wine", "Pass"],
  ["Exe: crash restart, damaged database restart", "Wine", "Pass"],
@@ -970,7 +970,7 @@ svg .ec{{font:400 10.5px PlexMono,monospace;fill:#111}}svg .ec.pk{{font-weight:5
 
 cover = """<section class="slide cover"><div><p class="eyebrow">EMS DJP · Technical review for PM and CTO</p></div>
 <div><h1>SMS Alarm Gateway</h1><p class="sub">The full technical flow behind the screen</p>
-<div class="pipe"><span>AVEVA Edge</span><i>→</i><span>Alarm files</span><i>→</i><span>Parser</span><i>→</i><span>Engine</span><i>→</i><span>SQLite</span><i>→</i><span>Sender</span><i>→</i><span>RUT240</span><i>→</i><span>Phones</span></div></div>
+<div class="pipe"><span>MConex</span><i>→</i><span>Alarm files</span><i>→</i><span>Parser</span><i>→</i><span>Engine</span><i>→</i><span>SQLite</span><i>→</i><span>Sender</span><i>→</i><span>RUT240</span><i>→</i><span>Phones</span></div></div>
 <div class="meta"><span>© 2026 PT Cube Teknologi Indonesia</span><span>5 November 2026</span></div></section>"""
 
 sections = []

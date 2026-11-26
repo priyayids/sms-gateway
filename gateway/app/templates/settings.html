@@ -16,9 +16,9 @@
       <label class="field"><span>Time zone</span><input name="site_tz" value="{{ settings.site_tz }}" placeholder="Asia/Jakarta"></label>
     {% endcall %}
 
-    {% call row("AVEVA Edge", "Where the AVEVA project lives on this PC. The alarm list is imported from it and its alarm history is watched.") %}
-      <label class="field full"><span>Project folder{{ tip("The AVEVA Edge project folder; it must contain Database\\tagl.txt.") }}</span>
-        <span class="input-row"><input name="project_path" id="project-path" value="{{ settings.project_path }}" placeholder="C:\Users\Public\Documents\AVEVA Edge 2020 Projects\DJP">
+    {% call row("MConex", "Where the MConex project lives on this PC. The alarm list is imported from it and its alarm history is watched.") %}
+      <label class="field full"><span>Project folder{{ tip("The MConex project folder; it must contain Database\\tagl.txt.") }}</span>
+        <span class="input-row"><input name="project_path" id="project-path" value="{{ settings.project_path }}" placeholder="Full path of the project folder">
           <button type="button" class="btn btn-secondary" id="browse-open">Browse</button></span>
         {% if settings.project_path %}<small class="{{ 'ok-text' if checks.project else 'bad-text' }}">{{ 'Found Database\\tagl.txt' if checks.project else 'Database\\tagl.txt not found in this folder' }}</small>{% endif %}</label>
       <label class="field full"><span>Alarm log folder{{ tip("Leave empty to use the Alarm folder inside the project.") }}</span>
@@ -63,23 +63,6 @@
   </form>
 
   <aside class="stack">
-    <section class="card" id="test-alarm">
-      <div class="card-head"><h2>Test alarm{{ tip("Feeds a fake AVEVA alarm into the gateway. It is routed like a real one and the SMS is really sent to the alarm's groups.") }}</h2></div>
-      <form method="post" action="/test-alarm" class="card-body" style="display:grid;gap:16px">
-        {% if test_alarms %}
-        <label class="field"><span>Alarm{{ tip("Only alarms that have a group are listed.") }}</span>
-          <select name="alarm">{% for tag, message in test_alarms %}<option value="{{ tag }}|{{ message }}">{{ tag }} · {{ message }}</option>{% endfor %}</select></label>
-        <label class="field"><span>Value</span><input name="value" value="28" inputmode="decimal"></label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary" name="action" value="raise">Raise</button>
-          <button class="btn btn-secondary" name="action" value="normal">Back to normal</button>
-        </div>
-        {% else %}
-        <p class="faint" style="margin:0">No alarm has a group yet. Assign one in <a href="/alarm-groups">Alarm groups</a>.</p>
-        {% endif %}
-      </form>
-    </section>
-
     <section class="card">
       <div class="card-head"><h2>Test SMS{{ tip("Goes through the normal queue. Check Messages for the result.") }}</h2></div>
       <form method="post" action="/settings/test-sms" class="card-body" style="display:grid;gap:16px">
@@ -97,15 +80,6 @@
       </form>
     </section>
 
-    <section class="card" id="account">
-      <div class="card-head"><h2>Account</h2><span class="sub">{{ user }}</span></div>
-      <form method="post" action="/account/password" class="card-body" style="display:grid;gap:16px">
-        <label class="field"><span>Current password</span><input name="current" type="password" required autocomplete="current-password"></label>
-        <label class="field"><span>New password{{ tip("At least 8 characters.") }}</span><input name="new" type="password" minlength="8" required autocomplete="new-password"></label>
-        <label class="field"><span>Repeat new password</span><input name="new2" type="password" minlength="8" required autocomplete="new-password"></label>
-        <button class="btn btn-secondary">Change password</button>
-      </form>
-    </section>
   </aside>
 </div>
 
@@ -146,12 +120,12 @@
     }
     current = data.path;
     $('browse-path').textContent = current || 'This server';
-    note.textContent = data.error || (data.project ? 'This folder is an AVEVA project' : '');
+    note.textContent = data.error || (data.project ? 'This folder is an MConex project' : '');
     note.className = 'browse-note ' + (data.error ? 'bad-text' : 'ok-text');
     $('browse-use').disabled = !current || !!data.error;
     list.replaceChildren();
     if (data.parent !== null) list.append(row('↑ Up one level', 'browse-up', data.parent));
-    data.folders.forEach(f => list.append(row(f.name, '', f.path, f.project ? 'AVEVA project' : '')));
+    data.folders.forEach(f => list.append(row(f.name, '', f.path, f.project ? 'MConex project' : '')));
     if (!data.folders.length && !data.error) { const li = document.createElement('li'); li.className = 'browse-empty'; li.textContent = 'No folders here'; list.append(li); }
     list.scrollTop = 0;
   }

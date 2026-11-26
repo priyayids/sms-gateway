@@ -1,6 +1,6 @@
 # sms-gateway
 
-Sends SMS for AVEVA Edge alarms through a Teltonika RUT240 router. It is one-way, with optional repeat.
+Sends SMS for MConex alarms through a Teltonika RUT240 router. It is one-way, with optional repeat.
 
 **To install it, double-click `sms-gateway.exe` from [deploy/2026-11-09/](deploy/2026-11-09/) (or the [v2026-11-09 release](https://github.com/priyayids/sms-gateway/releases/tag/v2026-11-09)) on the server. Guide: [deploy/2026-11-09/INSTALL.txt](deploy/2026-11-09/INSTALL.txt).**
 
@@ -14,4 +14,4 @@ Sends SMS for AVEVA Edge alarms through a Teltonika RUT240 router. It is one-way
 | [gateway/README.md](gateway/README.md) | **Install and operate**: components, steps, configuration format, database backup, troubleshooting |
 | [docs/samples/](docs/samples/) | Real alarm history files (`.alh`) used as test data |
 
-AVEVA Edge and its project run separately on the production server and aren't part of this repository.
+MConex and its project run separately on the production server and aren't part of this repository.

@@ -119,8 +119,8 @@ def _listening(port: int) -> bool:
 def _port() -> int:
     config = INSTALL_DIR / "config.json"
     if not config.exists():
-        return 8000
-    return json.loads(config.read_text(encoding="utf-8-sig")).get("web_port") or 8000
+        return 8001
+    return json.loads(config.read_text(encoding="utf-8-sig")).get("web_port") or 8001
 
 
 def _wait_until_free(port: int) -> bool:

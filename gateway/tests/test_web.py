@@ -19,7 +19,7 @@ from app.web import hasher
 
 @pytest.fixture
 def client(s):
-    s.add(User(username="admin", password_hash=hasher.hash("password123")))
+    s.add(User(username="admin", role="superadmin", password_hash=hasher.hash("password123")))
     s.commit()
     with TestClient(app) as c:
         yield c
@@ -122,7 +122,7 @@ def test_import_project_alarms_and_assign_groups(client, s, tmp_path, monkeypatc
     from app.models import Group, Rule
     from app.settings import settings
     (tmp_path / "Database").mkdir()
-    (tmp_path / "Database" / "tagl.txt").write_bytes(TAGL.replace("\n", "\r\n").encode("utf-16"))  # AVEVA: UTF-16 + BOM
+    (tmp_path / "Database" / "tagl.txt").write_bytes(TAGL.replace("\n", "\r\n").encode("utf-16"))  # MConex: UTF-16 + BOM
     monkeypatch.setattr(settings, "project_path", str(tmp_path))
     login(client)
     client.post("/groups", data={"name": "Ops"})
@@ -147,7 +147,7 @@ def test_settings_saved_to_config_file(client, monkeypatch):
     from app import settings as cfg
     monkeypatch.setattr(cfg.settings, "site_name", cfg.settings.site_name)  # restore after the test
     login(client)
-    form = {"site_name": "PLANT9", "site_tz": "Asia/Jakarta", "web_port": "8000",
+    form = {"site_name": "PLANT9", "site_tz": "Asia/Jakarta", "web_port": "8001",
             "alarm_start_at": "end", "rut_url": "https://192.168.1.1", "rut_modem": "1-1", "send_on_normal": "on",
             "repeat_interval_min": "10", "repeat_max": "3",
             "alarm_sms": cfg.settings.alarm_sms, "normal_sms": cfg.settings.normal_sms}
@@ -172,9 +172,10 @@ def test_settings_saved_to_config_file(client, monkeypatch):
 
 def test_first_run_creates_default_admin_and_password_can_change(s):
     with TestClient(app) as c:
-        assert s.query(User).one().username == "admin"  # created on the empty database
+        assert {(u.username, u.role) for u in s.query(User)} == {("admin", "admin"), ("superadmin", "superadmin")}
         c.post("/login", data={"username": "admin", "password": "admin123"})
-        assert "default password" in c.get("/").text
+        assert "default password" in c.get("/").text and 'href="/settings"' not in c.get("/").text
+        assert "Change password" in c.get("/account").text
         assert "wrong" in c.post("/account/password", data={"current": "nope", "new": "x" * 8, "new2": "x" * 8}).text
         assert "other than the default" in c.post("/account/password", data={"current": "admin123", "new": "admin123", "new2": "admin123"}).text
         assert "Password changed" in c.post("/account/password", data={"current": "admin123", "new": "s3cure-pass", "new2": "s3cure-pass"}).text
@@ -185,27 +186,55 @@ def test_first_run_creates_default_admin_and_password_can_change(s):
         assert r.headers["location"] == "/"
 
 
-def test_test_alarm_runs_the_real_flow(client, s):
-    from app.models import Contact, Group, Rule
-    login(client)
-    grp = Group(name="Test", members=[Contact(name="Me", phone="+6285156433860")])
-    s.add_all([grp, Rule(tag="rT2", groups=[grp]), Rule(tag="rT2", message="T2 Hi Alarm DC lama"),
-               Rule(tag="rX", message="nobody gets this")])
+def test_settings_are_for_the_superadmin_only(s):
+    s.add(User(username="op", role="admin", password_hash=hasher.hash("password123")))
     s.commit()
-    page = client.get("/settings").text
-    assert "rT2|T2 Hi Alarm DC lama" in page and "rX|" not in page  # only alarms that text someone
-    assert "raise it first" in client.post("/test-alarm", data={"alarm": "rT2|T2 Hi Alarm DC lama", "action": "normal"}).text
-    assert "Test alarm raised" in client.post("/test-alarm", data={"alarm": "rT2|T2 Hi Alarm DC lama", "value": "28"}).text
+    with TestClient(app) as c:
+        c.post("/login", data={"username": "op", "password": "password123"})
+        for method, path in (("get", "/settings"), ("post", "/settings"), ("get", "/settings/browse"),
+                             ("post", "/settings/sim-credit"), ("post", "/settings/test-sms")):
+            r = getattr(c, method)(path, follow_redirects=False)
+            assert r.status_code == 303 and "superadmin" in r.headers["location"], path
+        assert "superadmin only" in c.get("/settings").text
+        assert c.get("/alarm-groups").status_code == 200
+        c.post("/logout")
+        c.post("/login", data={"username": "superadmin", "password": "superadmin123"})  # created at startup
+        assert c.get("/settings").status_code == 200 and 'href="/settings"' in c.get("/").text
+
+
+def test_existing_database_gets_a_superadmin(s):
+    s.add(User(username="admin", password_hash=hasher.hash("password123")))  # a database from before roles
+    s.commit()
+    with TestClient(app):
+        assert {(u.username, u.role) for u in s.query(User)} == {("admin", "admin"), ("superadmin", "superadmin")}
+
+
+def test_alarm_and_normal_send_sms(s):
+    from app import engine as eng
+    from app.alarm_file import AlarmEvent
+    from app.models import Contact, Group, Rule
+    from app.workers import utcnow
+    grp = Group(name="Test", members=[Contact(name="Me", phone="+6285156433860")])
+    s.add_all([grp, Rule(tag="rT2", groups=[grp]), Rule(tag="rT2", message="T2 Hi Alarm DC lama")])
+    s.commit()
+    raised = utcnow()
+
+    def feed(active, value):
+        ev = AlarmEvent(tag="rT2", message="T2 Hi Alarm DC lama", value=value, raised_at=raised, active=active,
+                        ack_pending=True, normalized_at=None if active else utcnow())
+        eng.process_events(s, [ev], utcnow())
+        s.commit()
+
+    feed(True, "28")
     inc = s.query(Incident).one()
     assert inc.state == "open"
     out = s.query(Message).all()
     assert len(out) == 1 and out[0].phone == "+6285156433860" and "ACK" not in out[0].body and inc.value == "28"
-    client.post("/test-alarm", data={"alarm": "rT2|T2 Hi Alarm DC lama", "action": "normal", "value": "25"})
+    feed(False, "25")
     s.expire_all()
     assert s.get(Incident, inc.id).state == "closed"
     out = s.query(Message).order_by(Message.id).all()
     assert len(out) == 2 and out[1].body.endswith("Normalise\nValue: 25")  # alarm + back-to-normal
-    from app import engine as eng
     assert eng.normal_text(s.get(Incident, inc.id), out[1].created_at, "25.100000").count("25.1") == 1
     assert eng.fill("{value}", s.get(Incident, inc.id), out[1].created_at, "25.100000") == "25.1"
     assert eng.fill("{value}", s.get(Incident, inc.id), out[1].created_at) == "28"  # raise value by default
@@ -252,7 +281,7 @@ def test_reimport_keeps_existing_settings(client, s, tmp_path, monkeypatch):
     pac.groups = [ops, boss]
     s.commit()
 
-    # the AVEVA project changes: a new alarm on rT2, the PAC alarm removed, a description edited
+    # the MConex project changes: a new alarm on rT2, the PAC alarm removed, a description edited
     tagl.write_bytes(TAGL.replace("|2|2|0|1|0|T2 Hi", "|3|2|0|1|0|T2 Hi")
                      .replace("|a|17.000000|", "|a|17.000000|8|0|1|0|T2 LoLo Alarm DC lama|a|10.000000|")
                      .replace("Temp Sensor Server Room 2", "Server Room 2 temperature")
@@ -267,11 +296,35 @@ def test_reimport_keeps_existing_settings(client, s, tmp_path, monkeypatch):
     assert sorted(g.name for g in s.get(Rule, pac.id).groups) == ["Boss", "Ops"]  # kept, only flagged
     assert s.scalar(select(Rule).where(Rule.message == "T2 LoLo Alarm DC lama")).groups == []
     page = client.get("/alarm-groups").text
-    assert "not in project" in page and "1 alarm is no longer in the AVEVA project" in page
+    assert "not in project" in page and "1 alarm is no longer in the MConex project" in page
     pac_id, hi_id = pac.id, hi.id
+    assert "test-alarm" not in client.get("/settings").text
     assert "Deleted 1 alarms" in client.post("/rules/delete-gone").text
     s.expire_all()
     assert s.get(Rule, pac_id) is None and s.get(Rule, hi_id) is not None
+
+
+def test_reworded_message_updates_the_alarm_instead_of_adding_one(client, s, tmp_path, monkeypatch):
+    from app.models import Group, Rule
+    from app.settings import settings
+    tagl = tmp_path / "Database" / "tagl.txt"
+    tagl.parent.mkdir()
+    tagl.write_bytes(TAGL.encode("utf-16"))
+    monkeypatch.setattr(settings, "project_path", str(tmp_path))
+    login(client)
+    client.post("/groups", data={"name": "Ops"})
+    client.post("/rules/import")
+    hi = s.scalar(select(Rule).where(Rule.message == "T2 Hi Alarm DC lama"))
+    assert hi.alarm_type == 2
+    hi.groups = [s.scalar(select(Group))]
+    s.commit()
+    tagl.write_bytes(TAGL.replace("T2 Hi Alarm DC lama", "T2 High temperature").encode("utf-16"))
+    text = client.post("/rules/import").text
+    assert "0 new, 1 updated" in text and "no longer in the project" not in text
+    s.expire_all()
+    hi = s.get(Rule, hi.id)
+    assert hi.message == "T2 High temperature" and hi.in_project and [g.name for g in hi.groups] == ["Ops"]
+    assert s.query(Rule).count() == 3
 
 
 WIB = timezone(timedelta(hours=7))

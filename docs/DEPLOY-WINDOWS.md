@@ -1,6 +1,6 @@
 # DJP go-live
 
-Target: the DJP production server (`192.168.55.20`, user `mini pc`). AVEVA Edge and its project already run there as a separate service. **This deploy doesn't install or change them:** the gateway only reads the alarm log and the alarm list.
+Target: the DJP production server (`192.168.55.20`, user `mini pc`). MConex and its project already run there as a separate service. **This deploy doesn't install or change them:** the gateway only reads the alarm log and the alarm list.
 
 The install steps are in [gateway/README.md](../gateway/README.md#install-on-windows-production). This page adds what is specific to DJP. Budget about 2 hours, plus waiting for a real alarm.
 
@@ -28,10 +28,10 @@ The install steps are in [gateway/README.md](../gateway/README.md#install-on-win
 | **Router signal at its final position.** RSRP was about -120 dBm on 4 Nov. The modem dropped to 2G and to `Searching`, and SMS sends timed out | Overview → SIM & network, after section 3 | Check the antennas and move it near a window. Aim for `Registered` on 4G with RSRP around -100 or better, then send a *Test SMS* and confirm it arrives **once and within seconds**. Don't go live until it does. If it times out but arrives anyway, the 15 s send timeout is too short and retries will send duplicates; if it never arrives, the problem is the modem, signal or SIM |
 | SIM has credit | **Settings → SIM credit → Check credit**, or the SIM in a phone: dial `*888#` | Top up |
 | Windows date, time and time zone (UTC+7) | Windows clock and **Date & time** settings | Fix it: the alarm file name is the date |
-| The alarm log exists | File Explorer: `C:\Users\mini pc\Documents\Aveva Edge 2020 Projects\DJP\Alarm` has `alYYMMDD.alh` | Ask whoever runs AVEVA to enable alarm history |
+| The alarm log exists | File Explorer: `C:\Users\mini pc\Documents\Aveva Edge 2020 Projects\DJP\Alarm` has `alYYMMDD.alh` | Ask whoever runs MConex to enable alarm history |
 | **The server powers on by itself after a power cut** | BIOS: *Restore on AC power loss* is **Power On** | Set it. The gateway can't recover if the PC stays off |
-| **AVEVA Edge starts by itself after a reboot** | Reboot without logging in, then check that today's `alYYMMDD.alh` keeps growing | Ask whoever runs AVEVA. Without it, no alarms reach the gateway. This check needs care on production: agree a time first |
-| **Who owns port 8000?** The 2012 gateway's XAMPP normally uses it | Run `gateway/packaging/remove-old-sms-gateway.bat` on the server: it clears earlier installs of the new gateway, names the port's owner, never stops other programs, and can set a free port such as 8001 | Keep XAMPP running until section 4. The new gateway can stay on the other port after cut-over |
+| **MConex starts by itself after a reboot** | Reboot without logging in, then check that today's `alYYMMDD.alh` keeps growing | Ask whoever runs MConex. Without it, no alarms reach the gateway. This check needs care on production: agree a time first |
+| **Is port 8001 free?** The gateway uses 8001 by default, because the 2012 gateway's XAMPP uses 8000 | Run `gateway/packaging/remove-old-sms-gateway.bat` on the server: it clears earlier installs of the new gateway, names the port's owner, never stops other programs, and can set a free port such as 8001 | Keep XAMPP running until section 4. The new gateway can stay on the other port after cut-over |
 | **Is the old 2012 gateway running?** | Task Manager: `php.exe`, `gammu*`. Startup folders (`shell:startup`, `shell:common startup`): `send_sms_start.bat`, `escalate_repeat sms_start.bat`, `run_gammu_service.bat` | Leave it running until section 4, then switch it off |
 
 ## 3. Install
@@ -40,7 +40,7 @@ Follow Steps 1 to 4 in the [README](../gateway/README.md#install-on-windows-prod
 
 - **Step 3, Settings:** press **Browse** and pick `C:\Users\mini pc\Documents\Aveva Edge 2020 Projects\DJP`, then enter the router address from section 2.
 - **Step 3, alarms:** Sync loads 553 alarms.
-- **Step 4:** use rT2 · T2 Hi for the test alarm. Moving T2 straight from HI to LO sends Normalise, then LO about 11 seconds later, because AVEVA logs them as two alarms.
+- **Step 4:** use rT2 · T2 Hi for the real test alarm. Moving T2 straight from HI to LO sends Normalise, then LO about 11 seconds later, because MConex logs them as two alarms.
 
 ## 4. Cut over from the old gateway
 
@@ -54,7 +54,7 @@ Only after Step 4 passes:
 - [ ] Test SMS arrives once, within seconds
 - [ ] Admin password changed
 - [ ] A real alarm produced exactly one SMS per recipient
-- [ ] Survives a reboot without logging in: console opens from another PC, Overview is Operational, AVEVA Edge is running
+- [ ] Survives a reboot without logging in: console opens from another PC, Overview is Operational, MConex is running
 - [ ] Old gateway's startup shortcuts moved away
 - [ ] Every important alarm has a group (*Alarm groups*, filter); everything else shows as *unrouted*
 - [ ] Any test contacts and groups removed
