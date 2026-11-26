@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
+{% from "_pager.html" import pager as pager_nav with context %}
 {% set title = "Contacts & groups" %}
 {% block subtitle %}<p>People who receive alarm SMS, organised into groups that rules can target.</p>{% endblock %}
 {% block content %}
 <div class="grid-2">
   <section class="card">
-    <div class="card-head"><h2>Contacts</h2><span class="sub">{{ contacts|length }} people</span></div>
+    <div class="card-head"><h2>Contacts</h2><span class="sub">{{ pager.total }} people</span></div>
     <form method="post" action="/contacts" class="card-body" style="border-bottom:1px solid var(--border)">
       <div class="form-grid" style="grid-template-columns:1fr 1fr auto">
         <label class="field"><span>Name</span><input name="name" required placeholder="Full name"></label>
@@ -15,10 +16,11 @@
     </form>
     {% if contacts %}
     <div class="table-wrap"><table>
-      <thead><tr><th>Name</th><th>Groups</th><th>Status</th><th class="num"></th></tr></thead>
+      <thead><tr><th class="no">No.</th><th>Name</th><th>Groups</th><th>Status</th><th class="num"></th></tr></thead>
       <tbody>
       {% for c in contacts %}
       <tr>
+        <td class="no">{{ (pager.start if pager else 0) + loop.index }}</td>
         <td><div class="row-title">{{ c.name }}</div><div class="faint">{{ c.phone }}</div></td>
         <td>{% for g in c.groups %}<span class="chip" style="padding-right:8px">{{ g.name }}</span>{% else %}<span class="faint">none</span>{% endfor %}</td>
         <td><form class="inline" method="post" action="/contacts/{{ c.id }}/toggle">
@@ -30,6 +32,7 @@
       {% endfor %}
       </tbody>
     </table></div>
+    {{ pager_nav(pager) }}
     {% else %}
     <div class="empty">{{ icon('users') }}<b>No contacts yet</b>Add the people who should receive alarm SMS.</div>
     {% endif %}
@@ -60,7 +63,7 @@
             <form method="post" action="/groups/{{ g.id }}/members/{{ c.id }}/delete"><button aria-label="Remove {{ c.name }} from {{ g.name }}">×</button></form></span>
           {% else %}<span class="faint">No members yet</span>{% endfor %}
         </div>
-        {% set others = contacts|reject('in', g.members)|list %}
+        {% set others = everyone|reject('in', g.members)|list %}
         {% if others %}
         <form method="post" action="/groups/{{ g.id }}/members" style="display:flex;gap:8px">
           <label class="sr-only" for="add-{{ g.id }}">Add member to {{ g.name }}</label>

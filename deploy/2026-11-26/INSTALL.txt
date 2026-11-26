@@ -1,0 +1,232 @@
+SMS GATEWAY - INSTALL ON WINDOWS
+================================
+Version 2026-11-26. User feedback round.
+Previous version: 2026-11-09, DJP design (deploy\2026-11-09).
+
+What's new:
+  - The console now opens on port 8001 (the old gateway's XAMPP holds 8000):
+    http://<server-ip>:8001
+  - Two logins. superadmin is the only one who sees Settings; admin runs the
+    rest. A server updated from 2026-11-09 keeps its admin login and gets
+    superadmin / superadmin123. Change passwords under Account (click your
+    name at the bottom of the side menu).
+  - "AVEVA" reads "MConex" everywhere in the console.
+  - Sync from MConex project: a reworded alarm message updates the same row and
+    keeps its groups, instead of adding a new row and asking to delete the old.
+  - Rules is now Alarm groups > Summary: a read-only report per alarm (type,
+    groups, recipients, incidents, SMS sent, last alarm, status).
+  - Numbered tables with pages; Export Excel on Messages (every tab, Inbox too)
+    and on Alarm groups > Summary.
+  - Settings > Import old SMS log: loads the 2012 gateway's sent SMS
+    (sentitems.sql) into Messages, marked "old system".
+  - Settings > Test alarm is gone. Test with a real MConex alarm.
+Updating keeps all data and settings. The database gets three new columns by
+itself at the first start; 2026-11-09 can still read it (see ROLL BACK).
+
+Sends an SMS through a Teltonika RUT240 when an MConex alarm is raised and
+when it returns to normal. MConex must already be running on this server.
+This install doesn't change MConex: the gateway only reads its files.
+
+sms-gateway.exe is the whole program. Python and a database are built in.
+Nothing else is needed: no internet, Python, Docker or database server.
+
+
+BEFORE YOU START
+----------------
+- 64-bit Windows 10 or Server 2016, or newer.
+- Date, time and time zone are correct. Alarm file names use the date.
+- The router is connected to this server, and you know its user and password.
+- The server turns itself on after a power cut: in the BIOS, set "Restore on AC
+  power loss" to Power On. The name varies by PC.
+- MConex starts by itself after a reboot. If it doesn't, no alarms are
+  written and no SMS are sent, but Overview can still show Operational: it
+  can't tell "MConex is off" from "no alarms today". Check MConex after a reboot.
+
+
+1. INSTALL
+----------
+Copy sms-gateway.exe to the server, for example to the Desktop.
+Double-click it, then answer Yes when Windows asks for permission.
+
+If Windows says "Windows protected your PC", press More info, then Run anyway.
+If Windows Defender blocks the exe, allow it, or add an exclusion for
+C:\SMSGateway.
+
+That's the whole install. It takes about a minute, and then your browser opens
+the console. The exe you copied can be deleted afterwards.
+
+It installs to C:\SMSGateway and adds an "SMS Gateway" shortcut on the desktop.
+The gateway now runs by itself. You don't need to set up anything else:
+  - after a reboot or power cut it starts by itself, with no login needed
+  - if it crashes, it restarts within about 15 seconds
+Check it any time on the Overview page: http://<server-ip>:8001
+If that page doesn't open, the gateway or the server is down.
+
+Two things it can't do for you (see BEFORE YOU START):
+  - turn the server back on after a power cut
+  - start MConex
+
+
+2. SET UP IN THE BROWSER
+------------------------
+Sign in: superadmin / superadmin123 (only superadmin sees Settings).
+Operators sign in as admin / admin123.
+
+In Settings:
+  a. Project folder: press Browse, pick the folder marked "MConex project",
+     e.g. C:\Users\mini pc\Documents\AVEVA Edge 2020 Projects\DJP
+     Use a local folder, not a mapped drive.
+  b. Teltonika router: enter the address, user and password. On 2026-11-26 the
+     router answered only on http, not https: use http://192.168.1.1 if https
+     shows "Router not reachable".
+  c. Press Save settings. The folder hints must turn green.
+  d. Account (click your name, bottom of the side menu): change the password,
+     then sign in as admin and change that one too.
+
+Then:
+  e. Contacts: add the people and groups.
+  f. Alarm groups > Assign groups: press Sync from MConex project, then tick
+     who gets each alarm. An alarm with no group is recorded but texts nobody.
+     Alarm groups > Summary shows the result.
+  g. Optional: Settings > Import old SMS log, upload sentitems.sql.
+
+
+3. TEST
+-------
+  1. Overview shows Operational, with the network Registered.
+  2. Settings > SIM credit > Check credit shows a balance.
+  3. Settings > Test SMS to your phone arrives ONCE, within seconds.
+     If it doesn't, stop here and fix the signal or SIM. See PROBLEMS below.
+  4. A real MConex alarm with a group sends an SMS within about 5 seconds, and
+     another when it returns to normal. These go to the alarm's real
+     recipients, so tick only a test group for the test alarm.
+  5. Incidents: Export Excel, then open an incident and download its PDF.
+     Messages and Alarm groups > Summary: Export Excel opens.
+  6. Sign in as admin: there is no Settings in the menu.
+  7. Reboot without logging in. From another PC, http://<server-ip>:8001 still
+     opens, and Overview shows Operational. MConex is running again too.
+
+WARNING: if the old 2012 SMS gateway is running, a real alarm can send two SMS.
+Switch it off only after these tests pass. Rollback is in REMOVE below.
+
+
+EVERYDAY USE
+------------
+Open or start   Double-click SMS Gateway on the desktop. It opens the console.
+                If the gateway was stopped, it starts it first and Windows asks
+                for permission once.
+Stop            Start Menu > SMS Gateway > Stop SMS Gateway. No SMS are sent
+                while it's stopped. It stays stopped until you start it again
+                or the server reboots.
+Status          Overview page in the console
+Log             C:\SMSGateway\logs\gateway.log (open it with Notepad)
+
+
+UPDATE (from 2026-11-09 or older)
+---------------------------------
+  1. Keep the old sms-gateway.exe in a folder, for example
+     C:\SMSGateway-installers\2026-11-09\. You need it to roll back.
+  2. Back up (below).
+  3. Double-click the new sms-gateway.exe and answer Yes. It stops the running
+     gateway, replaces the program and starts it again. Settings, contacts,
+     groups and history are kept.
+  4. The address becomes http://<server-ip>:8001, unless config.json sets
+     web_port (then that port stays). The desktop shortcut and firewall rule
+     follow by themselves. Update bookmarks on other PCs.
+  5. Open the console and press Ctrl+F5 once, so the browser loads the new look.
+  6. Sign in as superadmin / superadmin123 and change its password (Account).
+  7. Run test 1, test 3 and test 6 from TEST above.
+  An update doesn't need remove-old-sms-gateway.bat. That file is only for the
+  "Port 8001 is used" problem or a clean install.
+
+
+ROLL BACK TO THE PREVIOUS VERSION
+---------------------------------
+Use this if the new version doesn't work right.
+
+  1. Double-click the OLD sms-gateway.exe (the one kept in UPDATE step 1) and
+     answer Yes. It installs over the new one, the same way as an update.
+  2. Open the console, press Ctrl+F5, and check Overview shows Operational.
+
+Data and settings stay as they are. 2026-11-26 adds three columns to the
+database; 2026-11-09 ignores them and works without restoring the backup.
+Two things to know when going back to 2026-11-09:
+  - It uses port 8000 unless config.json sets web_port. If XAMPP holds 8000,
+    put { "web_port": 8001 } in C:\SMSGateway\config.json before step 1.
+  - In 2026-11-09 the superadmin login works like admin, and imported old SMS
+    show as ordinary SMS with a Retry button: don't press Retry on them.
+
+
+REINSTALL (repair)
+------------------
+Use this if the shortcuts are gone, the gateway doesn't start after a reboot,
+or the program file is damaged.
+
+Keep the data (normal case):
+  Double-click sms-gateway.exe and answer Yes. Nothing else is needed: it puts
+  back the program, the startup task, the firewall rule and the shortcuts, and
+  keeps smsgw.db and config.json.
+
+Start from zero (all contacts, groups, history and settings are lost):
+  1. Back up (below), in case you need something from it later.
+  2. Start Menu > SMS Gateway > Uninstall SMS Gateway, answer Yes.
+  3. Delete C:\SMSGateway (press Continue if Windows asks for permission).
+  4. Double-click sms-gateway.exe and answer Yes, then follow 2. SET UP IN THE
+     BROWSER. Sign-in is superadmin / superadmin123 and admin / admin123 again.
+
+
+BACK UP
+-------
+Backups are NOT automatic.
+
+  1. Stop the gateway (Start Menu).
+  2. In File Explorer, open C:\SMSGateway. If Windows says you don't have
+     permission, press Continue.
+  3. Copy these somewhere safe:
+         smsgw.db*       Contacts, groups, incidents, SMS history
+         config.json     Settings, including the router password
+  4. Double-click SMS Gateway on the desktop to start it again.
+
+Keep them private. Never delete smsgw.db-wal: it can hold recent data.
+
+
+REMOVE, OR GO BACK TO THE 2012 GATEWAY
+--------------------------------------
+Start Menu > SMS Gateway > Uninstall SMS Gateway, then answer Yes.
+
+The gateway stops and its shortcuts disappear. The database, settings and logs
+stay in C:\SMSGateway. To go back to the old gateway, restore its startup
+shortcuts and reboot.
+
+
+PROBLEMS
+--------
+"Port 8001 is used"      Another program has the port. Don't just close it. Set
+                         another web_port in C:\SMSGateway\config.json, for
+                         example { "web_port": 8002 }, then double-click
+                         sms-gateway.exe again. remove-old-sms-gateway.bat can
+                         do this for you.
+Changed the web port     Double-click sms-gateway.exe again, so the shortcut and
+                         firewall use the new port.
+Console doesn't open     Read logs\gateway.log. Repeated "supervisor: server
+                         exited" lines mean it keeps crashing, and the lines
+                         before them say why.
+Router not reachable     Overview shows this. Check the cable and the router
+                         address in Settings: try http:// instead of https://.
+"Settings are for the    You're signed in as admin. Sign out and sign in as
+superadmin only"         superadmin.
+Alarm folder not found   Wrong folder or a mapped drive. Use Browse.
+No incidents             No alarm today, or the alarm has no group.
+SMS stays queued, or
+"read operation timed
+out"                     The router isn't getting an answer from the mobile
+                         network. Check the antennas and signal, then try the
+                         SIM in a phone: dial *888# (Telkomsel) and send an SMS.
+Message "failed"         Read the error on Messages, fix the cause, press Retry.
+                         Old-system SMS have no Retry: they are history only.
+Forgot a password        Stop the gateway. With DB Browser for SQLite delete
+                         all rows of the users table, then start it: admin /
+                         admin123 and superadmin / superadmin123 come back.
+                         Only the superadmin forgotten: delete just its row.
+
+Full guide: gateway/README.md in the repository.

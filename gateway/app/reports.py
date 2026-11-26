@@ -1,4 +1,4 @@
-"""Downloadable reports: the incidents list as Excel, one incident as PDF."""
+"""Downloadable reports: incidents, messages and the SIM inbox as Excel, one incident as PDF."""
 
 import math
 from datetime import datetime
@@ -34,28 +34,65 @@ def _number(value: str) -> float | str:
     return n if math.isfinite(n) else value
 
 
-def incidents_xlsx(incidents: list[Incident], sms: dict[tuple[int, str], int]) -> bytes:
-    """`sms` counts messages by (incident id, status)."""
+def _xlsx(title: str, columns: tuple, rows, text: tuple = (), times: tuple = ()) -> bytes:
+    """One sheet with a bold frozen header and a filter. `text`/`times` are 1-based column numbers."""
     wb = Workbook()
     ws = wb.active
-    ws.title = "Incidents"
-    ws.append([name for name, _ in XLSX_COLUMNS])
-    for cell, (_, width) in zip(ws[1], XLSX_COLUMNS):
+    ws.title = title
+    ws.append([name for name, _ in columns])
+    for cell, (_, width) in zip(ws[1], columns):
         cell.font = Font(bold=True)
         ws.column_dimensions[cell.column_letter].width = width
     ws.freeze_panes = "A2"
-    for i in incidents:
-        ws.append([i.id, None, None, _number(i.value), _site_time(i.raised_at), _site_time(i.normalized_at), i.state,
-                   sms.get((i.id, "sent"), 0), sms.get((i.id, "failed"), 0)])
+    for values in rows:
+        ws.append([None if n in text else v for n, v in enumerate(values, 1)])
         row = ws.max_row
-        for col, text in ((2, i.tag), (3, i.message)):
-            cell = ws.cell(row, col, ILLEGAL_CHARACTERS_RE.sub("", text))
-            cell.data_type = "s"  # text from the alarm log must never run as a formula
-        ws.cell(row, 5).number_format = ws.cell(row, 6).number_format = XLSX_TIME
+        for col in text:
+            cell = ws.cell(row, col, ILLEGAL_CHARACTERS_RE.sub("", values[col - 1] or ""))
+            cell.data_type = "s"  # text from alarms, SMS or the SIM must never run as a formula
+        for col in times:
+            ws.cell(row, col).number_format = XLSX_TIME
     ws.auto_filter.ref = ws.dimensions
     out = BytesIO()
     wb.save(out)
     return out.getvalue()
+
+
+def incidents_xlsx(incidents: list[Incident], sms: dict[tuple[int, str], int]) -> bytes:
+    """`sms` counts messages by (incident id, status)."""
+    return _xlsx("Incidents", XLSX_COLUMNS, ([i.id, i.tag, i.message, _number(i.value), _site_time(i.raised_at),
+                                             _site_time(i.normalized_at), i.state, sms.get((i.id, "sent"), 0),
+                                             sms.get((i.id, "failed"), 0)] for i in incidents), text=(2, 3), times=(5, 6))
+
+
+MESSAGE_COLUMNS = (("ID", 8), ("Time", 20), ("Number", 18), ("Message", 60), ("Status", 10), ("Attempts", 10),
+                   ("Error", 40), ("Incident", 10), ("Source", 14))
+
+
+def messages_xlsx(messages: list[Message]) -> bytes:
+    return _xlsx("Messages", MESSAGE_COLUMNS, ([m.id, _site_time(m.sent_at or m.created_at), m.phone, m.body, m.status,
+                                               m.attempts, m.error or "", m.incident_id,
+                                               "old system" if m.legacy_id else "gateway"] for m in messages),
+                 text=(3, 4, 7), times=(2,))
+
+
+SUMMARY_COLUMNS = (("Tag", 16), ("Alarm message", 44), ("Description", 30), ("Type", 8), ("Groups", 24),
+                   ("Recipients", 11), ("Incidents", 10), ("SMS sent", 10), ("Last alarm", 20), ("Status", 16))
+
+
+def summary_xlsx(rows: list[dict]) -> bytes:
+    """Alarm groups → Summary: one row per rule, as the tab shows it."""
+    return _xlsx("Alarm summary", SUMMARY_COLUMNS, ([r["rule"].tag, r["rule"].message or "Any message of this tag", r["rule"].description,
+                                                    r["type"], ", ".join(g.name for g in r["rule"].groups), r["recipients"],
+                                                    r["incidents"], r["sent"], _site_time(r["last"]), r["status"]] for r in rows),
+                 text=(1, 2, 3, 5), times=(9,))
+
+
+def inbox_xlsx(messages: list[dict]) -> bytes:
+    """Received SMS as the router lists them; its dates are kept as the router's text."""
+    return _xlsx("Inbox", (("Router time", 20), ("From", 18), ("Message", 60), ("Status", 10)),
+                 ([m.get("date", ""), m.get("sender", ""), m.get("message", ""), m.get("status", "")] for m in messages),
+                 text=(1, 2, 3, 4))
 
 
 # shortcut: built-in Helvetica has no glyphs beyond Western European text; embed a TTF if alarm texts ever need them

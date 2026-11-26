@@ -25,9 +25,9 @@ try {
     Write-Host "Task state: $((Get-ScheduledTask 'SMS Gateway').State)"
     if ((Get-NetFirewallRule -DisplayName "SMS Gateway").Enabled -ne "True") { throw "Firewall rule missing" }
 
-    Invoke-WebRequest "$base/login" -Method Post -Body @{username = "admin"; password = "admin123"} `
+    Invoke-WebRequest "$base/login" -Method Post -Body @{username = "superadmin"; password = "superadmin123"} `
         -SessionVariable web -UseBasicParsing | Out-Null
-    foreach ($p in "/", "/incidents", "/messages", "/alarm-groups", "/rules", "/people", "/settings", "/settings/browse") {
+    foreach ($p in "/", "/incidents", "/messages", "/alarm-groups", "/alarm-groups/summary", "/people", "/settings", "/settings/browse") {
         $code = (Invoke-WebRequest "$base$p" -WebSession $web -UseBasicParsing).StatusCode
         Write-Host "$code $p"
     }

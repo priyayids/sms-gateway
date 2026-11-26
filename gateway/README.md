@@ -27,10 +27,10 @@ Not needed on the server: Python, uv, Docker, IIS, a database server or internet
 
 ### Step 1: Get the exe
 
-Everything for the server is `sms-gateway.exe` plus a short guide, `INSTALL.txt`. Each version has its own folder in [`deploy`](../deploy): the current one is [`deploy/2026-11-09`](../deploy/2026-11-09) (DJP design); [`deploy/2026-11-05-generic-design`](../deploy/2026-11-05-generic-design) is the previous version, kept only to roll back.
+Everything for the server is `sms-gateway.exe` plus a short guide, `INSTALL.txt`. Each version has its own folder in [`deploy`](../deploy): the current one is [`deploy/2026-11-26`](../deploy/2026-11-26); [`deploy/2026-11-09`](../deploy/2026-11-09) (DJP design) is the previous version, kept to roll back.
 
 The exe (about 32 MB) isn't stored in git, so get it one of these ways:
-- **GitHub release:** download `sms-gateway.exe` from the [v2026-11-09 release](https://github.com/priyayids/sms-gateway/releases/tag/v2026-11-09).
+- **GitHub release:** download `sms-gateway.exe` from the [v2026-11-26 release](https://github.com/priyayids/sms-gateway/releases/tag/v2026-11-26).
 - **GitHub:** on the repository's Actions page, run **Build Windows deploy folder** and download `sms-gateway-deploy`. This needs no Windows PC.
 - **A Windows PC with internet and uv:** run `gateway\packaging\build.bat`.
 - **Linux with Docker:** run `gateway/packaging/wine/build-exe.sh <commit> deploy/<date>` from the repository root. It builds under Wine, so test the exe on real Windows.
@@ -243,7 +243,8 @@ Health: `GET /api/modems/status` once a minute.
 | Why didn't someone get an SMS? | Messages page: status, attempts, router error. Failed messages can be retried |
 | Received SMS | **Messages → Inbox**: live from the router's SIM. Delete one message or all of them, after a confirmation; it can't be undone |
 | SIM credit | **Settings → SIM credit → Check credit**, or put the SIM in a phone and dial `*888#` (Telkomsel) |
-| Reports | **Incidents**: filter by status and date, then *Export Excel*. Each incident has a *PDF report* |
+| Reports | **Incidents** and **Messages** (every tab, Inbox too): filter, then *Export Excel*. Each incident has a *PDF report* |
+| Old SMS log (2012 gateway) | **Settings → Import old SMS log**: upload the `sentitems.sql` export (unpack a `.rar` first). The SMS appear in **Messages** marked *old system*; filter a month to see its total |
 | Logs | `logs\gateway.log` next to the exe |
 
 ## Test

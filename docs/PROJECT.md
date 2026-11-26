@@ -319,7 +319,7 @@ erDiagram
 
 **group_members**: contact ↔ group (many-to-many). PK `(group_id, contact_id)`. Both FKs `ON DELETE CASCADE`.
 
-**rules**: one per alarm (or per tag). Created by hand or by *Sync from MConex project*.
+**rules**: one per alarm (or per tag). Created by *Sync from MConex project*; groups are ticked in Alarm groups. Tag-wide rules (any message) made before 2026-11-26 still work but can no longer be created.
 
 | Column | Type | Null | Notes |
 |---|---|---|---|
@@ -352,7 +352,7 @@ A rule with **no groups is ignored** when matching (alarm stays unrouted, and it
 
 Unique `(tag, message, raised_at)`: the **dedup key**. Re-reading a line can't create a second incident.
 
-**messages**: outbox.
+**messages**: outbox. `legacy_id` (unique, nullable) marks SMS imported from the 2012 gateway.
 
 | Column | Type | Null | Notes |
 |---|---|---|---|
@@ -409,10 +409,13 @@ All pages need a signed-in session (cookie, `SameSite=Strict`, 12 h). Forms use 
 | GET | `/incidents/export?state=&from=&to=` | Download the matching incidents as Excel |
 | GET | `/incidents/{id}/report.pdf` | Download one incident as PDF |
 | GET | `/incidents/{id}` | Incident detail + SMS timeline (live) |
-| GET | `/messages?status=&from=&to=` | SMS log, filter by status and date: the sent time, or queued time if not sent (live) |
+| GET | `/messages?status=&from=&to=` | SMS log, filter by status and date: the sent time, or queued time if not sent (live). Sorted by that time, so imported old SMS sit at their own dates |
+| GET | `/messages/export?status=&from=&to=` | The same list as Excel, all pages |
 | GET | `/messages/inbox?from=&to=` | Messages received on the router's SIM, filter by router date. Read live from the router, not stored |
+| GET | `/messages/inbox/export?from=&to=` | The SIM inbox as Excel |
 | GET | `/alarm-groups?q=` | Alarm × group matrix, filter |
-| GET | `/rules` | Rules with recipients |
+| GET | `/alarm-groups/summary?show=&q=` | Alarm groups → Summary tab, read only: per alarm its type, groups, active recipients, incidents, SMS sent, last alarm and status. Filter: with recipients / no group / all |
+| GET | `/alarm-groups/summary/export?show=&q=` | The same summary as Excel, all pages |
 | GET | `/people` | Contacts and groups |
 | GET | `/settings` | All configuration, test SMS, SIM credit. Superadmin only, like every `/settings` path |
 | GET | `/account` | Change own password (every user) |
@@ -426,7 +429,6 @@ All pages need a signed-in session (cookie, `SameSite=Strict`, 12 h). Forms use 
 | `/rules/import` | **Sync from MConex project** |
 | `/rules/delete-gone` | Delete rules marked *not in project* |
 | `/alarm-groups` | Save the matrix: groups per alarm (only the rows that were shown) |
-| `/rules`, `/rules/{id}`, `/rules/{id}/delete` | Create / update / delete a rule |
 | `/contacts`, `/contacts/{id}/toggle`, `/contacts/{id}/delete` | Contacts |
 | `/groups`, `/groups/{id}/delete`, `/groups/{id}/members`, `/groups/{gid}/members/{cid}/delete` | Groups and members |
 | `/messages/{id}/retry` | Re-queue a failed SMS |
@@ -434,6 +436,7 @@ All pages need a signed-in session (cookie, `SameSite=Strict`, 12 h). Forms use 
 | `/settings` | Save configuration |
 | `/settings/test-sms` | Queue a plain test SMS |
 | `/settings/sim-credit` | Ask the operator for the SIM credit, using the fixed code `balance_ussd`. The reply is shown, not stored |
+| `/settings/import-legacy` | Upload the 2012 gateway's Gammu `sentitems` export (.sql). Each SMS becomes a message with `legacy_id` = Gammu ID: shown as *old system*, never retried, left out of Overview and `/healthz`. Re-importing adds nothing twice. Times are UTC when the dump sets `time_zone = "+00:00"` |
 | `/account/password` | Change own password |
 
 ### 5.3 Machine endpoints

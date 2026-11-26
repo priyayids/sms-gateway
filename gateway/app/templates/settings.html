@@ -72,6 +72,15 @@
       </form>
     </section>
 
+    <section class="card" id="import-legacy">
+      <div class="card-head"><h2>Import old SMS log{{ tip("The sent SMS of the 2012 gateway: an export of its Gammu sentitems table (.sql, unpack a .rar first). They appear in Messages marked old system. Importing the same file again adds nothing twice.") }}</h2></div>
+      <form method="post" action="/settings/import-legacy" enctype="multipart/form-data" class="card-body" style="display:grid;gap:16px"
+            onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = 'Importing…'">
+        <label class="field"><span>sentitems .sql file</span><input type="file" name="file" accept=".sql,text/plain" required></label>
+        <button class="btn btn-secondary">Import</button>
+      </form>
+    </section>
+
     <section class="card" id="sim-credit">
       <div class="card-head"><h2>SIM credit{{ tip("Asks the operator with " ~ settings.balance_ussd ~ " through the router. The reply can take up to a minute.") }}</h2></div>
       <form method="post" action="/settings/sim-credit" class="card-body" style="display:grid;gap:16px"

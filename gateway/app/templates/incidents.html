@@ -12,8 +12,7 @@
   {% endfor %}
 </nav>
 {% if state == 'unrouted' %}
-<div class="alert warn">These alarms match no rule, so nobody was texted. Use <b>Create rule</b> to choose who gets them.</div>
+<div class="alert warn">These alarms match no rule, so nobody was texted. Use <b>Assign group</b> to choose who gets them.</div>
 {% endif %}
 <section class="card">{% include "_incidents_table.html" %}</section>
-{% if total > limit %}<p class="faint" style="margin-top:10px">Showing the newest {{ limit }} of {{ total }}. Export Excel includes them all.</p>{% endif %}
 {% endblock %}

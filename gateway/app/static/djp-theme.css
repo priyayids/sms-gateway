@@ -44,7 +44,6 @@ a.back .fi { font-size: 12px; margin-right: 2px; }
 .sidebar nav a[href="/incidents"]::before { content: "\f071"; }
 .sidebar nav a[href="/messages"]::before { content: "\f4ad"; }
 .sidebar nav a[href="/alarm-groups"]::before { content: "\f00a"; }
-.sidebar nav a[href="/rules"]::before { content: "\f0e8"; }
 .sidebar nav a[href="/people"]::before { content: "\f0c0"; }
 .sidebar nav a[href="/settings"]::before { content: "\f013"; }
 .sidebar nav a:hover { color: #fff; background: rgba(255, 255, 255, .07); }
@@ -71,8 +70,22 @@ a.back .fi { font-size: 12px; margin-right: 2px; }
 .dot { border-radius: 50%; }
 
 /* tables */
-th { background: #f7f8fd; color: var(--ink-2); }
-tbody tr:hover td, details.item > summary:hover { background: #f7f8fd; }
+th { background: #f7f8fd; color: var(--navy); font-weight: 600; border-bottom: 1px solid var(--rule-strong); }
+td { padding-top: 11px; padding-bottom: 11px; }
+tbody tr:nth-child(even) td { background: #fbfcfe; }
+tbody tr:hover td, details.item > summary:hover { background: var(--tint); }
+th.no, td.no { width: 1%; padding-right: 4px; text-align: right; white-space: nowrap; }
+td.no { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+/* pager: count on the left, pages on the right, closing the card */
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 20px; border-top: 1px solid var(--rule); background: var(--surface); font-size: 13px; }
+.pager-count { color: var(--ink-3); }
+.pager-pages { display: flex; gap: 4px; }
+.pager-pages > * { min-width: 32px; height: 32px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--rule); border-radius: var(--radius-sm); color: var(--ink-2); text-decoration: none; }
+.pager-pages a:hover { border-color: var(--navy); color: var(--navy); }
+.pager-pages .cur { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 600; }
+.pager-pages .gap { border-color: transparent; }
+.pager-pages .off { color: var(--rule-strong); }
 .table-wrap { border-radius: 0 0 var(--radius) var(--radius); }
 .matrix input[type=checkbox], .check input { accent-color: var(--navy); }
 .savebar { border-radius: 0 0 var(--radius) var(--radius); }

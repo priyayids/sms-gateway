@@ -1,24 +1,27 @@
 {% from "_icons.html" import icon %}
+{% from "_pager.html" import pager as pager_nav with context %}
 {% if messages %}
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Time</th><th>Number</th><th>Message</th><th>Status</th><th class="num"></th></tr></thead>
+  <thead><tr><th class="no">No.</th><th>Time</th><th>Number</th><th>Message</th><th>Status</th><th class="num"></th></tr></thead>
   <tbody>
   {% for m in messages %}
   <tr>
-    <td style="white-space:nowrap" title="{{ (m.sent_at or m.created_at)|local }}">{{ (m.sent_at or m.created_at)|local('%d %b, %H:%M') }}
+    <td class="no">{{ (pager.start if pager else 0) + loop.index }}</td>
+    <td style="white-space:nowrap" title="{{ (m.sent_at or m.created_at)|local }}">{{ (m.sent_at or m.created_at)|local('%d %b %Y, %H:%M') }}
       <div class="faint">{{ (m.sent_at or m.created_at)|ago }}</div></td>
     <td style="white-space:nowrap">{{ m.phone }}{% if m.incident_id %}<div class="faint"><a href="/incidents/{{ m.incident_id }}">incident #{{ m.incident_id }}</a></div>{% endif %}</td>
     <td><pre class="sms">{{ m.body }}</pre>{% if m.error %}<div class="err-text">{{ m.error }}</div>{% endif %}</td>
-    <td><span class="badge {{ m.status }}">{{ m.status }}</span>{% if m.attempts %}<div class="faint">{{ m.attempts }} attempt{{ 's' if m.attempts != 1 }}</div>{% endif %}
+    <td><span class="badge {{ m.status }}">{{ m.status }}</span>{% if m.legacy_id %} <span class="badge unrouted" title="Imported from the 2012 gateway">old system</span>{% endif %}{% if m.attempts %}<div class="faint">{{ m.attempts }} attempt{{ 's' if m.attempts != 1 }}</div>{% endif %}
       {% if m.status == 'queued' and m.attempts %}<div class="faint">next {{ m.next_attempt_at|local('%H:%M:%S') }}</div>{% endif %}</td>
-    <td class="actions">{% if m.status == 'failed' %}<form class="inline" method="post" action="/messages/{{ m.id }}/retry">
+    <td class="actions">{% if m.status == 'failed' and not m.legacy_id %}<form class="inline" method="post" action="/messages/{{ m.id }}/retry">
       <button class="btn btn-secondary btn-sm">{{ icon('retry') }} Retry</button></form>{% endif %}</td>
   </tr>
   {% endfor %}
   </tbody>
 </table>
 </div>
+{{ pager_nav(pager) }}
 {% else %}
 <div class="empty">{{ icon('message') }}<b>No messages</b>SMS sent by the gateway appear here.</div>
 {% endif %}

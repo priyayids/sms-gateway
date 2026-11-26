@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_pager.html" import pager as pager_nav with context %}
+{% set title = "Alarm groups" %}
+{% block title %}Summary · Alarm groups{% endblock %}
+{% block subtitle %}<p>Who gets an SMS for each MConex alarm, and how often it fired. Read only: change it in Assign groups.</p>{% endblock %}
+{% block actions %}<a class="btn btn-secondary" href="/alarm-groups/summary/export?{{ {'show': show, 'q': q}|urlencode }}">{{ icon('download') }} Export Excel</a>{% endblock %}
+{% block content %}
+{% include "_alarm_tabs.html" %}
+<section class="card">
+  <div class="card-head">
+    <form method="get" class="toolbar" role="search">
+      <label class="sr-only" for="show">Show</label>
+      <select id="show" name="show" onchange="this.form.submit()" style="width:auto">
+        {% for key, label in [('routed', 'With recipients'), ('none', 'No group'), ('all', 'All alarms')] %}
+        <option value="{{ key }}" {% if key == show %}selected{% endif %}>{{ label }} ({{ tabs[key] }})</option>{% endfor %}
+      </select>
+      <label class="sr-only" for="q">Search alarms</label>
+      <input id="q" type="search" name="q" value="{{ q }}" placeholder="Search by tag, message or description">
+      <button class="btn btn-secondary btn-sm">{{ icon('search') }} Search</button>
+      {% if q %}<a class="btn btn-ghost btn-sm" href="/alarm-groups/summary?show={{ show }}">Clear</a>{% endif %}
+    </form>
+  </div>
+  {% if rows %}
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th class="no">No.</th><th>Tag</th><th>Alarm</th><th>Type</th><th>Groups</th>
+      <th class="num">Recipients</th><th class="num">Incidents</th><th class="num">SMS sent</th><th>Last alarm</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for row in rows %}{% set r = row.rule %}
+    <tr>
+      <td class="no">{{ pager.start + loop.index }}</td>
+      <td><span class="tag">{{ r.tag }}</span></td>
+      <td><div class="row-title">{{ r.message or 'Any message of this tag' }}</div>{% if r.description %}<div class="faint">{{ r.description }}</div>{% endif %}</td>
+      <td>{{ row.type }}</td>
+      <td>{% for g in r.groups %}<span class="chip" style="padding-right:8px">{{ g.name }}</span>{% else %}<span class="faint">none</span>{% endfor %}</td>
+      <td class="num">{{ row.recipients }}</td>
+      <td class="num">{{ row.incidents }}</td>
+      <td class="num">{{ row.sent }}</td>
+      <td style="white-space:nowrap">{% if row.last %}<span title="{{ row.last|local }}">{{ row.last|local('%d %b %Y, %H:%M') }}</span><div class="faint">{{ row.last|ago }}</div>{% else %}<span class="faint">never</span>{% endif %}</td>
+      <td><span class="badge {{ {'active': 'closed', 'no active contact': 'open'}.get(row.status, 'unrouted') }}">{{ row.status }}</span></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {{ pager_nav(pager) }}
+  {% else %}
+  <div class="empty">{{ icon('route') }}<b>{{ 'No rules match “' ~ q ~ '”' if q else 'Nothing here' }}</b>
+    {% if not q %}Tick groups for an alarm in <a href="/alarm-groups">Alarm groups</a> and it shows up here.{% endif %}</div>
+  {% endif %}
+</section>
+{% endblock %}

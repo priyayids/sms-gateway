@@ -1,11 +1,13 @@
 {% from "_icons.html" import icon %}
+{% from "_pager.html" import pager as pager_nav with context %}
 {% if incidents %}
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Alarm</th><th>Raised</th><th>Status</th><th>Notified</th><th class="num">Actions</th></tr></thead>
+  <thead><tr><th class="no">No.</th><th>Alarm</th><th>Raised</th><th>Status</th><th>Notified</th><th class="num">Actions</th></tr></thead>
   <tbody>
   {% for i in incidents %}
   <tr>
+    <td class="no">{{ (pager.start if pager else 0) + loop.index }}</td>
     <td><a class="row-title" href="/incidents/{{ i.id }}">{{ i.message }}</a>
       <div class="faint"><span class="tag">{{ i.tag }}</span> · #{{ i.id }}{% if i.value %} · value {{ i.value }}{% endif %}</div></td>
     <td title="{{ i.raised_at|local }}">{{ i.raised_at|ago }}<div class="faint">{{ i.raised_at|local('%d %b, %H:%M') }}</div></td>
@@ -14,7 +16,7 @@
       {% else %}{{ 1 + i.repeats_sent }}× sent{% endif %}</td>
     <td class="actions">
       {% if i.state == 'unrouted' %}
-      <a class="btn btn-secondary btn-sm" href="/rules?tag={{ i.tag|urlencode }}&message={{ i.message|urlencode }}#new">{{ icon('plus') }} Create rule</a>
+      <a class="btn btn-secondary btn-sm" href="/alarm-groups?q={{ i.message|urlencode }}">{{ icon('grid') }} Assign group</a>
       {% else %}
       <a class="btn btn-ghost btn-sm" href="/incidents/{{ i.id }}">Details</a>
       {% endif %}
@@ -24,6 +26,7 @@
   </tbody>
 </table>
 </div>
+{{ pager_nav(pager) }}
 {% else %}
 <div class="empty">{{ icon('check-circle') }}<b>All clear</b>No alarms here.</div>
 {% endif %}

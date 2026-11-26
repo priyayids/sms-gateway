@@ -3,6 +3,7 @@ from io import BytesIO
 
 import json
 import os
+import re
 
 import httpx
 import pytest
@@ -39,7 +40,7 @@ def test_pages_need_login(client):
 
 def test_admin_flow(client, s):
     login(client)
-    for path in ("/", "/incidents", "/rules", "/alarm-groups", "/people", "/messages", "/settings"):
+    for path in ("/", "/incidents", "/alarm-groups/summary", "/alarm-groups", "/people", "/messages", "/settings"):
         assert client.get(path).status_code == 200, path
     client.post("/groups", data={"name": "Ops"})
     client.post("/contacts", data={"name": "Ana", "phone": "0811-1111-1111"})
@@ -47,9 +48,11 @@ def test_admin_flow(client, s):
     assert "already exists" in client.post("/contacts", data={"name": "Dup", "phone": "+6281111111111"}).text
     assert "invalid phone" in client.post("/contacts", data={"name": "Bad", "phone": "abc"}).text
     client.post("/groups/1/members", data={"contact_id": 1})
-    client.post("/rules", data={"tag": "rT2", "group_ids": [1]})
-    page = client.get("/rules").text
-    assert "rT2" in page and 'selected>Ops' in page
+    from app.models import Group, Rule
+    s.add(Rule(tag="rT2", groups=[s.get(Group, 1)]))
+    s.commit()
+    page = client.get("/alarm-groups/summary").text
+    assert "rT2" in page and ">Ops<" in page and "Any message of this tag" in page
     client.post("/settings/test-sms", data={"phone": "08111111111", "text": "hi"})
     assert s.query(Message).filter_by(status="queued").count() == 1
     from app.settings import settings
@@ -67,7 +70,7 @@ def test_replies_and_web_ack_are_gone(client, s):
     assert client.post("/incidents/1/ack").status_code == 404
     for path in ("/", "/incidents", "/incidents/1"):
         assert "Acknowledge" not in client.get(path).text, path
-    assert "Escalat" not in client.get("/alarm-groups").text and "Escalat" not in client.get("/rules").text
+    assert "Escalat" not in client.get("/alarm-groups").text and "Escalat" not in client.get("/alarm-groups/summary").text
 
 
 def test_healthz_reports_not_ok_without_watcher(client):
@@ -130,7 +133,7 @@ def test_import_project_alarms_and_assign_groups(client, s, tmp_path, monkeypatc
     assert "0 new, 0 updated, 3 existing kept" in client.post("/rules/import").text
     rules = {r.message: r for r in s.scalars(select(Rule)).all()}
     assert rules["T2 Lo Alarm DC lama"].tag == "rT2" and rules["T2 Lo Alarm DC lama"].description == "Temp Sensor Server Room 2"
-    assert "3 alarms have no group" in client.get("/rules").text
+    assert "No group (3)" in client.get("/alarm-groups/summary").text
     lo, pac = rules["T2 Lo Alarm DC lama"].id, rules["PAC 2.1.2 compressors are OFF DC lama"].id
     ops = s.scalar(select(Group)).id
     # filtered view: only the PAC row was shown, so the T2 rows must stay untouched
@@ -140,6 +143,32 @@ def test_import_project_alarms_and_assign_groups(client, s, tmp_path, monkeypatc
     s.expire_all()
     assert [g.name for g in s.get(Rule, lo).groups] == ["Ops"] and s.get(Rule, pac).groups == []
     assert "PAC 2.1.2" in client.get("/alarm-groups?q=pac").text and "T2 Lo" not in client.get("/alarm-groups?q=pac").text
+
+
+def test_rules_is_a_read_only_summary(client, s):
+    from app.models import Contact, Group, Rule
+    login(client)
+    ops = Group(name="Ops", members=[Contact(name="Ana", phone="+6281111111111"), Contact(name="Off", phone="+6282222222222", active=False)])
+    hi = Rule(tag="rT2", message="T2 Hi", description="Server room", alarm_type=2, groups=[ops])
+    s.add_all([hi, Rule(tag="rT3", message="T3 Lo", alarm_type=4), Rule(tag="rT4", message="old", in_project=False, groups=[ops])])
+    s.flush()
+    inc = Incident(rule_id=hi.id, tag="rT2", message="T2 Hi", raised_at=datetime(2026, 11, 26, 8, tzinfo=timezone.utc), state="closed")
+    s.add(inc)
+    s.flush()
+    s.add_all([Message(incident_id=inc.id, phone="+6281111111111", body="x", status="sent"),
+               Message(incident_id=inc.id, phone="+6281111111111", body="x", status="failed")])
+    s.commit()
+    page = client.get("/alarm-groups/summary").text
+    row = page[page.index("T2 Hi"):].split("</tr>")[0]
+    assert "Server room" in row and ">Hi<" in row and "26 Nov 2026, 15:00" in row and "badge closed" in row
+    assert [x.strip() for x in re.findall(r'<td class="num">([^<]*)</td>', row)] == ["1", "1", "1"]  # 1 active recipient, 1 incident, 1 SMS sent
+    assert "T3 Lo" not in page and "not in project" in page  # default tab: alarms that have a group
+    assert "T3 Lo" in client.get("/alarm-groups/summary?show=none").text and "T2 Hi" not in client.get("/alarm-groups/summary?show=none").text
+    assert "T3 Lo" not in client.get("/alarm-groups/summary?show=all&q=rT2").text
+    assert 'method="post"' not in page.split("<main", 1)[1]  # nothing to save or edit here
+    assert client.post("/rules", data={"tag": "x"}).status_code in (404, 405)
+    assert 'href="/rules"' not in page and 'aria-current="page">Summary' in page and 'aria-current="page">Alarm groups' in page
+    assert client.post(f"/rules/{hi.id}/delete").status_code in (404, 405)
 
 
 def test_settings_saved_to_config_file(client, monkeypatch):
@@ -192,7 +221,7 @@ def test_settings_are_for_the_superadmin_only(s):
     with TestClient(app) as c:
         c.post("/login", data={"username": "op", "password": "password123"})
         for method, path in (("get", "/settings"), ("post", "/settings"), ("get", "/settings/browse"),
-                             ("post", "/settings/sim-credit"), ("post", "/settings/test-sms")):
+                             ("post", "/settings/sim-credit"), ("post", "/settings/test-sms"), ("post", "/settings/import-legacy")):
             r = getattr(c, method)(path, follow_redirects=False)
             assert r.status_code == 303 and "superadmin" in r.headers["location"], path
         assert "superadmin only" in c.get("/settings").text
@@ -385,7 +414,7 @@ def test_excel_is_not_limited_to_the_page(client, s):
     s.add_all([Incident(tag="t", message="m", raised_at=t0 + timedelta(seconds=i), state="closed") for i in range(305)])
     s.commit()
     login(client)
-    assert "newest 300 of 305" in client.get("/incidents").text
+    assert "1–25 of 305" in client.get("/incidents").text
     assert len(_xlsx_rows(client)) == 306
 
 
@@ -479,11 +508,22 @@ def test_messages_date_filter_uses_shown_time_and_local_days(client, s):
     assert client.get("/messages?from=&to=").status_code == 200  # the form sends empty fields
 
 
-def test_messages_page_says_when_it_is_cut_off(client, s):
-    s.add_all([Message(phone="+1", body="x", status="sent") for _ in range(305)])
+def test_tables_are_numbered_and_paged(client, s):
+    import re
+    s.add_all([Message(phone="+1", body=f"sms {i}", status="sent") for i in range(1, 306)])
     s.commit()
     login(client)
-    assert "newest 300 of 305" in client.get("/messages").text
+    first = client.get("/messages").text
+    assert "1–25 of 305" in first and "sms 305" in first and "sms 280" not in first
+    assert re.findall(r'<td class="no">(\d+)</td>', first)[:2] == ["1", "2"]
+    assert 'aria-current="page">1<' in first and ">13</a>" in first and "…" in first  # first, nearby, …, last
+    third = client.get("/messages?page=3&status=sent").text
+    assert "51–75 of 305" in third and re.findall(r'<td class="no">(\d+)</td>', third)[0] == "51"
+    assert "status=sent" in third.split('aria-label="Next page"')[0].rsplit("href=", 1)[1]  # pager keeps the filter
+    assert "301–305 of 305" in client.get("/messages?page=999").text  # past the end: last page
+    assert "1–25 of 305" in client.get("/messages?page=abc").text
+    for path in ("/incidents", "/people", "/alarm-groups", "/"):
+        assert client.get(path).status_code == 200, path
 
 
 @respx.mock
@@ -734,3 +774,94 @@ def test_settings_page_has_credit_button(client):
     login(client)
     page = client.get("/settings").text
     assert 'action="/settings/sim-credit"' in page and "*888#" in page
+
+
+GAMMU_DUMP = r"""-- phpMyAdmin SQL Dump
+SET time_zone = "+00:00";
+CREATE TABLE IF NOT EXISTS `sentitems` (`ID` int(10) unsigned NOT NULL DEFAULT '0');
+INSERT INTO `sentitems` (`UpdatedInDB`, `InsertIntoDB`, `SendingDateTime`, `DeliveryDateTime`, `Text`, `DestinationNumber`, `TextDecoded`, `ID`, `Status`) VALUES
+('2015-10-24 01:00:05', '2015-10-24 01:00:00', '2015-10-24 01:00:05', NULL, '00', '081111111111', 'UPS 1 is FAULTY > Alarm\nTo Ack Reply "ACK 12"', 7, 'DeliveryOK'),
+('2015-10-24 02:00:00', '2015-10-24 02:00:00', '2015-10-24 02:00:00', NULL, '00', '+6282222222222', 'It''s down;
+next line (x)', 8, 'SendingError');
+INSERT INTO `sentitems` (`InsertIntoDB`, `SendingDateTime`, `DestinationNumber`, `TextDecoded`, `ID`, `Status`) VALUES
+('2016-02-01 00:00:00', '2016-02-01 00:00:52', '085333', 'DJP System Check Ok', 9, 'SendingOK');
+"""
+
+
+def test_old_system_sms_import(client, s):
+    from app.legacy_import import rows
+    assert [r["TextDecoded"] for r in rows(GAMMU_DUMP)][1] == "It's down;\nnext line (x)"  # a ; or ( inside an SMS doesn't end it
+    login(client)
+    s.add(Message(phone="+6281111111111", body="today's gateway SMS", status="sent", sent_at=datetime(2026, 11, 26, tzinfo=timezone.utc)))
+    s.commit()
+    up = lambda body: client.post("/settings/import-legacy", files={"file": ("sentitems.sql", body.encode(), "application/sql")})
+    assert "Imported 3 old SMS" in up(GAMMU_DUMP).text
+    assert "Imported 0 old SMS, 3 were already there" in up(GAMMU_DUMP).text  # the same file twice adds nothing
+    assert "Not imported" in up("hello").text and s.query(Message).count() == 4
+    old = {m.legacy_id: m for m in s.query(Message).filter(Message.legacy_id.isnot(None))}
+    assert old[7].status == "sent" and old[7].phone == "+6281111111111" and old[7].sent_at == datetime(2015, 10, 24, 1, 0, 5, tzinfo=timezone.utc)
+    assert old[8].status == "failed" and old[8].error == "Old system: SendingError" and old[8].sent_at is None
+    page = client.get("/messages").text
+    assert page.index("today&#39;s gateway SMS") < page.index("UPS 1 is FAULTY")  # newest first by time, not by id
+    assert "old system" in page and "24 Oct 2015, 08:00" in page  # stored in UTC, shown in WIB
+    failed = client.get("/messages?status=failed").text
+    assert "It&#39;s down" in failed and "Retry" not in failed
+    assert "can&#39;t be sent again" in client.post(f"/messages/{old[8].id}/retry").text and s.get(Message, old[8].id).status == "failed"
+    assert client.get("/healthz").json()["failed"] == 0  # old failures don't count as today's problems
+    october = client.get("/messages?from=2015-10-01&to=2015-10-31").text
+    assert "1–2 of 2" in october and "System Check" not in october  # a month's total, from the filter
+    assert "UPS 1" not in client.get("/").text  # Overview's recent SMS are the gateway's own
+
+
+def test_messages_export_follows_the_tab_and_dates(client, s):
+    login(client)
+    s.add_all([Message(phone="+1", body="=cmd|' /C calc'!A0", status="sent", sent_at=datetime(2026, 11, 2, tzinfo=timezone.utc)),
+               Message(phone="+2", body="later", status="failed", created_at=datetime(2026, 11, 20, tzinfo=timezone.utc)),
+               Message(phone="+3", body="old", status="sent", legacy_id=5, sent_at=datetime(2015, 10, 1, tzinfo=timezone.utc))])
+    s.commit()
+    page = client.get("/messages?status=sent").text
+    assert "/messages/export?status=sent" in page and "Export Excel" in page
+    def sheet(q):
+        r = client.get("/messages/export" + q)
+        assert r.status_code == 200 and "messages-" in r.headers["content-disposition"]
+        return [[c.value for c in row] for row in load_workbook(BytesIO(r.content)).active.iter_rows()]
+    rows = sheet("")
+    assert rows[0][:5] == ["ID", "Time", "Number", "Message", "Status"] and len(rows) == 4
+    assert [r[4] for r in sheet("?status=failed")[1:]] == ["failed"]
+    assert [r[3] for r in sheet("?from=2026-11-01&to=2026-11-10")[1:]] == ["=cmd|' /C calc'!A0"]  # kept as text, not a formula
+    assert {r[8] for r in rows[1:]} == {"gateway", "old system"}
+    wb = load_workbook(BytesIO(client.get("/messages/export").content)).active
+    assert all(wb.cell(i, 4).data_type == "s" for i in range(2, 5))
+
+
+@respx.mock
+def test_inbox_export(client):
+    _mock_inbox([_sms("0", "Tue Nov  3 23:00:00 2026", "=1+1"), _sms("1", "Wed Nov  4 01:49:04 2026", "newer one")])
+    login(client)
+    assert "/messages/inbox/export" in client.get("/messages/inbox").text
+    r = client.get("/messages/inbox/export?from=2026-11-04&to=2026-11-04")
+    rows = [[c.value for c in row] for row in load_workbook(BytesIO(r.content)).active.iter_rows()]
+    assert rows == [["Router time", "From", "Message", "Status"], ["Wed Nov  4 01:49:04 2026", "+628111", "newer one", "read"]]
+    rows = [[c.value for c in row] for row in load_workbook(BytesIO(client.get("/messages/inbox/export").content)).active.iter_rows()]
+    assert "=1+1" in [r[2] for r in rows]
+
+
+def test_alarm_summary_export(client, s):
+    from app.models import Contact, Group, Rule
+    login(client)
+    ops = Group(name="Ops", members=[Contact(name="Ana", phone="+6281111111111")])
+    hi = Rule(tag="rT2", message="=T2 Hi", description="Server room", alarm_type=2, groups=[ops])
+    s.add_all([hi, Rule(tag="rT3", message="T3 Lo", alarm_type=4)])
+    s.flush()
+    s.add(Incident(rule_id=hi.id, tag="rT2", message="=T2 Hi", raised_at=datetime(2026, 11, 26, 8, tzinfo=timezone.utc), state="open"))
+    s.commit()
+    assert "/alarm-groups/summary/export?show=none" in client.get("/alarm-groups/summary?show=none").text
+    def sheet(q):
+        r = client.get("/alarm-groups/summary/export" + q)
+        assert r.status_code == 200 and "alarm-summary-" in r.headers["content-disposition"]
+        return [[c.value for c in row] for row in load_workbook(BytesIO(r.content)).active.iter_rows()]
+    rows = sheet("")
+    assert rows[0] == ["Tag", "Alarm message", "Description", "Type", "Groups", "Recipients", "Incidents", "SMS sent", "Last alarm", "Status"]
+    assert rows[1] == ["rT2", "=T2 Hi", "Server room", "Hi", "Ops", 1, 1, 0, datetime(2026, 11, 26, 15, 0), "active"]  # WIB, text not a formula
+    assert [r[0] for r in sheet("?show=all")[1:]] == ["rT2", "rT3"] and sheet("?show=none")[1][9] == "no group"
+    assert sheet("?show=all&q=rT3")[1:] == [["rT3", "T3 Lo", None, "Lo", None, 0, 0, 0, None, "no group"]]  # empty cells

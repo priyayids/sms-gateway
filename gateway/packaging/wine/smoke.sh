@@ -5,13 +5,14 @@ echo '{"alarm_dir":"Z:\\tmp\\run\\alarm","rut_url":"https://127.0.0.1:9","rut_us
 # Started by Windows with no terminal, like the Scheduled Task. Wine fails if started directly with redirected streams.
 wine cmd /c start /b sms-gateway.exe --service > out.log 2>&1 &
 for i in $(seq 1 90); do curl -s -m2 -o /dev/null localhost:8001/login && break; sleep 2; done
-J=$H/cj; curl -s -o /dev/null -w 'login %{http_code}\n' -c $J -d 'username=admin&password=admin123' localhost:8001/login
-for p in / /incidents /messages /messages/inbox /alarm-groups /rules /people /settings /settings/browse?path=Z:%5Ctmp; do curl -s -o /dev/null -b $J -w "%{http_code} $p\n" "localhost:8001$p"; done
+J=$H/cj; curl -s -o /dev/null -w 'login %{http_code}\n' -c $J -d 'username=superadmin&password=superadmin123' localhost:8001/login
+for p in / /incidents /messages /messages/inbox /alarm-groups /alarm-groups/summary /people /settings /settings/browse?path=Z:%5Ctmp; do curl -s -o /dev/null -b $J -w "%{http_code} $p\n" "localhost:8001$p"; done
 D=$(TZ=Asia/Jakarta date +%d/%m/%Y); T=$(TZ=Asia/Jakarta date +%H:%M:%S.000); F=alarm/al$(TZ=Asia/Jakarta date +%y%m%d).alh
 python3 -c "open('$F','wb').write('\ufeffAlarm Summary\r\n\r\n'.encode('utf-16-le'))"; sleep 4
 python3 -c "open('$F','ab').write('005|$D|$T|rSMOKE|Smoke test alarm|1|1|28.000000|1|0|a|2|1|          |            |          |            |x| |x| |0.000000|-420|0|1:0:0:2| ||\r\n'.encode('utf-16-le'))"; sleep 6
 curl -s -b $J localhost:8001/incidents | grep -c 'Smoke test alarm'
 curl -s -b $J -o x.xlsx -w 'xlsx %{http_code} %{size_download}\n' localhost:8001/incidents/export
+for p in /messages/export /alarm-groups/summary/export; do curl -s -b $J -o y.xlsx -w "xlsx %{http_code} %{size_download} $p\n" localhost:8001$p; done
 curl -s -b $J -o r.pdf -w 'pdf %{http_code} %{size_download}\n' localhost:8001/incidents/1/report.pdf
 curl -s -m5 localhost:8001/healthz | cut -c1-200; echo
 ls -la $H | cut -c20-; grep -ciE 'traceback|database is locked' logs/gateway.log; tail -4 logs/gateway.log | cut -c1-130

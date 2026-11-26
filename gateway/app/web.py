@@ -7,14 +7,14 @@ from urllib.parse import quote, urlencode
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
-from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app import engine, reports
+from app import engine, legacy_import, reports
 from app import settings as cfg
 from app.mconex_project import read_alarm_defs, tag_file
 from app.db import SessionLocal
@@ -141,7 +141,7 @@ def health_data(s: Session) -> dict:
         "router": health.get("router"),
         "errors": {k: v for k, v in health.items() if k.endswith("_error") and v},
         "queued": s.scalar(select(func.count()).where(Message.status == "queued")),
-        "failed": s.scalar(select(func.count()).where(Message.status == "failed")),
+        "failed": s.scalar(select(func.count()).where(Message.status == "failed", Message.legacy_id.is_(None))),
     }
     router = data["router"]  # None until the first check; a failed check shows up in errors
     data["ok"] = (bool(data["alarm_dir_ok"]) and lag is not None and lag < 60 and not data["errors"]
@@ -170,14 +170,40 @@ def changes(u: str = Depends(user), s: Session = Depends(db)):
 @router.get("/")
 def dashboard(request: Request, u: str = Depends(user), s: Session = Depends(db)):
     open_ = s.scalars(select(Incident).where(Incident.state == "open").order_by(Incident.id.desc())).all()
-    recent = s.scalars(select(Message).order_by(Message.id.desc()).limit(8)).all()
+    recent = s.scalars(select(Message).where(Message.legacy_id.is_(None)).order_by(Message.id.desc()).limit(8)).all()
     day_start = utcnow().astimezone(settings.tz).replace(hour=0, minute=0, second=0, microsecond=0)
     sent_today = s.scalar(select(func.count()).where(Message.status == "sent", Message.sent_at >= day_start))
     return page(request, "dashboard.html", user=u, incidents=open_, messages=recent, states=counts(s, Incident.state),
                 sent_today=sent_today, health=health_data(s))
 
 
-ROWS_ON_PAGE = 300
+PAGE_SIZE = 25
+
+
+def paginate(s: Session, query, request: Request, size: int = PAGE_SIZE):
+    """One page of a query's rows (?page=N), plus what the pager and the No. column need."""
+    total = s.scalar(select(func.count()).select_from(query.order_by(None).subquery()))
+    pages = max(1, -(-total // size))
+    try:
+        n = min(max(int(request.query_params.get("page", 1)), 1), pages)
+    except ValueError:
+        n = 1
+    links, prev = [], 0
+    for i in range(1, pages + 1):
+        if i in (1, pages) or abs(i - n) <= 2:  # first, last, and two either side of the current page
+            if i - prev > 1:
+                links.append(None)  # shown as "…"
+            links.append(i)
+            prev = i
+    rows = s.scalars(query.limit(size).offset((n - 1) * size)).all()
+    return rows, SimpleNamespace(page=n, pages=pages, total=total, start=(n - 1) * size, size=size, links=links)
+
+
+def _page_url(request: Request, n: int) -> str:
+    return str(request.url.remove_query_params(["msg", "err"]).include_query_params(page=n))
+
+
+templates.env.globals.update(page_url=_page_url)
 
 
 def _day(text: str, days: int = 0) -> datetime | None:
@@ -199,13 +225,12 @@ def _between(col, date_from: str, date_to: str) -> list:
 def incidents(request: Request, state: str = "", date_from: str = Query("", alias="from"), date_to: str = Query("", alias="to"),
               u: str = Depends(user), s: Session = Depends(db)):
     dates = _between(Incident.raised_at, date_from, date_to)
-    q = select(Incident).where(*dates).order_by(Incident.id.desc()).limit(ROWS_ON_PAGE)
+    q = select(Incident).where(*dates).order_by(Incident.id.desc())
     if state:
         q = q.where(Incident.state == state)
-    states = counts(s, Incident.state, *dates)
-    return page(request, "incidents.html", user=u, incidents=s.scalars(q).all(), state=state, states=states,
-                date_from=date_from, date_to=date_to, limit=ROWS_ON_PAGE,
-                total=states.get(state, 0) if state else sum(states.values()))
+    rows, pager = paginate(s, q, request)
+    return page(request, "incidents.html", user=u, incidents=rows, pager=pager, state=state,
+                states=counts(s, Incident.state, *dates), date_from=date_from, date_to=date_to)
 
 
 @router.get("/incidents/export")  # before /incidents/{iid}
@@ -216,10 +241,7 @@ def export_incidents(state: str = "", date_from: str = Query("", alias="from"), 
         q = q.where(Incident.state == state)
     sms = {(i, st): n for i, st, n in s.execute(
         select(Message.incident_id, Message.status, func.count()).group_by(Message.incident_id, Message.status))}
-    name = f"incidents-{utcnow().astimezone(settings.tz):%Y%m%d}.xlsx"
-    return Response(reports.incidents_xlsx(s.scalars(q).all(), sms),
-                    media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                    headers={"Content-Disposition": f'attachment; filename="{name}"'})
+    return _xlsx_response(reports.incidents_xlsx(s.scalars(q).all(), sms), "incidents")
 
 
 @router.get("/incidents/{iid}")
@@ -241,12 +263,61 @@ def incident_report(iid: int, u: str = Depends(user), s: Session = Depends(db)):
                     headers={"Content-Disposition": f'attachment; filename="incident-{iid}.pdf"'})
 
 
-@router.get("/rules")
-def rules(request: Request, tag: str = "", message: str = "", u: str = Depends(user), s: Session = Depends(db)):
-    all_rules = s.scalars(select(Rule).order_by(Rule.tag, Rule.message)).all()
-    return page(request, "rules.html", user=u, rules=[r for r in all_rules if r.groups],
-                unassigned=sum(1 for r in all_rules if not r.groups),
-                groups=s.scalars(select(Group).order_by(Group.name)).all(), new_tag=tag, new_message=message)
+ALARM_TYPES = {1: "HiHi", 2: "Hi", 4: "Lo", 8: "LoLo", 16: "Rate", 32: "Dev+", 64: "Dev-"}  # tagl.txt codes
+
+
+def _rule_search(q: str) -> list:
+    like = f"%{q}%"
+    return [Rule.tag.ilike(like) | Rule.message.ilike(like) | Rule.description.ilike(like)] if q else []
+
+
+SUMMARY_FILTERS = {"routed": lambda: [Rule.groups.any()], "none": lambda: [~Rule.groups.any()], "all": lambda: []}
+
+
+def _rule_status(r: Rule, recipients: int) -> str:
+    if r.in_project is False:
+        return "not in project"
+    if not r.enabled:
+        return "disabled"
+    if not r.groups:
+        return "no group"
+    return "active" if recipients else "no active contact"
+
+
+def _summary_rows(s: Session, rules: list[Rule]) -> list[dict]:
+    """Per rule: what the Summary tab and its Excel export show."""
+    ids = [r.id for r in rules]
+    incidents = {rid: (n, last) for rid, n, last in s.execute(
+        select(Incident.rule_id, func.count(), func.max(Incident.raised_at)).where(Incident.rule_id.in_(ids)).group_by(Incident.rule_id))}
+    sent = dict(s.execute(select(Incident.rule_id, func.count()).join(Message, Message.incident_id == Incident.id)
+                          .where(Incident.rule_id.in_(ids), Message.status == "sent").group_by(Incident.rule_id)).all())
+    out = []
+    for r in rules:
+        n_inc, last = incidents.get(r.id, (0, None))
+        recipients = len(engine.rule_phones(r))
+        out.append({"rule": r, "type": ALARM_TYPES.get(r.alarm_type, "") if r.alarm_type else ("All" if not r.message else ""),
+                    "recipients": recipients, "incidents": n_inc, "sent": sent.get(r.id, 0), "last": last,
+                    "status": _rule_status(r, recipients)})
+    return out
+
+
+def _summary_query(show: str, q: str):
+    return select(Rule).where(*_rule_search(q), *SUMMARY_FILTERS[show]()).order_by(Rule.tag, Rule.message)
+
+
+@router.get("/alarm-groups/summary")
+def alarm_summary(request: Request, show: str = "routed", q: str = "", u: str = Depends(user), s: Session = Depends(db)):
+    """Read-only summary of who is texted for which alarm; assignments are edited in Assign groups."""
+    show = show if show in SUMMARY_FILTERS else "routed"
+    tabs = {k: s.scalar(select(func.count()).select_from(Rule).where(*_rule_search(q), *w())) for k, w in SUMMARY_FILTERS.items()}
+    rules, pager = paginate(s, _summary_query(show, q), request)
+    return page(request, "alarm_summary.html", user=u, rows=_summary_rows(s, rules), pager=pager, show=show, q=q, tabs=tabs)
+
+
+@router.get("/alarm-groups/summary/export")
+def export_alarm_summary(show: str = "routed", q: str = "", u: str = Depends(user), s: Session = Depends(db)):
+    show = show if show in SUMMARY_FILTERS else "routed"
+    return _xlsx_response(reports.summary_xlsx(_summary_rows(s, s.scalars(_summary_query(show, q)).all())), f"alarm-summary-{show}")
 
 
 @router.post("/rules/import")
@@ -305,13 +376,10 @@ def delete_gone_rules(u: str = Depends(user), s: Session = Depends(db)):
 
 @router.get("/alarm-groups")
 def alarm_groups(request: Request, q: str = "", u: str = Depends(user), s: Session = Depends(db)):
-    query = select(Rule).order_by(Rule.tag, Rule.message)
-    if q:
-        like = f"%{q}%"
-        query = query.where(Rule.tag.ilike(like) | Rule.message.ilike(like) | Rule.description.ilike(like))
+    query = select(Rule).where(*_rule_search(q)).order_by(Rule.tag, Rule.message)
     gone = s.scalar(select(func.count()).select_from(Rule).where(Rule.in_project.is_(False)))
-    rules = s.scalars(query).all()
-    return page(request, "alarm_groups.html", user=u, rules=rules, q=q, gone=gone,
+    rules, pager = paginate(s, query, request, size=50)
+    return page(request, "alarm_groups.html", user=u, rules=rules, pager=pager, q=q, gone=gone,
                 groups=s.scalars(select(Group).order_by(Group.name)).all(), project=settings.project_path)
 
 
@@ -328,45 +396,11 @@ async def save_alarm_groups(request: Request, u: str = Depends(user), s: Session
     return back("/alarm-groups" + (f"?q={quote(q)}" if q else ""), f"Saved {len(shown)} alarms")
 
 
-def _save_rule(s: Session, rule: Rule, tag, message, description, group_ids):
-    rule.tag, rule.message, rule.description = tag.strip(), message.strip() or None, description.strip()
-    rule.groups = list(s.scalars(select(Group).where(Group.id.in_(group_ids))).all())
-
-
-@router.post("/rules")
-def create_rule(tag: str = Form(), message: str = Form(""), description: str = Form(""), group_ids: list[int] = Form([]),
-                u: str = Depends(user), s: Session = Depends(db)):
-    rule = Rule()
-    _save_rule(s, rule, tag, message, description, group_ids)
-    s.add(rule)
-    s.commit()
-    return back("/rules", f"Rule for {rule.tag} created")
-
-
-@router.post("/rules/{rid}")
-def update_rule(rid: int, tag: str = Form(), message: str = Form(""), description: str = Form(""),
-                group_ids: list[int] = Form([]), enabled: bool = Form(False), u: str = Depends(user), s: Session = Depends(db)):
-    rule = s.get(Rule, rid)
-    if rule is None:
-        return back("/rules", f"Rule #{rid} not found", error=True)
-    _save_rule(s, rule, tag, message, description, group_ids)
-    rule.enabled = enabled
-    s.commit()
-    return back("/rules", "Saved")
-
-
-@router.post("/rules/{rid}/delete")
-def delete_rule(rid: int, u: str = Depends(user), s: Session = Depends(db)):
-    if rule := s.get(Rule, rid):
-        s.delete(rule)
-        s.commit()
-    return back("/rules", "Rule deleted")
-
-
 @router.get("/people")
 def people(request: Request, u: str = Depends(user), s: Session = Depends(db)):
-    return page(request, "people.html", user=u, contacts=s.scalars(select(Contact).order_by(Contact.name)).all(),
-                groups=s.scalars(select(Group).order_by(Group.name)).all())
+    contacts, pager = paginate(s, select(Contact).order_by(Contact.name), request)
+    return page(request, "people.html", user=u, contacts=contacts, pager=pager,
+                everyone=s.scalars(select(Contact).order_by(Contact.name)).all(), groups=s.scalars(select(Group).order_by(Group.name)).all())
 
 
 @router.post("/contacts")
@@ -433,17 +467,34 @@ def remove_member(gid: int, cid: int, u: str = Depends(user), s: Session = Depen
     return back("/people")
 
 
+MESSAGE_TIME = func.coalesce(Message.sent_at, Message.created_at)  # the time the list shows
+
+
+def _messages_query(status: str, date_from: str, date_to: str):
+    # by time, not id: SMS imported from the 2012 gateway get new ids but old dates
+    q = select(Message).where(*_between(MESSAGE_TIME, date_from, date_to)).order_by(MESSAGE_TIME.desc(), Message.id.desc())
+    return q.where(Message.status == status) if status else q
+
+
+def _xlsx_response(data: bytes, name: str) -> Response:
+    return Response(data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="{name}-{utcnow().astimezone(settings.tz):%Y%m%d}.xlsx"'})
+
+
 @router.get("/messages")
 def messages(request: Request, status: str = "", date_from: str = Query("", alias="from"), date_to: str = Query("", alias="to"),
              u: str = Depends(user), s: Session = Depends(db)):
-    dates = _between(func.coalesce(Message.sent_at, Message.created_at), date_from, date_to)  # the time the list shows
-    q = select(Message).where(*dates).order_by(Message.id.desc()).limit(ROWS_ON_PAGE)
-    if status:
-        q = q.where(Message.status == status)
-    statuses = counts(s, Message.status, *dates)
-    return page(request, "messages.html", user=u, messages=s.scalars(q).all(), status=status, statuses=statuses,
-                date_from=date_from, date_to=date_to, limit=ROWS_ON_PAGE,
-                total=statuses.get(status, 0) if status else sum(statuses.values()))
+    dates = _between(MESSAGE_TIME, date_from, date_to)
+    rows, pager = paginate(s, _messages_query(status, date_from, date_to), request)
+    return page(request, "messages.html", user=u, messages=rows, pager=pager, status=status,
+                statuses=counts(s, Message.status, *dates), date_from=date_from, date_to=date_to)
+
+
+@router.get("/messages/export")
+def export_messages(status: str = "", date_from: str = Query("", alias="from"), date_to: str = Query("", alias="to"),
+                    u: str = Depends(user), s: Session = Depends(db)):
+    return _xlsx_response(reports.messages_xlsx(s.scalars(_messages_query(status, date_from, date_to)).all()),
+                          f"messages-{status or 'all'}")
 
 
 def _router_client(request: Request) -> Rut240:
@@ -452,9 +503,8 @@ def _router_client(request: Request) -> Rut240:
                                                  settings.rut_modem, settings.rut_verify_tls)
 
 
-@router.get("/messages/inbox")
-def messages_inbox(request: Request, date_from: str = Query("", alias="from"), date_to: str = Query("", alias="to"),
-                   u: str = Depends(user), s: Session = Depends(db)):
+def _inbox(request: Request, date_from: str, date_to: str) -> tuple[dict, str, list[str]]:
+    """The router's inbox, its messages cut to the dates; plus the keys of every SMS on the SIM."""
     data, error = {}, ""
     try:
         data = _router_client(request).inbox()
@@ -468,9 +518,25 @@ def messages_inbox(request: Request, date_from: str = Query("", alias="from"), d
 
     all_keys = [m["key"] for m in data.get("messages", [])]  # Delete all covers the whole SIM, not just these dates
     data["messages"] = [m for m in data.get("messages", []) if in_dates(m)]
+    return data, error, all_keys
+
+
+@router.get("/messages/inbox")
+def messages_inbox(request: Request, date_from: str = Query("", alias="from"), date_to: str = Query("", alias="to"),
+                   u: str = Depends(user), s: Session = Depends(db)):
+    data, error, all_keys = _inbox(request, date_from, date_to)
     dates = _between(func.coalesce(Message.sent_at, Message.created_at), date_from, date_to)
     return page(request, "messages_inbox.html", user=u, statuses=counts(s, Message.status, *dates), status="", error=error,
                 date_from=date_from, date_to=date_to, all_keys=all_keys, **data)
+
+
+@router.get("/messages/inbox/export")
+def export_inbox(request: Request, date_from: str = Query("", alias="from"), date_to: str = Query("", alias="to"),
+                 u: str = Depends(user)):
+    data, error, _ = _inbox(request, date_from, date_to)
+    if error:
+        return back("/messages/inbox", f"Can't export: {error}", error=True)
+    return _xlsx_response(reports.inbox_xlsx(data.get("messages", [])), "inbox")
 
 
 @router.post("/messages/inbox/delete")
@@ -497,6 +563,8 @@ def delete_inbox_messages(request: Request, key: list[str] = Form([]), date_from
 @router.post("/messages/{mid}/retry")
 def retry_message(mid: int, u: str = Depends(user), s: Session = Depends(db)):
     m = s.get(Message, mid)
+    if m and m.legacy_id:
+        return back("/messages", f"#{mid} is from the old system and can't be sent again", error=True)
     if m and m.status == "failed":
         m.status, m.attempts, m.next_attempt_at = "queued", 0, utcnow()
         s.commit()
@@ -590,6 +658,25 @@ def sim_credit(request: Request, u: str = Depends(superadmin)):
     if not reply:
         return back("/settings", "Couldn't check the credit: no reply from the operator", error=True)
     return back("/settings", f"SIM credit ({settings.balance_ussd}): {reply}")
+
+
+LEGACY_MAX_BYTES = 50 * 1024 * 1024
+
+
+@router.post("/settings/import-legacy")
+def import_legacy(file: UploadFile = File(), u: str = Depends(superadmin), s: Session = Depends(db)):
+    """One-off import of the 2012 gateway's sent SMS (Gammu sentitems .sql export) into Messages."""
+    raw = file.file.read(LEGACY_MAX_BYTES + 1)
+    if len(raw) > LEGACY_MAX_BYTES:
+        return back("/settings#import-legacy", "Not imported: the file is over 50 MB", error=True)
+    try:
+        added, existing, undated = legacy_import.import_sentitems(s, raw.decode("utf-8", errors="replace"))
+    except ValueError as e:
+        return back("/settings#import-legacy", f"Not imported: {e}", error=True)
+    s.commit()
+    msg = f"Imported {added} old SMS" + (f", {existing} were already there" if existing else "") + \
+        (f", {undated} skipped for having no date" if undated else "")
+    return back("/messages", msg)
 
 
 @router.post("/settings/test-sms")

@@ -106,6 +106,7 @@ class Message(Base):
     error: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(TS, default=_now)
     sent_at: Mapped[datetime | None] = mapped_column(TS)
+    legacy_id: Mapped[int | None] = mapped_column(unique=True, index=True)  # Gammu ID of an SMS imported from the 2012 gateway
 
 
 class FileOffset(Base):

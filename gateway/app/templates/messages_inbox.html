@@ -3,6 +3,7 @@
 {% set title = "Messages" %}
 {% block title %}Inbox · Messages{% endblock %}
 {% block subtitle %}<p>Messages received on the router's SIM, read live from the router when this page opens.</p>{% endblock %}
+{% block actions %}<a class="btn btn-secondary" href="/messages/inbox/export?{{ {'from': date_from, 'to': date_to}|urlencode }}">{{ icon('download') }} Export Excel</a>{% endblock %}
 {% block content %}
 {% set inbox = true %}
 {% with filter_label="Filter by router date", hidden_name="", clear_url="/messages/inbox" %}{% include "_date_filter.html" %}{% endwith %}
@@ -27,10 +28,11 @@
   {% if messages %}
   <div class="table-wrap">
   <table>
-    <thead><tr><th>Router time</th><th>From</th><th>Message</th><th>Status</th><th class="num"></th></tr></thead>
+    <thead><tr><th class="no">No.</th><th>Router time</th><th>From</th><th>Message</th><th>Status</th><th class="num"></th></tr></thead>
     <tbody>
     {% for m in messages %}
     <tr>
+      <td class="no">{{ loop.index }}</td>
       <td style="white-space:nowrap">{{ m.date }}</td>
       <td style="white-space:nowrap">{{ m.sender }}</td>
       <td><pre class="sms">{{ m.message }}</pre></td>

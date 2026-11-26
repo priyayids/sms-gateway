@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
+{% from "_pager.html" import pager as pager_nav with context %}
 {% set title = "Alarm groups" %}
 {% block subtitle %}<p>Tick who gets an SMS for each MConex alarm.</p>{% endblock %}
 {% block actions %}
@@ -8,6 +9,7 @@
 </form>
 {% endblock %}
 {% block content %}
+{% include "_alarm_tabs.html" %}
 <div class="stack">
   {% if not project %}
   <div class="alert warn">{{ icon('alert') }}<div>Set the <a href="/settings">MConex project folder</a> to import its alarm list.</div></div>
@@ -30,7 +32,7 @@
         <button class="btn btn-secondary btn-sm">{{ icon('search') }} Filter</button>
         {% if q %}<a class="btn btn-ghost btn-sm" href="/alarm-groups">Clear</a>{% endif %}
       </form>
-      <span class="sub">{{ rules|length }} alarm{{ 's' if rules|length != 1 }}</span>
+      <span class="sub">{{ pager.total }} alarm{{ 's' if pager.total != 1 }}</span>
     </div>
     {% if rules %}
     <form method="post" action="/alarm-groups">
@@ -39,7 +41,7 @@
         <table>
           <thead>
             <tr>
-              <th>Tag</th><th>Alarm message</th>
+              <th class="no">No.</th><th>Tag</th><th>Alarm message</th>
             {% for g in groups %}
             <th class="g"><label title="Tick all visible rows for {{ g.name }}">{{ g.name }}<br>
               <input type="checkbox" data-col="n{{ g.id }}" aria-label="Notify {{ g.name }} for all visible alarms"></label></th>
@@ -49,6 +51,7 @@
           <tbody>
           {% for r in rules %}
           <tr>
+            <td class="no">{{ (pager.start if pager else 0) + loop.index }}</td>
             <td><span class="tag">{{ r.tag }}</span><input type="hidden" name="shown" value="{{ r.id }}"></td>
             <td><div class="row-title">{{ r.message or 'any message' }}{% if r.in_project is sameas false %} <span class="badge unrouted">not in project</span>{% endif %}</div>{% if r.description %}<div class="faint">{{ r.description }}</div>{% endif %}</td>
             {% for g in groups %}
@@ -60,6 +63,7 @@
           </tbody>
         </table>
       </div>
+      {{ pager_nav(pager) }}
       {% if groups %}
       <div class="savebar"><span class="faint">Changes apply to new alarms after you save.</span>
         <button class="btn btn-primary">Save assignments</button></div>
@@ -67,7 +71,7 @@
     </form>
     {% else %}
     <div class="empty">{{ icon('grid') }}<b>{{ 'No alarms match “' ~ q ~ '”' if q else 'No alarms yet' }}</b>
-      {% if not q %}Sync the alarm list from the MConex project, or create rules by hand.{% endif %}</div>
+      {% if not q %}Sync the alarm list from the MConex project.{% endif %}</div>
     {% endif %}
   </section>
 </div>
@@ -75,5 +79,11 @@
   // header checkbox ticks/unticks its whole column
   document.querySelectorAll('thead input[data-col]').forEach(h => h.addEventListener('change', () =>
     document.querySelectorAll('tbody input[data-col="' + h.dataset.col + '"]').forEach(c => c.checked = h.checked)));
+  // ticks are saved per page: don't lose them by moving to another page
+  let dirty = false;
+  document.querySelectorAll('.matrix input[type=checkbox]').forEach(c => c.addEventListener('change', () => dirty = true));
+  document.querySelectorAll('.pager a').forEach(a => a.addEventListener('click', e => {
+    if (dirty && !confirm('You have unsaved ticks on this page. Leave without saving?')) e.preventDefault();
+  }));
 </script>
 {% endblock %}

@@ -17,7 +17,7 @@
     <a class="project" href="/">{{ settings.site_name }}</a>
     <nav aria-label="Main">
       {% for group, items in [('Monitor', [('/', 'Overview'), ('/incidents', 'Incidents'), ('/messages', 'Messages')]),
-                              ('Configure', [('/alarm-groups', 'Alarm groups'), ('/rules', 'Rules'), ('/people', 'Contacts')] + ([('/settings', 'Settings')] if request.session.get('role') == 'superadmin' else []))] %}
+                              ('Configure', [('/alarm-groups', 'Alarm groups'), ('/people', 'Contacts')] + ([('/settings', 'Settings')] if request.session.get('role') == 'superadmin' else []))] %}
       <p class="nav-label">{{ group }}</p>
       {% for href, label in items %}
       <a href="{{ href }}" {% if path == href or (href != '/' and path.startswith(href)) %}aria-current="page"{% endif %}>{{ label }}</a>

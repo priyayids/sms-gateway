@@ -7,7 +7,7 @@
   · #{{ i.id }} · <span class="tag">{{ i.tag }}</span></p>{% endblock %}
 {% block actions %}
 {% if i.state == 'unrouted' %}
-<a class="btn btn-primary" href="/rules?tag={{ i.tag|urlencode }}&message={{ i.message|urlencode }}#new">{{ icon('plus') }} Create rule</a>
+<a class="btn btn-primary" href="/alarm-groups?q={{ i.message|urlencode }}">{{ icon('grid') }} Assign group</a>
 {% endif %}
 <a class="btn btn-secondary" href="/incidents/{{ i.id }}/report.pdf">{{ icon('download') }} PDF report</a>
 {% endblock %}
@@ -39,7 +39,7 @@
       <dl class="kv" style="grid-template-columns:120px 1fr">
         <dt>Raised</dt><dd>{{ i.raised_at|local }}<div class="faint">{{ i.raised_at|ago }}</div></dd>
         <dt>Value</dt><dd>{{ i.value or '–' }}</dd>
-        <dt>Rule</dt><dd>{% if i.rule %}<a href="/rules#rule-{{ i.rule.id }}">{{ i.rule.description or i.rule.tag }}</a>{% else %}<span class="muted">none</span>{% endif %}</dd>
+        <dt>Rule</dt><dd>{% if i.rule %}<a href="/alarm-groups/summary?show=all&q={{ i.rule.tag|urlencode }}">{{ i.rule.description or i.rule.tag }}</a>{% else %}<span class="muted">none</span>{% endif %}</dd>
         <dt>Normalized</dt><dd>{{ i.normalized_at|local if i.normalized_at else '–' }}</dd>
         <dt>Repeats</dt><dd>{{ i.repeats_sent }}</dd>
         {% if i.next_action_at %}<dt>Next action</dt><dd>{{ i.next_action_at|local }}</dd>{% endif %}
