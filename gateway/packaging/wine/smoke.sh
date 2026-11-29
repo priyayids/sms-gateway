@@ -6,6 +6,9 @@ echo '{"alarm_dir":"Z:\\tmp\\run\\alarm","rut_url":"https://127.0.0.1:9","rut_us
 wine cmd /c start /b sms-gateway.exe --service > out.log 2>&1 &
 for i in $(seq 1 90); do curl -s -m2 -o /dev/null localhost:8001/login && break; sleep 2; done
 J=$H/cj; curl -s -o /dev/null -w 'login %{http_code}\n' -c $J -d 'username=superadmin&password=superadmin123' localhost:8001/login
+# a default password opens only /account: change it, or every page below is a redirect
+curl -s -o /dev/null -b $J -w "default pw: %{http_code} %{redirect_url}\n" localhost:8001/incidents
+curl -s -o /dev/null -b $J -c $J -w 'password %{http_code} %{redirect_url}\n' -d 'current=superadmin123&new=smoke-pass1&new2=smoke-pass1' localhost:8001/account/password
 for p in / /incidents /messages /messages/inbox /alarm-groups /alarm-groups/summary /people /settings /settings/browse?path=Z:%5Ctmp; do curl -s -o /dev/null -b $J -w "%{http_code} $p\n" "localhost:8001$p"; done
 D=$(TZ=Asia/Jakarta date +%d/%m/%Y); T=$(TZ=Asia/Jakarta date +%H:%M:%S.000); F=alarm/al$(TZ=Asia/Jakarta date +%y%m%d).alh
 python3 -c "open('$F','wb').write('\ufeffAlarm Summary\r\n\r\n'.encode('utf-16-le'))"; sleep 4

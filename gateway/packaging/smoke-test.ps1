@@ -27,6 +27,9 @@ try {
 
     Invoke-WebRequest "$base/login" -Method Post -Body @{username = "superadmin"; password = "superadmin123"} `
         -SessionVariable web -UseBasicParsing | Out-Null
+    # a default password opens only /account: change it, or every page below is the Account page
+    Invoke-WebRequest "$base/account/password" -Method Post -WebSession $web -UseBasicParsing `
+        -Body @{current = "superadmin123"; new = "smoke-pass1"; new2 = "smoke-pass1"} | Out-Null
     foreach ($p in "/", "/incidents", "/messages", "/alarm-groups", "/alarm-groups/summary", "/people", "/settings", "/settings/browse") {
         $code = (Invoke-WebRequest "$base$p" -WebSession $web -UseBasicParsing).StatusCode
         Write-Host "$code $p"
