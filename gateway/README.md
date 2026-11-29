@@ -27,7 +27,7 @@ Not needed on the server: Python, uv, Docker, IIS, a database server or internet
 
 ### Step 1: Get the exe
 
-Everything for the server is `sms-gateway.exe` plus a short guide, `INSTALL.txt`. Each version has its own folder in [`deploy`](../deploy): the current one is [`deploy/2026-11-26`](../deploy/2026-11-26); [`deploy/2026-11-09`](../deploy/2026-11-09) (DJP design) is the previous version, kept to roll back.
+Everything for the server is `sms-gateway.exe` plus a short guide, `INSTALL.txt`. Each version has its own folder in [`deploy`](../deploy): the current one is [`deploy/2026-11-29`](../deploy/2026-11-29); [`deploy/2026-11-26`](../deploy/2026-11-26) (user feedback round) is the previous version, kept to roll back.
 
 The exe (about 32 MB) isn't stored in git, so get it one of these ways:
 - **GitHub release:** download `sms-gateway.exe` from the [v2026-11-26 release](https://github.com/priyayids/sms-gateway/releases/tag/v2026-11-26).

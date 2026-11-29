@@ -2,13 +2,13 @@
 
 Sends SMS for MConex alarms through a Teltonika RUT240 router. It is one-way, with optional repeat.
 
-**To install it, double-click `sms-gateway.exe` from [deploy/2026-11-26/](deploy/2026-11-26/) (or the [v2026-11-26 release](https://github.com/priyayids/sms-gateway/releases/tag/v2026-11-26)) on the server. Guide: [deploy/2026-11-26/INSTALL.txt](deploy/2026-11-26/INSTALL.txt).**
+**To install it, double-click `sms-gateway.exe` from [deploy/2026-11-29/](deploy/2026-11-29/) on the server. Guide: [deploy/2026-11-29/INSTALL.txt](deploy/2026-11-29/INSTALL.txt).**
 
 | Doc | What |
 |---|---|
 | [docs/PROJECT.md](docs/PROJECT.md) | **Project reference**: architecture, flows, ERD and schema, routes, configuration, logs, code map |
 | [docs/DEPLOY-WINDOWS.md](docs/DEPLOY-WINDOWS.md) | **DJP go-live**: prepare, site checks, cut over from the old gateway, rollback |
-| [deploy/2026-11-26/](deploy/2026-11-26/) | **What goes to the server** (current: MConex naming, superadmin, port 8001, alarm summary, old SMS import, Excel exports): the exe, which installs itself, and `INSTALL.txt` with update, rollback and reinstall |
+| [deploy/2026-11-29/](deploy/2026-11-29/) | **What goes to the server** (current: QA fixes on top of 2026-11-26, which brought MConex naming, superadmin, port 8001, alarm summary, old SMS import and Excel exports): the exe, which installs itself, and `INSTALL.txt` with update, rollback and reinstall |
 | [deploy/2026-11-09/](deploy/2026-11-09/) | Previous version, DJP design. Kept to roll back |
 | [deploy/2026-11-05-generic-design/](deploy/2026-11-05-generic-design/) | Older version, generic design |
 | [docs/system-design/](docs/system-design/) | DJP design system: mockup, screenshots, theme source, favicon |

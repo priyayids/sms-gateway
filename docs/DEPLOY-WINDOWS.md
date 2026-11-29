@@ -17,7 +17,7 @@ The install steps are in [gateway/README.md](../gateway/README.md#install-on-win
 
 ## 1. Prepare
 
-1. Get `sms-gateway.exe` version 2026-11-26: [deploy/2026-11-26](../deploy/2026-11-26) or the [v2026-11-26 release](https://github.com/priyayids/sms-gateway/releases/tag/v2026-11-26). Other ways: [README Step 1](../gateway/README.md#step-1-get-the-exe). Also bring the previous exe from [deploy/2026-11-09](../deploy/2026-11-09), in case you need to roll back.
+1. Get `sms-gateway.exe` version 2026-11-29: [deploy/2026-11-29](../deploy/2026-11-29). Other ways: [README Step 1](../gateway/README.md#step-1-get-the-exe). Also bring the previous exe from [deploy/2026-11-26](../deploy/2026-11-26), in case you need to roll back.
 2. Get the list of people, phone numbers and which alarms each one should receive.
 
 ## 2. Check on the server
