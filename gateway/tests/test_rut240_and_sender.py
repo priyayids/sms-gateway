@@ -39,6 +39,13 @@ def test_router_errors():
     respx.post(f"{URL}/api/login").mock(side_effect=httpx.ConnectError("down"))
     with pytest.raises(RouterError):
         Rut240(URL, "u", "p").send("+62811", "hi")
+    respx.post(f"{URL}/api/login").mock(return_value=httpx.Response(502, text="<html>Bad Gateway</html>"))
+    with pytest.raises(RouterError, match="unreadable"):  # not JSON: must back off, not jam the queue
+        Rut240(URL, "u", "p").send("+62811", "hi")
+    respx.post(f"{URL}/api/login").mock(return_value=httpx.Response(200, json={"success": True, "data": {"token": "t"}}))
+    respx.post(f"{URL}/api/messages/actions/send").mock(return_value=httpx.Response(200, text="busy"))
+    with pytest.raises(RouterError, match="unreadable"):
+        Rut240(URL, "u", "p").send("+62811", "hi")
 
 
 # field values as the RUT240 reported them on 2026-11-04, while down and while up

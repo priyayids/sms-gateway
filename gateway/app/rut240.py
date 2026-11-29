@@ -48,6 +48,8 @@ class Rut240:
                 return body
         except httpx.HTTPError as e:
             raise RouterError(f"Router not reachable: {e}") from e
+        except ValueError as e:  # an HTML error or busy page instead of JSON: retry with backoff like any router error
+            raise RouterError(f"Router sent an unreadable reply: {e}") from e
         raise RouterError("Router refused: login not accepted")
 
     def send(self, number: str, text: str) -> None:
