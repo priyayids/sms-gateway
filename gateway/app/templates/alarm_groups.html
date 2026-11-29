@@ -17,8 +17,10 @@
   {% if gone %}
   <div class="alert warn">{{ icon('alert') }}<div style="flex:1">{{ gone }} alarm{{ 's are' if gone != 1 else ' is' }} no longer in the MConex project.
     {{ 'They are' if gone != 1 else 'It is' }} kept with {{ 'their' if gone != 1 else 'its' }} groups, marked <span class="badge unrouted">not in project</span> below.</div>
+    {% if request.session.get('role') == 'superadmin' %}
     <form method="post" action="/rules/delete-gone" onsubmit="return confirm('Delete {{ gone }} alarm(s) and their group settings?')">
-      <button class="btn btn-danger btn-sm">{{ icon('trash') }} Delete them</button></form></div>
+      <button class="btn btn-danger btn-sm">{{ icon('trash') }} Delete them</button></form>
+    {% endif %}</div>
   {% endif %}
   {% if not groups %}
   <div class="alert warn">{{ icon('alert') }}<div>Create <a href="/people">contact groups</a> first; they become the columns here.</div></div>

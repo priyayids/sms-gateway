@@ -427,7 +427,7 @@ All pages need a signed-in session (cookie, `SameSite=Strict`, 12 h). Forms use 
 |---|---|
 | `/login`, `/logout` | Session |
 | `/rules/import` | **Sync from MConex project** |
-| `/rules/delete-gone` | Delete rules marked *not in project* |
+| `/rules/delete-gone` | Delete rules marked *not in project* (superadmin only) |
 | `/alarm-groups` | Save the matrix: groups per alarm (only the rows that were shown) |
 | `/contacts`, `/contacts/{id}/toggle`, `/contacts/{id}/delete` | Contacts |
 | `/groups`, `/groups/{id}/delete`, `/groups/{id}/members`, `/groups/{gid}/members/{cid}/delete` | Groups and members |

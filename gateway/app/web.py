@@ -333,6 +333,8 @@ def import_rules(u: str = Depends(user), s: Session = Depends(db)):
         defs = read_alarm_defs(Path(settings.project_path))
     except OSError as e:
         return back("/alarm-groups", f"Can't read {tag_file(Path(settings.project_path))}: {e.strerror or e}", error=True)
+    if not defs:  # empty or half-written file, wrong folder: would flag every alarm as gone
+        return back("/alarm-groups", f"No alarms found in {tag_file(Path(settings.project_path))}; nothing changed", error=True)
     by_key = {(d.tag, d.message): d for d in defs}
     by_type = {(d.tag, d.kind): d for d in defs if d.kind}
     tags = {d.tag for d in defs}
@@ -366,7 +368,7 @@ def import_rules(u: str = Depends(user), s: Session = Depends(db)):
 
 
 @router.post("/rules/delete-gone")
-def delete_gone_rules(u: str = Depends(user), s: Session = Depends(db)):
+def delete_gone_rules(u: str = Depends(superadmin), s: Session = Depends(db)):
     gone = s.scalars(select(Rule).where(Rule.in_project.is_(False))).all()
     for r in gone:
         s.delete(r)

@@ -332,6 +332,24 @@ def test_reimport_keeps_existing_settings(client, s, tmp_path, monkeypatch):
     s.expire_all()
     assert s.get(Rule, pac_id) is None and s.get(Rule, hi_id) is not None
 
+    # an empty tagl.txt (half-written, SMB glitch) must not flag every alarm as gone
+    tagl.write_bytes("".encode("utf-16"))
+    assert "No alarms found" in client.post("/rules/import").text
+    s.expire_all()
+    assert s.scalar(select(Rule).where(Rule.in_project.is_(False))) is None
+
+
+def test_only_superadmin_deletes_gone_alarms(client, s):
+    from app.models import Rule
+    s.add(User(username="ops", role="admin", password_hash=hasher.hash("password123")))
+    s.add(Rule(tag="rT2", message="gone", in_project=False))
+    s.commit()
+    client.post("/login", data={"username": "ops", "password": "password123"})
+    client.post("/rules/delete-gone")
+    assert "Delete them" not in client.get("/alarm-groups").text
+    s.expire_all()
+    assert s.scalar(select(Rule).where(Rule.message == "gone")) is not None
+
 
 def test_reworded_message_updates_the_alarm_instead_of_adding_one(client, s, tmp_path, monkeypatch):
     from app.models import Group, Rule
