@@ -204,11 +204,15 @@ def test_first_run_creates_default_admin_and_password_can_change(s):
         assert {(u.username, u.role) for u in s.query(User)} == {("admin", "admin"), ("superadmin", "superadmin")}
         c.post("/login", data={"username": "admin", "password": "admin123"})
         assert "default password" in c.get("/").text and 'href="/settings"' not in c.get("/").text
+        for path in ("/", "/incidents", "/alarm-groups"):  # nothing else opens until the default is changed
+            r = c.get(path, follow_redirects=False)
+            assert r.status_code == 303 and r.headers["location"].startswith("/account?"), path
+        assert c.post("/contacts", data={"name": "X", "phone": "08111111111"}, follow_redirects=False).headers["location"].startswith("/account?")
         assert "Change password" in c.get("/account").text
         assert "wrong" in c.post("/account/password", data={"current": "nope", "new": "x" * 8, "new2": "x" * 8}).text
         assert "other than the default" in c.post("/account/password", data={"current": "admin123", "new": "admin123", "new2": "admin123"}).text
         assert "Password changed" in c.post("/account/password", data={"current": "admin123", "new": "s3cure-pass", "new2": "s3cure-pass"}).text
-        assert "default password" not in c.get("/").text
+        assert "default password" not in c.get("/").text and c.get("/incidents", follow_redirects=False).status_code == 200
         c.post("/logout")
         assert "Wrong" in c.post("/login", data={"username": "admin", "password": "admin123"}).text
         r = c.post("/login", data={"username": "admin", "password": "s3cure-pass"}, follow_redirects=False)
@@ -228,6 +232,8 @@ def test_settings_are_for_the_superadmin_only(s):
         assert c.get("/alarm-groups").status_code == 200
         c.post("/logout")
         c.post("/login", data={"username": "superadmin", "password": "superadmin123"})  # created at startup
+        assert c.get("/settings", follow_redirects=False).headers["location"].startswith("/account?")  # default must go first
+        c.post("/account/password", data={"current": "superadmin123", "new": "s3cure-pass", "new2": "s3cure-pass"})
         assert c.get("/settings").status_code == 200 and 'href="/settings"' in c.get("/").text
 
 

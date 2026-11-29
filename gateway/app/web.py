@@ -57,6 +57,8 @@ def user(request: Request) -> str:
     name = request.session.get("user")
     if not name:
         raise HTTPException(303, headers={"Location": "/login"})
+    if request.session.get("default_pw") and not request.url.path.startswith("/account"):  # a published password on the LAN
+        raise HTTPException(303, headers={"Location": "/account?" + urlencode({"msg": "Choose your own password before going on"})})
     return name
 
 

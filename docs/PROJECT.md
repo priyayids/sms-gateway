@@ -530,7 +530,7 @@ Format: `2026-11-04 14:05:01,123 INFO app.engine: incident #2 opened: rT2 / T2 H
 
 ## 8. Security
 
-- Console passwords: argon2 hashes. Default `admin / admin123` (empty database) and `superadmin / superadmin123` (no superadmin yet) are created at startup; a banner shows until each is changed.
+- Console passwords: argon2 hashes. Default `admin / admin123` (empty database) and `superadmin / superadmin123` (no superadmin yet) are created at startup; a session signed in with one is sent to `/account` and opens nothing else until the password is changed.
 - Session cookie signed with a random secret, `SameSite=Strict`, 12 h.
 - All SQL through SQLAlchemy with bound parameters.
 - The alarm folder is only read, never written.
