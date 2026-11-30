@@ -428,6 +428,14 @@ def create_contact(name: str = Form(), phone: str = Form(), u: str = Depends(use
     return back("/people", f"{name} added")
 
 
+@router.post("/contacts/{cid}/rename")
+def rename_contact(cid: int, name: str = Form(), u: str = Depends(user), s: Session = Depends(db)):
+    if (c := s.get(Contact, cid)) and name.strip():
+        c.name = name.strip()
+        s.commit()
+    return back("/people", "Contact renamed")
+
+
 @router.post("/contacts/{cid}/toggle")
 def toggle_contact(cid: int, u: str = Depends(user), s: Session = Depends(db)):
     if c := s.get(Contact, cid):
@@ -452,6 +460,17 @@ def create_group(name: str = Form(), description: str = Form(""), u: str = Depen
     except IntegrityError:
         return back("/people", "That group already exists", error=True)
     return back("/people", f"Group {name} created")
+
+
+@router.post("/groups/{gid}/rename")
+def rename_group(gid: int, name: str = Form(), u: str = Depends(user), s: Session = Depends(db)):
+    if (g := s.get(Group, gid)) and name.strip():
+        try:
+            g.name = name.strip()
+            s.commit()
+        except IntegrityError:
+            return back("/people", "That group already exists", error=True)
+    return back("/people", "Group renamed")
 
 
 @router.post("/groups/{gid}/delete")

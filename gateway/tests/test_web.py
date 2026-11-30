@@ -913,3 +913,17 @@ def test_states_show_as_active_and_normal(client, s):
     assert ">Normal</span>" in page and ">Active</span>" in page and ">Active (no SMS)</span>" in page
     assert page.count('>Details</a>') == 3  # unrouted rows keep a way into the detail page
     assert ">Normal</span>" in client.get(f"/incidents/{late.id}").text
+
+
+def test_rename_contact_and_group(client, s):
+    from app.models import Contact, Group
+    c, g, other = Contact(name="Ana", phone="+6281111111111"), Group(name="Ops"), Group(name="Taken")
+    s.add_all([c, g, other])
+    s.commit()
+    login(client)
+    client.post(f"/contacts/{c.id}/rename", data={"name": " Ana B "})
+    client.post(f"/groups/{g.id}/rename", data={"name": "Ops night"})
+    r = client.post(f"/groups/{g.id}/rename", data={"name": "Taken"}, follow_redirects=False)
+    assert "already+exists" in r.headers["location"] or "already%20exists" in r.headers["location"]
+    s.expire_all()
+    assert s.get(Contact, c.id).name == "Ana B" and s.get(Group, g.id).name == "Ops night"
