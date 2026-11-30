@@ -18,9 +18,8 @@
     <td class="actions">
       {% if i.state == 'unrouted' %}
       <a class="btn btn-secondary btn-sm" href="/alarm-groups?q={{ i.message|urlencode }}">{{ icon('grid') }} Assign group</a>
-      {% else %}
-      <a class="btn btn-ghost btn-sm" href="/incidents/{{ i.id }}">Details</a>
       {% endif %}
+      <a class="btn btn-ghost btn-sm" href="/incidents/{{ i.id }}">Details</a>
     </td>
   </tr>
   {% endfor %}
