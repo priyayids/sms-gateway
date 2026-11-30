@@ -889,3 +889,16 @@ def test_alarm_summary_export(client, s):
     assert rows[1] == ["rT2", "=T2 Hi", "Server room", "Hi", "Ops", 1, 1, 0, datetime(2026, 11, 26, 15, 0), "active"]  # WIB, text not a formula
     assert [r[0] for r in sheet("?show=all")[1:]] == ["rT2", "rT3"] and sheet("?show=none")[1][9] == "no group"
     assert sheet("?show=all&q=rT3")[1:] == [["rT3", "T3 Lo", None, "Lo", None, 0, 0, 0, None, "no group"]]  # empty cells
+
+
+def test_notified_counts_real_messages(client, s):
+    late, next_day = _report_data(s)  # late: 1 sent + 1 failed; next_day: none
+    s.add(Message(incident_id=late.id, phone="+6283333333333", body="x", status="queued"))
+    s.commit()
+    login(client)
+    page = client.get("/incidents").text
+    row = page[page.index(f"/incidents/{late.id}\""):]
+    row = row[:row.index("</tr>")]
+    assert "1 sent" in row and "1 queued" in row and "1 failed" in row and "× sent" not in row
+    row = page[page.index(f"/incidents/{next_day.id}\""):]
+    assert "no SMS" in row[:row.index("</tr>")]

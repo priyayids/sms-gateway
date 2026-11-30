@@ -12,8 +12,9 @@
       <div class="faint"><span class="tag">{{ i.tag }}</span> · #{{ i.id }}{% if i.value %} · value {{ i.value }}{% endif %}</div></td>
     <td title="{{ i.raised_at|local }}">{{ i.raised_at|ago }}<div class="faint">{{ i.raised_at|local('%d %b, %H:%M') }}</div></td>
     <td><span class="badge {{ i.state }}">{{ i.state }}</span></td>
-    <td>{% if i.state == 'unrouted' %}<span class="faint">nobody, no rule</span>
-      {% else %}{{ 1 + i.repeats_sent }}× sent{% endif %}</td>
+    <td>{% set ns = namespace(any=false) %}
+      {% for st in ('sent', 'queued', 'failed') %}{% set n = sms.get((i.id, st), 0) %}{% if n %}{% set ns.any = true %}<span class="badge {{ st }}">{{ n }} {{ st }}</span> {% endif %}{% endfor %}
+      {% if not ns.any %}<span class="faint">{{ 'nobody, no rule' if i.state == 'unrouted' else 'no SMS' }}</span>{% endif %}</td>
     <td class="actions">
       {% if i.state == 'unrouted' %}
       <a class="btn btn-secondary btn-sm" href="/alarm-groups?q={{ i.message|urlencode }}">{{ icon('grid') }} Assign group</a>

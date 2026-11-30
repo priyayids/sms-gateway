@@ -169,13 +169,22 @@ def changes(u: str = Depends(user), s: Session = Depends(db)):
 
 # ---- pages ----
 
+def sms_counts(s: Session, incidents) -> dict[tuple[int, str], int]:
+    """Messages per (incident id, status) for these incidents."""
+    ids = [i.id for i in incidents]
+    return {(i, st): n for i, st, n in s.execute(
+        select(Message.incident_id, Message.status, func.count())
+        .where(Message.incident_id.in_(ids)).group_by(Message.incident_id, Message.status))} if ids else {}
+
+
 @router.get("/")
 def dashboard(request: Request, u: str = Depends(user), s: Session = Depends(db)):
     open_ = s.scalars(select(Incident).where(Incident.state == "open").order_by(Incident.id.desc())).all()
     recent = s.scalars(select(Message).where(Message.legacy_id.is_(None)).order_by(Message.id.desc()).limit(8)).all()
     day_start = utcnow().astimezone(settings.tz).replace(hour=0, minute=0, second=0, microsecond=0)
     sent_today = s.scalar(select(func.count()).where(Message.status == "sent", Message.sent_at >= day_start))
-    return page(request, "dashboard.html", user=u, incidents=open_, messages=recent, states=counts(s, Incident.state),
+    return page(request, "dashboard.html", user=u, incidents=open_, sms=sms_counts(s, open_), messages=recent,
+                states=counts(s, Incident.state),
                 sent_today=sent_today, health=health_data(s))
 
 
@@ -231,7 +240,7 @@ def incidents(request: Request, state: str = "", date_from: str = Query("", alia
     if state:
         q = q.where(Incident.state == state)
     rows, pager = paginate(s, q, request)
-    return page(request, "incidents.html", user=u, incidents=rows, pager=pager, state=state,
+    return page(request, "incidents.html", user=u, incidents=rows, sms=sms_counts(s, rows), pager=pager, state=state,
                 states=counts(s, Incident.state, *dates), date_from=date_from, date_to=date_to)
 
 
