@@ -34,7 +34,7 @@
     </div>
   </section>
   <section class="card">
-    <div class="card-head"><h2>Details</h2><span class="badge {{ i.state }}">{{ i.state }}</span></div>
+    <div class="card-head"><h2>Details</h2><span class="badge {{ i.state }}">{{ i.state|state_label }}</span></div>
     <div class="card-body">
       <dl class="kv" style="grid-template-columns:120px 1fr">
         <dt>Raised</dt><dd>{{ i.raised_at|local }}<div class="faint">{{ i.raised_at|ago }}</div></dd>

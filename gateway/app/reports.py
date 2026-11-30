@@ -14,7 +14,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from app.models import Incident, Message
+from app.models import STATE_LABELS, Incident, Message
 from app.settings import settings
 
 XLSX_COLUMNS = (("ID", 8), ("Tag", 16), ("Message", 44), ("Value", 10), ("Raised", 20), ("Normalized", 20),
@@ -61,7 +61,7 @@ def _xlsx(title: str, columns: tuple, rows, text: tuple = (), times: tuple = ())
 def incidents_xlsx(incidents: list[Incident], sms: dict[tuple[int, str], int]) -> bytes:
     """`sms` counts messages by (incident id, status)."""
     return _xlsx("Incidents", XLSX_COLUMNS, ([i.id, i.tag, i.message, _number(i.value), _site_time(i.raised_at),
-                                             _site_time(i.normalized_at), i.state, sms.get((i.id, "sent"), 0),
+                                             _site_time(i.normalized_at), STATE_LABELS.get(i.state, i.state), sms.get((i.id, "sent"), 0),
                                              sms.get((i.id, "failed"), 0)] for i in incidents), text=(2, 3), times=(5, 6))
 
 
@@ -121,7 +121,7 @@ def _footer(canvas, doc) -> None:
 
 
 def incident_pdf(inc: Incident, messages: list[Message], now: datetime) -> bytes:
-    facts = [("Incident", f"#{inc.id}"), ("Status", inc.state), ("Tag", inc.tag), ("Value at raise", inc.value or "-"),
+    facts = [("Incident", f"#{inc.id}"), ("Status", STATE_LABELS.get(inc.state, inc.state)), ("Tag", inc.tag), ("Value at raise", inc.value or "-"),
              ("Raised", _pdf_time(inc.raised_at)), ("Normalized", _pdf_time(inc.normalized_at)),
              ("Rule", (inc.rule.description or inc.rule.tag) if inc.rule else "none"), ("Repeats sent", inc.repeats_sent)]
     table = Table([[_p(k, _SMALL), _p(v)] for k, v in facts], colWidths=[35 * mm, 135 * mm])

@@ -76,6 +76,9 @@ class Rule(Base):
     groups: Mapped[list[Group]] = relationship(secondary=rule_groups)
 
 
+STATE_LABELS = {"open": "Active", "closed": "Normal", "unrouted": "Active (no SMS)"}  # DB value -> what people see
+
+
 class Incident(Base):
     __tablename__ = "incidents"
     __table_args__ = (UniqueConstraint("tag", "message", "raised_at"),)

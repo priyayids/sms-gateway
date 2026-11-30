@@ -18,7 +18,7 @@ from app import engine, legacy_import, reports
 from app import settings as cfg
 from app.mconex_project import read_alarm_defs, tag_file
 from app.db import SessionLocal
-from app.models import Contact, Group, Incident, Message, Rule, User
+from app.models import STATE_LABELS, Contact, Group, Incident, Message, Rule, User
 from app.rut240 import RouterError, Rut240, sms_time
 from app.settings import CONFIG_FILE, settings
 from app.workers import health, utcnow
@@ -44,7 +44,7 @@ def _ago(ts) -> str:
             return f"{sec // size} {unit} ago"
 
 
-templates.env.filters.update(local=_local, ago=_ago)
+templates.env.filters.update(local=_local, ago=_ago, state_label=lambda st: STATE_LABELS.get(st, st))
 templates.env.globals.update(settings=settings, year=datetime.now().year)
 
 

@@ -7,7 +7,7 @@
 {% block content %}
 {% with filter_label="Filter by raise date", hidden_name="state", hidden_value=state, clear_url="/incidents" ~ ("?state=" ~ state if state else "") %}{% include "_date_filter.html" %}{% endwith %}
 <nav class="tabs" aria-label="Filter by status">
-  {% for st, label in [('', 'All'), ('open', 'Open'), ('closed', 'Closed'), ('unrouted', 'Unrouted')] %}
+  {% for st, label in [('', 'All'), ('open', 'open'|state_label), ('closed', 'closed'|state_label), ('unrouted', 'unrouted'|state_label)] %}
   <a href="/incidents?{{ {'state': st, 'from': date_from, 'to': date_to}|urlencode }}" {% if st == state %}aria-current="page"{% endif %}>{{ label }}<span class="n">{{ states.values()|sum if not st else states.get(st, 0) }}</span></a>
   {% endfor %}
 </nav>

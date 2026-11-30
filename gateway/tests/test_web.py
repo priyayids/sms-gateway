@@ -428,7 +428,7 @@ def test_excel_export(client, s):
     row = rows[2]
     assert row[2].value == "=HYPERLINK(1)" and row[2].data_type == "s"  # text from the log never runs as a formula
     assert row[3].value == 28.0 and row[4].value == datetime(2026, 10, 30, 23, 30) and row[5].value == datetime(2026, 10, 30, 23, 40)
-    assert (row[6].value, row[7].value, row[8].value) == ("closed", 1, 1)
+    assert (row[6].value, row[7].value, row[8].value) == ("Normal", 1, 1)
     assert len(_xlsx_rows(client, "?state=closed")) == 2
     assert len(_xlsx_rows(client, "?from=2026-10-31&to=2026-10-31")) == 2
 
@@ -902,3 +902,14 @@ def test_notified_counts_real_messages(client, s):
     assert "1 sent" in row and "1 queued" in row and "1 failed" in row and "× sent" not in row
     row = page[page.index(f"/incidents/{next_day.id}\""):]
     assert "no SMS" in row[:row.index("</tr>")]
+
+
+def test_states_show_as_active_and_normal(client, s):
+    late, next_day = _report_data(s)  # closed, and open without a rule
+    s.add(Incident(tag="rX", message="X Hi", state="unrouted", raised_at=next_day.raised_at))
+    s.commit()
+    login(client)
+    page = client.get("/incidents").text
+    assert ">Normal</span>" in page and ">Active</span>" in page and ">Active (no SMS)</span>" in page
+    assert page.count('>Details</a>') == 3  # unrouted rows keep a way into the detail page
+    assert ">Normal</span>" in client.get(f"/incidents/{late.id}").text

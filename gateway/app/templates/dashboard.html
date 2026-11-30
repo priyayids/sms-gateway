@@ -10,13 +10,13 @@
 {% endif %}
 
 <div class="stats">
-  <a class="stat" href="/incidents?state=open"><span class="label">Open alarms</span>
+  <a class="stat" href="/incidents?state=open"><span class="label">Active alarms</span>
     <span class="value {{ 'is-red' if states.get('open') }}">{{ states.get('open', 0) }}</span><span class="hint">waiting for normal</span></a>
   <a class="stat" href="/messages?status=sent"><span class="label">SMS sent today</span>
     <span class="value">{{ sent_today }}</span><span class="hint">{{ health.queued }} queued</span></a>
   <a class="stat" href="/messages?status=failed"><span class="label">Failed SMS</span>
     <span class="value {{ 'is-red' if health.failed }}">{{ health.failed }}</span><span class="hint">after all retries</span></a>
-  <a class="stat" href="/incidents?state=unrouted"><span class="label">Unrouted</span>
+  <a class="stat" href="/incidents?state=unrouted"><span class="label">Active (no SMS)</span>
     <span class="value">{{ states.get('unrouted', 0) }}</span><span class="hint">no group, nobody texted</span></a>
 </div>
 
