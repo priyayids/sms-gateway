@@ -5,6 +5,7 @@ Windows writes UTF-16 LE, IoT View on Linux writes UTF-8; both start with a BOM.
 """
 
 from dataclasses import dataclass
+from functools import lru_cache
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -20,6 +21,8 @@ class AlarmEvent:
     active: bool  # False = normalized
     ack_pending: bool  # False = acknowledged in MConex; the gateway ignores those lines
     normalized_at: datetime | None
+    acked_at: datetime | None = None
+    alarm_type: int | None = None  # field 11: 1 HiHi, 2 Hi, 4 Lo, 8 LoLo, 16 Rate, 32 Dev+, 64 Dev-
 
     @property
     def kind(self) -> str:
@@ -38,8 +41,18 @@ def _ts(d: str, t: str, tz: timezone) -> datetime | None:
     d, t = d.strip(), t.strip()
     if not d or not t:
         return None
+    if len(d) == 10 and d[2] == d[5] == "/" and len(t) >= 8 and t[2] == t[5] == ":":  # dd/mm/yyyy HH:MM:SS[.fff]: slice, ~5x faster
+        frac = t[9:] if len(t) > 9 and t[8] == "." else ""
+        if frac.isdigit() or not frac:
+            return datetime(int(d[6:]), int(d[3:5]), int(d[:2]), int(t[:2]), int(t[3:5]), int(t[6:8]),
+                            int(frac[:6].ljust(6, "0")) if frac else 0, tzinfo=tz)
     fmt = "%d/%m/%Y %H:%M:%S.%f" if "." in t else "%d/%m/%Y %H:%M:%S"
     return datetime.strptime(f"{d} {t}", fmt).replace(tzinfo=tz)
+
+
+@lru_cache(maxsize=64)
+def _tz(bias: int) -> timezone:
+    return timezone(timedelta(minutes=-bias))
 
 
 def parse_line(line: str) -> AlarmEvent | None:
@@ -50,7 +63,7 @@ def parse_line(line: str) -> AlarmEvent | None:
         bias = int(f[22])  # Windows-style bias in minutes: UTC = local + bias
     except ValueError:
         bias = 0
-    tz = timezone(timedelta(minutes=-bias))
+    tz = _tz(bias)
     try:
         raised = _ts(f[1], f[2], tz)
         if raised is None:
@@ -63,6 +76,8 @@ def parse_line(line: str) -> AlarmEvent | None:
             ack_pending=f[5].strip() == "1",
             active=f[6].strip() == "1",
             normalized_at=_ts(f[13], f[14], tz),
+            acked_at=_ts(f[15], f[16], tz),
+            alarm_type=int(f[11]) if f[11].strip().isdigit() else None,
         )
     except ValueError:
         return None

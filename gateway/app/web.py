@@ -1,6 +1,7 @@
 import os
 import string
-from datetime import datetime, timedelta
+from collections.abc import Callable
+from datetime import date, datetime, timedelta
 from types import SimpleNamespace
 from pathlib import Path
 from urllib.parse import quote, urlencode
@@ -14,7 +15,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app import engine, legacy_import, reports
+from app import alarm_history, engine, export_jobs, legacy_import, reports
 from app import settings as cfg
 from app.mconex_project import read_alarm_defs, tag_file
 from app.db import SessionLocal
@@ -179,21 +180,33 @@ def sms_counts(s: Session, incidents) -> dict[tuple[int, str], int]:
 
 @router.get("/")
 def dashboard(request: Request, u: str = Depends(user), s: Session = Depends(db)):
-    open_ = s.scalars(select(Incident).where(Incident.state == "open").order_by(Incident.id.desc())).all()
+    # every alarm not normalized yet, whether or not a group was texted for it
+    open_ = s.scalars(select(Incident).where(Incident.state.in_(("open", "unrouted"))).order_by(Incident.id.desc())).all()
     recent = s.scalars(select(Message).where(Message.legacy_id.is_(None)).order_by(Message.id.desc()).limit(8)).all()
     day_start = utcnow().astimezone(settings.tz).replace(hour=0, minute=0, second=0, microsecond=0)
     sent_today = s.scalar(select(func.count()).where(Message.status == "sent", Message.sent_at >= day_start))
     return page(request, "dashboard.html", user=u, incidents=open_, sms=sms_counts(s, open_), messages=recent,
-                states=counts(s, Incident.state),
                 sent_today=sent_today, health=health_data(s))
 
 
 PAGE_SIZE = 25
+INCIDENT_PAGE_SIZE = 200  # Incidents: alarms per page, or tags per page when grouped by tag
 
 
 def paginate(s: Session, query, request: Request, size: int = PAGE_SIZE):
     """One page of a query's rows (?page=N), plus what the pager and the No. column need."""
     total = s.scalar(select(func.count()).select_from(query.order_by(None).subquery()))
+    pager = _pager(total, request, size)
+    return s.scalars(query.limit(size).offset(pager.start)).all(), pager
+
+
+def paginate_list(items: list, request: Request, size: int = PAGE_SIZE):
+    """Like paginate, for rows already in memory."""
+    pager = _pager(len(items), request, size)
+    return items[pager.start:pager.start + size], pager
+
+
+def _pager(total: int, request: Request, size: int) -> SimpleNamespace:
     pages = max(1, -(-total // size))
     try:
         n = min(max(int(request.query_params.get("page", 1)), 1), pages)
@@ -206,8 +219,7 @@ def paginate(s: Session, query, request: Request, size: int = PAGE_SIZE):
                 links.append(None)  # shown as "…"
             links.append(i)
             prev = i
-    rows = s.scalars(query.limit(size).offset((n - 1) * size)).all()
-    return rows, SimpleNamespace(page=n, pages=pages, total=total, start=(n - 1) * size, size=size, links=links)
+    return SimpleNamespace(page=n, pages=pages, total=total, start=(n - 1) * size, size=size, links=links)
 
 
 def _page_url(request: Request, n: int) -> str:
@@ -232,27 +244,112 @@ def _between(col, date_from: str, date_to: str) -> list:
             + ([col < end.replace(tzinfo=settings.tz)] if end else []))
 
 
+INCIDENT_SORTS = {  # ?sort= -> key; the default direction is newest / A first
+    "active": (lambda r: r.active_at, "desc"),
+    "normalized": (lambda r: r.normalized_at, "desc"),
+    "tag": (lambda r: r.tag.lower(), "asc"),  # inside a tag: newest first, as the accordion shows it
+    "message": (lambda r: (r.message.lower(), r.tag.lower()), "asc"),
+}
+MAX_DAYS = 31  # every page view reads these files: keep a long range from stalling the console
+EXPORT_MAX_DAYS = 366  # the export runs in the background with a progress bar
+
+
+def _range(date_from: str, date_to: str, max_days: int) -> tuple[date, date, bool]:
+    """The days to read: default today; From alone runs to today; at most `max_days` (then clamped=True)."""
+    today = utcnow().astimezone(settings.tz).date()
+    first, last = (d.date() if d else None for d in (_day(date_from), _day(date_to)))
+    first = first or last or today
+    last = last or (today if date_from else first)
+    if last < first:
+        first, last = last, first
+    clamped = (last - first).days >= max_days
+    return first, (first + timedelta(days=max_days - 1) if clamped else last), clamped
+
+
+def _alarm_history(date_from: str, date_to: str, sort: str, direction: str, max_days: int = MAX_DAYS,
+                   progress: Callable[[int, int], None] | None = None) -> SimpleNamespace:
+    """Incidents straight from the MConex .alh files: one row per alarm occurrence, sorted."""
+    first, last, clamped = _range(date_from, date_to, max_days)
+    rows, missing = alarm_history.load(settings.alarm_path, first, last, settings.tz, progress)
+    sort = sort if sort in INCIDENT_SORTS else "active"
+    key, default_dir = INCIDENT_SORTS[sort]
+    direction = direction if direction in ("asc", "desc") else default_dir
+    newest = sorted(rows, key=lambda r: r.active_at, reverse=True)  # tie-break and order inside a tag
+    known = [r for r in newest if key(r) is not None]
+    rows = sorted(known, key=key, reverse=direction == "desc") + [r for r in newest if key(r) is None]  # not normalized yet: last
+    return SimpleNamespace(rows=rows, first=first, last=last, missing=missing, clamped=clamped, sort=sort, dir=direction)
+
+
 @router.get("/incidents")
-def incidents(request: Request, state: str = "", date_from: str = Query("", alias="from"), date_to: str = Query("", alias="to"),
-              u: str = Depends(user), s: Session = Depends(db)):
-    dates = _between(Incident.raised_at, date_from, date_to)
-    q = select(Incident).where(*dates).order_by(Incident.id.desc())
-    if state:
-        q = q.where(Incident.state == state)
-    rows, pager = paginate(s, q, request)
-    return page(request, "incidents.html", user=u, incidents=rows, sms=sms_counts(s, rows), pager=pager, state=state,
-                states=counts(s, Incident.state, *dates), date_from=date_from, date_to=date_to)
+def incidents(request: Request, sort: str = "", dir: str = "", date_from: str = Query("", alias="from"),
+              date_to: str = Query("", alias="to"), u: str = Depends(user)):
+    h = _alarm_history(date_from, date_to, sort, dir)
+    groups = None
+    if h.sort == "tag":  # accordion: one block per tag, paged by tag
+        by_tag: dict[str, list] = {}
+        for r in h.rows:
+            by_tag.setdefault(r.tag, []).append(r)
+        groups, pager = paginate_list([(tag, sorted(rs, key=lambda r: r.active_at, reverse=True)) for tag, rs in by_tag.items()],
+                                      request, size=INCIDENT_PAGE_SIZE)
+        rows = None
+    else:
+        rows, pager = paginate_list(h.rows, request, size=INCIDENT_PAGE_SIZE)
+    export_first, export_last, export_clamped = _range(date_from, date_to, EXPORT_MAX_DAYS)
+    return page(request, "incidents.html", user=u, h=h, rows=rows, groups=groups, pager=pager, date_from=date_from,
+                date_to=date_to, folder_found=settings.alarm_path.is_dir(), export_days=(export_last - export_first).days + 1,
+                export_clamped=export_clamped, export_max_days=EXPORT_MAX_DAYS)
 
 
-@router.get("/incidents/export")  # before /incidents/{iid}
-def export_incidents(state: str = "", date_from: str = Query("", alias="from"), date_to: str = Query("", alias="to"),
-                     u: str = Depends(user), s: Session = Depends(db)):
-    q = select(Incident).where(*_between(Incident.raised_at, date_from, date_to)).order_by(Incident.id.desc())
-    if state:
-        q = q.where(Incident.state == state)
-    sms = {(i, st): n for i, st, n in s.execute(
-        select(Message.incident_id, Message.status, func.count()).group_by(Message.incident_id, Message.status))}
-    return _xlsx_response(reports.incidents_xlsx(s.scalars(q).all(), sms), "incidents")
+def _export_name() -> str:
+    return f"incidents-{utcnow().astimezone(settings.tz):%Y%m%d}.xlsx"
+
+
+@router.get("/incidents/export")  # before /incidents/{iid}; direct download, used without JavaScript and by the smoke tests
+def export_incidents(sort: str = "", dir: str = "", date_from: str = Query("", alias="from"),
+                     date_to: str = Query("", alias="to"), u: str = Depends(user)):
+    h = _alarm_history(date_from, date_to, sort, dir, max_days=EXPORT_MAX_DAYS)
+    return _xlsx_response(reports.incidents_xlsx(h.rows), "incidents")
+
+
+@router.post("/incidents/export/start")
+def start_incident_export(sort: str = Form(""), dir: str = Form(""), date_from: str = Form("", alias="from"),
+                          date_to: str = Form("", alias="to"), u: str = Depends(user)):
+    """Start the export in the background; the page polls /status and fetches /download when it is done."""
+    def work(job: export_jobs.Job) -> bytes:
+        # progress: reading files 0-40 %, sorting 40-42 %, writing the Excel file 42-100 %
+        h = _alarm_history(date_from, date_to, sort, dir, max_days=EXPORT_MAX_DAYS,
+                           progress=lambda n, of: job.report(40 * n / of, f"Reading alarm files: day {n} of {of}"))
+        total = len(h.rows)
+        job.report(42, f"Writing Excel: 0 of {total:,} alarms")
+        return reports.incidents_xlsx(h.rows, progress=lambda n: job.report(42 + 58 * n / max(total, 1),
+                                                                           f"Writing Excel: {n:,} of {total:,} alarms"))
+    try:
+        job = export_jobs.start(u, _export_name(), work)
+    except RuntimeError as e:
+        return JSONResponse({"error": str(e)}, status_code=429)
+    return job.public()
+
+
+@router.get("/incidents/export/{job_id}/status")
+def incident_export_status(job_id: str, u: str = Depends(user)):
+    job = export_jobs.get(job_id, u)
+    return job.public() if job else JSONResponse({"error": "This export is no longer available. Start it again."}, status_code=404)
+
+
+@router.post("/incidents/export/{job_id}/cancel")
+def cancel_incident_export(job_id: str, u: str = Depends(user)):
+    if job := export_jobs.get(job_id, u):
+        job.cancel = True
+    return {"ok": True}
+
+
+@router.get("/incidents/export/{job_id}/download")
+def download_incident_export(job_id: str, u: str = Depends(user)):
+    job = export_jobs.take(job_id, u)
+    if job is None:
+        return back("/incidents", "This export is no longer available. Start it again.", error=True)
+    return Response(job.data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="{job.filename}"'})
 
 
 @router.get("/incidents/{iid}")
@@ -274,7 +371,7 @@ def incident_report(iid: int, u: str = Depends(user), s: Session = Depends(db)):
                     headers={"Content-Disposition": f'attachment; filename="incident-{iid}.pdf"'})
 
 
-ALARM_TYPES = {1: "HiHi", 2: "Hi", 4: "Lo", 8: "LoLo", 16: "Rate", 32: "Dev+", 64: "Dev-"}  # tagl.txt codes
+ALARM_TYPES = alarm_history.ALARM_TYPES  # tagl.txt codes, same as field 11 of the .alh file
 
 
 def _rule_search(q: str) -> list:
@@ -393,7 +490,7 @@ def alarm_groups(request: Request, q: str = "", u: str = Depends(user), s: Sessi
     gone = s.scalar(select(func.count()).select_from(Rule).where(Rule.in_project.is_(False)))
     rules, pager = paginate(s, query, request, size=50)
     return page(request, "alarm_groups.html", user=u, rules=rules, pager=pager, q=q, gone=gone,
-                groups=s.scalars(select(Group).order_by(Group.name)).all(), project=settings.project_path)
+                groups=_ordered_groups(s), project=settings.project_path)
 
 
 @router.post("/alarm-groups")
@@ -409,11 +506,16 @@ async def save_alarm_groups(request: Request, u: str = Depends(user), s: Session
     return back("/alarm-groups" + (f"?q={quote(q)}" if q else ""), f"Saved {len(shown)} alarms")
 
 
+def _ordered_groups(s: Session) -> list[Group]:
+    """Groups in the order set on Contacts. Groups from before ordering existed all sit at 0 and fall back to name order."""
+    return list(s.scalars(select(Group).order_by(Group.position, Group.name)))
+
+
 @router.get("/people")
 def people(request: Request, u: str = Depends(user), s: Session = Depends(db)):
     contacts, pager = paginate(s, select(Contact).order_by(Contact.name), request)
     return page(request, "people.html", user=u, contacts=contacts, pager=pager,
-                everyone=s.scalars(select(Contact).order_by(Contact.name)).all(), groups=s.scalars(select(Group).order_by(Group.name)).all())
+                everyone=s.scalars(select(Contact).order_by(Contact.name)).all(), groups=_ordered_groups(s))
 
 
 @router.post("/contacts")
@@ -455,7 +557,8 @@ def delete_contact(cid: int, u: str = Depends(user), s: Session = Depends(db)):
 @router.post("/groups")
 def create_group(name: str = Form(), description: str = Form(""), u: str = Depends(user), s: Session = Depends(db)):
     try:
-        s.add(Group(name=name.strip(), description=description.strip()))
+        last = s.scalar(select(func.max(Group.position)))
+        s.add(Group(name=name.strip(), description=description.strip(), position=0 if last is None else last + 1))
         s.commit()
     except IntegrityError:
         return back("/people", "That group already exists", error=True)
@@ -471,6 +574,19 @@ def rename_group(gid: int, name: str = Form(), u: str = Depends(user), s: Sessio
         except IntegrityError:
             return back("/people", "That group already exists", error=True)
     return back("/people", "Group renamed")
+
+
+@router.post("/groups/{gid}/move")
+def move_group(gid: int, direction: str = Form(), u: str = Depends(user), s: Session = Depends(db)):
+    groups = _ordered_groups(s)
+    i = next((n for n, g in enumerate(groups) if g.id == gid), None)
+    j = None if i is None else i + (-1 if direction == "up" else 1)
+    if j is not None and 0 <= j < len(groups):
+        groups[i], groups[j] = groups[j], groups[i]
+        for n, g in enumerate(groups):  # renumber all: older groups may share position 0
+            g.position = n
+        s.commit()
+    return back(f"/people#group-{gid}")  # land back on the group just moved
 
 
 @router.post("/groups/{gid}/delete")

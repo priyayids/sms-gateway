@@ -85,7 +85,7 @@ a.back svg { width: 13px; height: 13px; vertical-align: -2px; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 
 /* stats strip */
-.stats { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border: 1px solid var(--rule); margin-bottom: 24px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border: 1px solid var(--rule); margin-bottom: 24px; }
 .stat { display: flex; flex-direction: column; padding: 18px 20px 16px; color: inherit; border-left: 1px solid var(--rule); }
 .stat:first-child { border-left: 0; }
 .stat:hover { background: var(--paper); text-decoration: none; }
@@ -285,4 +285,32 @@ body.bare { background: var(--paper); }
 .rename { display: inline-block; position: relative; }
 .rename summary { list-style: none; }
 .rename summary::-webkit-details-marker { display: none; }
-.rename form { position: absolute; right: 0; top: 100%; z-index: 5; display: flex; gap: 6px; padding: 8px; background: var(--surface); border: 1px solid var(--rule-strong); }
+.rename form { position: absolute; right: 0; top: 100%; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 8px; background: var(--surface); border: 1px solid var(--rule-strong); box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+/* inputs are width:100%, which collapses to nothing in this shrink-to-fit popup: give it a real width */
+.rename form input { flex: none; width: 260px; max-width: 70vw; }
+.rename form .btn { flex: none; }
+/* incidents from the alarm files */
+.badge.st-active { color: var(--red); background: var(--red-bg); }
+.range-note { margin: -4px 0 16px; font-size: 13px; }
+table.incidents td.time { white-space: nowrap; font-size: 13px; }
+th.sortable a { color: inherit; display: inline-flex; gap: 4px; align-items: center; }
+th.sortable a:hover { text-decoration: none; color: var(--ink); }
+th.sortable .sort-mark { font-size: 10px; opacity: .45; }
+th.sortable[aria-sort] .sort-mark { opacity: 1; }
+tr.tag-head td { padding: 0; background: var(--paper); }
+.tag-toggle { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 20px; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.tag-toggle:hover { background: var(--tint); }
+.tag-toggle .chev { display: inline-block; font-size: 11px; color: var(--ink-3); transition: transform .12s; }
+.tag-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.tag-toggle .no { font-family: var(--mono); font-size: 12px; color: var(--ink-3); min-width: 2ch; text-align: right; }
+.tag-toggle .last { margin-left: auto; font-size: 12.5px; }
+.export-dialog { width: min(440px, 92vw); padding: 24px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink); }
+.export-dialog::backdrop { background: rgba(15, 23, 42, .45); }
+.export-dialog h2 { margin: 0 0 6px; font-size: 16px; }
+.export-dialog p { margin: 0 0 12px; }
+.progress { height: 10px; background: var(--tint); overflow: hidden; }
+.progress-bar { height: 100%; width: 0; background: var(--ink); transition: width .3s; }
+.export-pct { margin-top: 8px !important; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+.export-actions { display: flex; justify-content: flex-end; }
+/* inside a table the scroll wrapper would clip a drop-down: open beside the pencil, within the row */
+td .rename form { top: 50%; right: calc(100% + 4px); transform: translateY(-50%); padding: 4px; }

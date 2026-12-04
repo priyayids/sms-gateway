@@ -1,6 +1,6 @@
-{% macro pager(p) %}{% if p and p.total %}
+{% macro pager(p, unit='') %}{% if p and p.total %}
 <nav class="pager" aria-label="Pages">
-  <span class="pager-count">{{ p.start + 1 }}–{{ [p.start + p.size, p.total]|min }} of {{ p.total }}</span>
+  <span class="pager-count">{{ p.start + 1 }}–{{ [p.start + p.size, p.total]|min }} of {{ p.total }}{% if unit %} {{ unit }}{% endif %}</span>
   {% if p.pages > 1 %}
   <span class="pager-pages">
     {% if p.page > 1 %}<a href="{{ page_url(request, p.page - 1) }}" aria-label="Previous page">‹</a>{% else %}<span class="off" aria-hidden="true">‹</span>{% endif %}

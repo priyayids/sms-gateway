@@ -198,7 +198,7 @@ Verified on real DJP files (`docs/samples/`): format `005`, **28 fields**, `|`-s
 
 ### 3.7 Live console
 
-Overview, Incidents, Incident detail and Messages call `GET /api/changes` every 2 s (paused when the tab is hidden).
+Overview, Incident detail and Messages call `GET /api/changes` every 2 s (paused when the tab is hidden).
 It returns a fingerprint of message/incident counts and health. When it changes, the page re-fetches itself and swaps the content. No full reload.
 
 ### 3.8 Startup and first run
@@ -219,7 +219,8 @@ flowchart TD
 
 ### 3.9 Reports
 
-- **Incidents list → Export Excel** (`.xlsx`): every incident matching the status tab and the From/To dates, beyond the 300 shown on the page. Dates filter on the raise time, as whole days in the site's time zone. Columns: ID, tag, message, value, raised, normalized, status, SMS sent, SMS failed. Alarms in a flood summary show 0 SMS, because a summary isn't linked to one incident.
+- **Incidents** is read straight from the `.alh` files (`app/alarm_history.py`), not from the database. Lines with the same tag, message and raise time are one alarm: one row with its active, normalized and acknowledged times (normalize and ack can come in either order; the ack may never come). Status: *Active*, *Active, acknowledged*, *Normal, not acknowledged*, *Normal, acknowledged*. From/To pick alarms by active day in the site's time zone (default today, at most 31 days); the file of the day after *To* is read too, so an alarm that cleared after midnight is complete. Tag, message, active and normalized time are sortable; sorted by tag, rows fold into one block per tag.
+- **Incidents → Export Excel** (`.xlsx`): every row matching the status tab, dates and sort, not just the page. Columns: No., tag, alarm message, type, status, active, normalized and acknowledged time.
 - **Incident detail → PDF report**: the incident's details and SMS history.
 
 ---
@@ -509,7 +510,7 @@ Changes apply immediately, except the web port (restart).
 | Console window / stdout | Same lines, when run by hand |
 | **Overview** page | Alarm feed lag, router, SIM/network, queue, loop errors |
 | **Messages** page | Every SMS with status, attempts, router error; *Retry* on failed |
-| **Incidents** page | Every alarm occurrence and when it cleared; Excel and PDF reports |
+| **Incidents** page | Every alarm in the MConex alarm files: active, normalized and acknowledged times; Excel export |
 | `GET /healthz` | Machine-readable status for an external monitor |
 
 Format: `2026-11-04 14:05:01,123 INFO app.engine: incident #2 opened: rT2 / T2 Hi Alarm DC lama (rule #555)`

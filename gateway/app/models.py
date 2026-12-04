@@ -50,7 +50,7 @@ class Contact(Base):
     name: Mapped[str] = mapped_column(String(100))
     phone: Mapped[str] = mapped_column(String(20), unique=True)  # E.164, e.g. +6281234567890
     active: Mapped[bool] = mapped_column(default=True)
-    groups: Mapped[list["Group"]] = relationship(secondary=group_members, back_populates="members")
+    groups: Mapped[list["Group"]] = relationship(secondary=group_members, back_populates="members", order_by="[Group.position, Group.name]")
 
 
 class Group(Base):
@@ -58,6 +58,7 @@ class Group(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(100), unique=True)
     description: Mapped[str] = mapped_column(String(255), default="")
+    position: Mapped[int] = mapped_column(default=0)  # set on Contacts; Alarm groups shows columns in this order (ties: by name)
     members: Mapped[list[Contact]] = relationship(secondary=group_members, back_populates="groups")
 
     def phones(self) -> list[str]:
@@ -73,7 +74,7 @@ class Rule(Base):
     enabled: Mapped[bool] = mapped_column(default=True)
     alarm_type: Mapped[int | None] = mapped_column(default=None)  # set by Import: tag + type find the alarm after a reword
     in_project: Mapped[bool | None] = mapped_column(default=None)  # set by Import: still defined in the MConex project?
-    groups: Mapped[list[Group]] = relationship(secondary=rule_groups)
+    groups: Mapped[list[Group]] = relationship(secondary=rule_groups, order_by=[Group.position, Group.name])
 
 
 STATE_LABELS = {"open": "Active", "closed": "Normal", "unrouted": "Active (no SMS)"}  # DB value -> what people see

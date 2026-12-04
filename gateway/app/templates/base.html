@@ -58,6 +58,20 @@
     </footer>
   </div>
 </div>
+<script>
+  // rename popups: open with the current name selected so typing replaces it; one open at a time; Esc closes
+  document.addEventListener('toggle', e => {
+    const d = e.target;
+    if (!d.matches?.('details.rename') || !d.open) return;
+    document.querySelectorAll('details.rename[open]').forEach(o => { if (o !== d) o.open = false; });
+    const input = d.querySelector('input[name=name]');
+    if (input) { input.focus(); input.select(); }
+  }, true);
+  document.addEventListener('keydown', e => {
+    const d = e.key === 'Escape' && e.target.closest?.('details.rename');
+    if (d) { d.open = false; d.querySelector('summary').focus(); }
+  });
+</script>
 {% if live %}
 <script>
   // live update: poll a tiny fingerprint, re-render the page content only when something changed

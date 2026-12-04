@@ -1,18 +1,139 @@
 {% extends "base.html" %}
-{% set live = true %}
 {% set title = "Incidents" %}
 {% from "_icons.html" import icon %}
-{% block subtitle %}<p>Every alarm the gateway has seen from MConex, newest first.</p>{% endblock %}
-{% block actions %}<a class="btn btn-secondary" href="/incidents/export?{{ {'state': state, 'from': date_from, 'to': date_to}|urlencode }}">{{ icon('download') }} Export Excel</a>{% endblock %}
+{% from "_pager.html" import pager as pager_nav with context %}
+{% set keep = {'from': date_from, 'to': date_to, 'sort': h.sort, 'dir': h.dir} %}
+{% macro url(changes) %}/incidents?{{ dict(keep, **changes)|dictsort|selectattr(1)|list|urlencode }}{% endmacro %}
+{% macro th_sort(key, label, extra='') %}
+  {% set on = h.sort == key %}
+  {% set next_dir = ('asc' if h.dir == 'desc' else 'desc') if on else ('desc' if key in ('active', 'normalized') else 'asc') %}
+  <th class="sortable{{ ' ' ~ extra if extra }}" {% if on %}aria-sort="{{ 'ascending' if h.dir == 'asc' else 'descending' }}"{% endif %}>
+    <a href="{{ url({'sort': key, 'dir': next_dir, 'page': ''}) }}" title="Sort by {{ label|lower }}">{{ label }}<span class="sort-mark" aria-hidden="true">{{ ('▲' if h.dir == 'asc' else '▼') if on else '↕' }}</span></a></th>
+{% endmacro %}
+{% macro cells(r, n) %}
+  <td class="no">{{ n }}</td>
+  <td><span class="tag">{{ r.tag }}</span></td>
+  <td><div class="row-title">{{ r.message }}</div></td>
+  <td class="time">{{ r.active_at|local }}</td>
+  <td class="time">{{ r.normalized_at|local or ('normal, time not logged' if r.normalized else '') }}</td>
+  <td class="time">{{ r.acked_at|local or ('acknowledged, time not logged' if r.acked else '') }}</td>
+{% endmacro %}
+
+{% block subtitle %}<p>Every alarm in the MConex alarm files, one row per alarm: when it became active, normalized and was acknowledged.</p>{% endblock %}
+{% block actions %}<a class="btn btn-secondary" id="export-btn" href="/incidents/export?{{ keep|dictsort|selectattr(1)|list|urlencode }}"
+  title="Up to {{ export_max_days }} days, the whole chosen range">{{ icon('download') }} Export Excel</a>{% endblock %}
 {% block content %}
-{% with filter_label="Filter by raise date", hidden_name="state", hidden_value=state, clear_url="/incidents" ~ ("?state=" ~ state if state else "") %}{% include "_date_filter.html" %}{% endwith %}
-<nav class="tabs" aria-label="Filter by status">
-  {% for st, label in [('', 'All'), ('open', 'open'|state_label), ('closed', 'closed'|state_label), ('unrouted', 'unrouted'|state_label)] %}
-  <a href="/incidents?{{ {'state': st, 'from': date_from, 'to': date_to}|urlencode }}" {% if st == state %}aria-current="page"{% endif %}>{{ label }}<span class="n">{{ states.values()|sum if not st else states.get(st, 0) }}</span></a>
-  {% endfor %}
-</nav>
-{% if state == 'unrouted' %}
-<div class="alert warn">These alarms match no rule, so nobody was texted. Use <b>Assign group</b> to choose who gets them.</div>
+{% with filter_label="Filter by active date", hidden_fields={'sort': h.sort, 'dir': h.dir}, clear_url="/incidents" %}{% include "_date_filter.html" %}{% endwith %}
+
+<p class="faint range-note">Alarms that became active {% if h.first == h.last %}on {{ h.first.strftime('%d %b %Y') }}{% else %}from {{ h.first.strftime('%d %b %Y') }} to {{ h.last.strftime('%d %b %Y') }}{% endif %}.
+  Normalize and acknowledge times are also read from the next day's file.</p>
+{% if not folder_found %}
+<div class="alert warn">{{ icon('alert') }}<div>Alarm folder not found: <code>{{ settings.alarm_path }}</code>. {% if request.session.get('role') == 'superadmin' %}Set it in <a href="/settings">Settings</a>.{% else %}Ask the superadmin to set it in Settings.{% endif %}</div></div>
+{% elif h.missing %}
+<div class="alert warn">{{ icon('alert') }}<div>No alarm file for {{ h.missing|length }} day{{ 's' if h.missing|length != 1 }}:
+  {% for d in h.missing[:10] %}{{ d.strftime('%d %b %Y') }}{{ ', ' if not loop.last }}{% endfor %}{% if h.missing|length > 10 %} and {{ h.missing|length - 10 }} more{% endif %}.</div></div>
 {% endif %}
-<section class="card">{% include "_incidents_table.html" %}</section>
+{% if h.clamped %}
+<div class="alert warn">{{ icon('alert') }}<div>The table shows the first {{ h.last.toordinal() - h.first.toordinal() + 1 }} days only.
+  <b>Export Excel</b> covers {{ 'the first ' ~ export_max_days ~ ' days' if export_clamped else 'all ' ~ export_days ~ ' days' }} of the chosen range.</div></div>
+{% endif %}
+<dialog id="export-dialog" class="export-dialog" aria-labelledby="export-title">
+  <h2 id="export-title">Exporting incidents</h2>
+  <p class="faint" id="export-step">Starting</p>
+  <div class="progress" role="progressbar" aria-labelledby="export-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="progress-bar" id="export-bar"></div></div>
+  <p class="export-pct" id="export-pct">0%</p>
+  <p class="bad-text" id="export-error" hidden></p>
+  <div class="export-actions"><button type="button" class="btn btn-secondary btn-sm" id="export-cancel">Cancel</button></div>
+</dialog>
+
+<section class="card">
+  {% if rows or groups %}
+  {% if groups %}
+  <div class="card-head"><span class="sub">Grouped by tag. Click a tag to show or hide its alarms.</span>
+    <div class="toolbar"><button type="button" class="btn btn-ghost btn-sm" data-all="open">Expand all</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-all="close">Collapse all</button></div></div>
+  {% endif %}
+  <div class="table-wrap">
+  <table class="incidents">
+    <thead><tr><th class="no">No.</th>{{ th_sort('tag', 'Tag') }}{{ th_sort('message', 'Alarm message') }}
+      {{ th_sort('active', 'Active time') }}{{ th_sort('normalized', 'Normalized time') }}<th>Acknowledged time</th></tr></thead>
+    {% if groups %}
+    {% for tag, items in groups %}
+    {% set gid = 'g' ~ loop.index %}
+    <tbody class="tag-group">
+      <tr class="tag-head"><td colspan="6">
+        <button type="button" class="tag-toggle" aria-expanded="false" aria-controls="{{ gid }}">
+          <span class="chev" aria-hidden="true">{{ icon('chevron') }}</span>
+          <span class="no">{{ pager.start + loop.index }}</span>
+          <b>{{ tag }}</b>
+          <span class="faint">{{ items|length }} alarm{{ 's' if items|length != 1 }}</span>
+          {% set still = items|selectattr('normalized', 'false')|list|length %}
+          {% if still %}<span class="badge st-active">{{ still }} still active</span>{% endif %}
+          <span class="faint last">last active {{ items[0].active_at|local }}</span>
+        </button></td></tr>
+    </tbody>
+    <tbody id="{{ gid }}" class="tag-rows" hidden>
+      {% for r in items %}<tr>{{ cells(r, loop.index) }}</tr>{% endfor %}
+    </tbody>
+    {% endfor %}
+    {% else %}
+    <tbody>
+      {% for r in rows %}<tr>{{ cells(r, pager.start + loop.index) }}</tr>{% endfor %}
+    </tbody>
+    {% endif %}
+  </table>
+  </div>
+  {{ pager_nav(pager, 'tags' if groups else 'alarms') }}
+  {% else %}
+  <div class="empty">{{ icon('check-circle') }}<b>No alarms</b>Nothing in the alarm files for the chosen days.</div>
+  {% endif %}
+</section>
+<script>
+  // tag accordion: each tag's rows open and close on their own; Expand all / Collapse all do every tag on the page
+  const setGroup = (btn, open) => { btn.setAttribute('aria-expanded', open); document.getElementById(btn.getAttribute('aria-controls')).hidden = !open; };
+  document.querySelectorAll('.tag-toggle').forEach(b => b.addEventListener('click', () => setGroup(b, b.getAttribute('aria-expanded') !== 'true')));
+  document.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', () =>
+    document.querySelectorAll('.tag-toggle').forEach(t => setGroup(t, b.dataset.all === 'open'))));
+
+  // Export: runs in the background (up to a year of files) while this dialog shows its progress, then downloads
+  (() => {
+    const btn = document.getElementById('export-btn'), dlg = document.getElementById('export-dialog');
+    const $ = id => document.getElementById(id);
+    let job = null, timer = null;
+    const show = (pct, step) => {
+      $('export-bar').style.width = pct + '%'; $('export-pct').textContent = Math.floor(pct) + '%'; $('export-step').textContent = step;
+      dlg.querySelector('.progress').setAttribute('aria-valuenow', Math.floor(pct));
+    };
+    const fail = msg => { clearInterval(timer); $('export-error').textContent = msg; $('export-error').hidden = false; $('export-cancel').textContent = 'Close'; job = null; };
+    const json = async r => { try { return await r.json(); } catch { return {error: 'Your session ended. Sign in again, then retry.'}; } };
+    async function poll() {
+      const id = job;
+      if (!id) return;
+      const r = await fetch('/incidents/export/' + id + '/status', {cache: 'no-store'}), s = await json(r);
+      if (job !== id) return;  // finished, cancelled or restarted while this check was on its way
+      if (s.error && !s.state) return fail(s.error);
+      show(s.percent, s.step);
+      if (s.state === 'done') {
+        clearInterval(timer); show(100, 'Done. Your download is starting.');
+        location.href = '/incidents/export/' + job + '/download'; job = null;
+        setTimeout(() => dlg.close(), 1500);
+      } else if (s.state === 'error') fail('The export failed: ' + s.error);
+      else if (s.state === 'cancelled') dlg.close();
+    }
+    btn.addEventListener('click', async e => {
+      e.preventDefault();
+      $('export-error').hidden = true; $('export-cancel').textContent = 'Cancel'; show(0, 'Starting'); dlg.showModal();
+      const r = await fetch('/incidents/export/start', {method: 'POST', body: new URLSearchParams(new URL(btn.href).searchParams)});
+      const s = await json(r);
+      if (!s.id) return fail(s.error || 'The export could not start.');
+      job = s.id; timer = setInterval(poll, 500);
+    });
+    $('export-cancel').addEventListener('click', () => {
+      if (job) fetch('/incidents/export/' + job + '/cancel', {method: 'POST'});
+      clearInterval(timer); job = null; dlg.close();
+    });
+    dlg.addEventListener('cancel', e => { e.preventDefault(); $('export-cancel').click(); });  // Esc = Cancel
+  })();
+</script>
 {% endblock %}

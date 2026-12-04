@@ -63,5 +63,14 @@ def test_end_offset_and_truncation(tmp_path):
     assert read_new(f, end) == ([], f.stat().st_size)
 
 
+def test_fast_time_parsing_matches_strptime():
+    from app.alarm_file import _ts
+    for d, t in (("29/10/2026", "14:37:08.007"), ("01/02/2012", "00:00:00"), ("31/12/2026", "23:59:59.9"),
+                 ("05/06/2026", "07:08:09.123456"), ("05/06/2026", " 07:08:09.5 ")):
+        fmt = "%d/%m/%Y %H:%M:%S.%f" if "." in t else "%d/%m/%Y %H:%M:%S"
+        assert _ts(d, t, WIB) == datetime.strptime(f"{d} {t.strip()}", fmt).replace(tzinfo=WIB), (d, t)
+    assert _ts("", "10:00:00", WIB) is None and _ts("1/2/2026", "1:02:03", WIB) == datetime(2026, 2, 1, 1, 2, 3, tzinfo=WIB)
+
+
 def test_file_name():
     assert file_name(datetime(2026, 10, 30).date()) == "al261030.alh"

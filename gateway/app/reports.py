@@ -1,68 +1,83 @@
 """Downloadable reports: incidents, messages and the SIM inbox as Excel, one incident as PDF."""
 
-import math
+from collections.abc import Callable
 from datetime import datetime
 from io import BytesIO
 from xml.sax.saxutils import escape
 
 from openpyxl import Workbook
+from openpyxl.cell import WriteOnlyCell
 from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Font
+from openpyxl.utils import get_column_letter
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+from app.alarm_history import AlarmRow
 from app.models import STATE_LABELS, Incident, Message
 from app.settings import settings
 
-XLSX_COLUMNS = (("ID", 8), ("Tag", 16), ("Message", 44), ("Value", 10), ("Raised", 20), ("Normalized", 20),
-                ("Status", 11), ("SMS sent", 10), ("SMS failed", 10))
+XLSX_COLUMNS = (("No.", 7), ("Tag", 16), ("Alarm message", 44), ("Active time", 20),
+                ("Normalized time", 20), ("Acknowledged time", 20))
 XLSX_TIME = "dd/mm/yyyy hh:mm:ss"
+PROGRESS_EVERY = 2000
 
 
 def _site_time(ts: datetime | None) -> datetime | None:
     return ts.astimezone(settings.tz).replace(tzinfo=None) if ts else None  # Excel has no time zones
 
 
-def _number(value: str) -> float | str:
-    try:
-        n = float(value)
-    except ValueError:
-        return value
-    return n if math.isfinite(n) else value
+def _xlsx(title: str, columns: tuple, rows, text: tuple = (), times: tuple = (),
+          progress: Callable[[int], None] | None = None) -> bytes:
+    """One sheet with a bold frozen header and a filter. `text`/`times` are 1-based column numbers.
 
-
-def _xlsx(title: str, columns: tuple, rows, text: tuple = (), times: tuple = ()) -> bytes:
-    """One sheet with a bold frozen header and a filter. `text`/`times` are 1-based column numbers."""
-    wb = Workbook()
-    ws = wb.active
-    ws.title = title
-    ws.append([name for name, _ in columns])
-    for cell, (_, width) in zip(ws[1], columns):
-        cell.font = Font(bold=True)
-        ws.column_dimensions[cell.column_letter].width = width
+    Streams rows (write-only workbook): each row is written once, so a year of alarms takes seconds, not hours.
+    `progress(rows written)` is called every PROGRESS_EVERY rows.
+    """
+    wb = Workbook(write_only=True)
+    ws = wb.create_sheet(title)
+    for n, (_, width) in enumerate(columns, 1):
+        ws.column_dimensions[get_column_letter(n)].width = width
     ws.freeze_panes = "A2"
+    bold = Font(bold=True)
+    ws.append([_cell(ws, name, font=bold) for name, _ in columns])
+    count = 0
     for values in rows:
-        ws.append([None if n in text else v for n, v in enumerate(values, 1)])
-        row = ws.max_row
+        out = list(values)
         for col in text:
-            cell = ws.cell(row, col, ILLEGAL_CHARACTERS_RE.sub("", values[col - 1] or ""))
-            cell.data_type = "s"  # text from alarms, SMS or the SIM must never run as a formula
+            s = ILLEGAL_CHARACTERS_RE.sub("", out[col - 1] or "")
+            if s.startswith("="):  # text from alarms, SMS or the SIM must never run as a formula
+                s = _cell(ws, s)
+                s.data_type = "s"
+            out[col - 1] = s or None
         for col in times:
-            ws.cell(row, col).number_format = XLSX_TIME
-    ws.auto_filter.ref = ws.dimensions
-    out = BytesIO()
-    wb.save(out)
-    return out.getvalue()
+            if out[col - 1] is not None:
+                out[col - 1] = _cell(ws, out[col - 1], number_format=XLSX_TIME)
+        ws.append(out)
+        count += 1
+        if progress and count % PROGRESS_EVERY == 0:
+            progress(count)
+    ws.auto_filter.ref = f"A1:{get_column_letter(len(columns))}{count + 1}"
+    buf = BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
 
 
-def incidents_xlsx(incidents: list[Incident], sms: dict[tuple[int, str], int]) -> bytes:
-    """`sms` counts messages by (incident id, status)."""
-    return _xlsx("Incidents", XLSX_COLUMNS, ([i.id, i.tag, i.message, _number(i.value), _site_time(i.raised_at),
-                                             _site_time(i.normalized_at), STATE_LABELS.get(i.state, i.state), sms.get((i.id, "sent"), 0),
-                                             sms.get((i.id, "failed"), 0)] for i in incidents), text=(2, 3), times=(5, 6))
+def _cell(ws, value, **style) -> WriteOnlyCell:
+    c = WriteOnlyCell(ws, value=value)
+    for k, v in style.items():
+        setattr(c, k, v)
+    return c
+
+
+def incidents_xlsx(rows: list[AlarmRow], progress: Callable[[int], None] | None = None) -> bytes:
+    """Incidents compiled from the alarm files, in the order the page shows them."""
+    return _xlsx("Incidents", XLSX_COLUMNS, ([n, r.tag, r.message, _site_time(r.active_at), _site_time(r.normalized_at),
+                                             _site_time(r.acked_at)] for n, r in enumerate(rows, 1)),
+                 text=(2, 3), times=(4, 5, 6), progress=progress)
 
 
 MESSAGE_COLUMNS = (("ID", 8), ("Time", 20), ("Number", 18), ("Message", 60), ("Status", 10), ("Attempts", 10),

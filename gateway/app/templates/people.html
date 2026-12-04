@@ -53,10 +53,17 @@
       </form>
     </section>
     {% for g in groups %}
-    <section class="card">
+    <section class="card" id="group-{{ g.id }}">
       <div class="card-head">
         <div><h2>{{ g.name }}</h2>{% if g.description %}<div class="sub">{{ g.description }}</div>{% endif %}</div>
-        <div class="actions"><details class="rename"><summary class="btn btn-ghost btn-sm" aria-label="Rename group {{ g.name }}">{{ icon('pen') }}</summary>
+        <div class="actions">
+          {% if groups|length > 1 %}
+          <form class="inline" method="post" action="/groups/{{ g.id }}/move"><input type="hidden" name="direction" value="up">
+            <button class="btn btn-ghost btn-sm" {% if loop.first %}disabled{% endif %} title="Move up: earlier column in Alarm groups" aria-label="Move group {{ g.name }} up">{{ icon('arrow-up') }}</button></form>
+          <form class="inline" method="post" action="/groups/{{ g.id }}/move"><input type="hidden" name="direction" value="down">
+            <button class="btn btn-ghost btn-sm" {% if loop.last %}disabled{% endif %} title="Move down: later column in Alarm groups" aria-label="Move group {{ g.name }} down">{{ icon('arrow-down') }}</button></form>
+          {% endif %}
+          <details class="rename"><summary class="btn btn-ghost btn-sm" aria-label="Rename group {{ g.name }}">{{ icon('pen') }}</summary>
           <form method="post" action="/groups/{{ g.id }}/rename"><input name="name" value="{{ g.name }}" required aria-label="New name for {{ g.name }}">
             <button class="btn btn-secondary btn-sm">Save</button></form></details>
         <form class="inline" method="post" action="/groups/{{ g.id }}/delete" onsubmit="return confirm('Delete group {{ g.name }}? Rules lose this group.')">

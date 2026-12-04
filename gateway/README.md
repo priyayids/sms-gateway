@@ -73,7 +73,7 @@ Then:
 | **Overview** | **Operational**, with the network `Registered` |
 | **Settings → Test SMS** to your phone | Arrives within seconds |
 | A real MConex alarm that has a group, then let it return to normal | Alarm SMS within about 5 seconds, then the back-to-normal SMS. **These go to the alarm's real recipients** |
-| **Incidents**: Export Excel, then open an incident and download the PDF report | Both open |
+| **Incidents** shows today's alarms from the MConex alarm file; Export Excel. Then on **Overview** open an active alarm and download its PDF report | All open |
 | Reboot the server **without logging in**, then open `http://<server-ip>:8001` from another PC | The console works and Overview is Operational |
 
 If an old SMS system is still running, switch it off only after these pass. Until then, a real alarm can send two SMS. For DJP, see the [runbook](../docs/DEPLOY-WINDOWS.md).
@@ -201,7 +201,7 @@ Tables are described in [PROJECT.md](../docs/PROJECT.md#4-data-model).
 | Console doesn't open at all | Read the end of `logs\gateway.log`. `file is not a database`: `smsgw.db` is damaged, so restore a backup. Port in use: the installer names the port, so close the other program or change `web_port` |
 | `database is locked` in the log | Another program has `smsgw.db` open, such as DB Browser or antivirus. Close it, and work on a copy |
 | **Alarm folder not reachable** | Wrong project folder, or a mapped drive. Use a local path |
-| Alarm feed is fine but no incidents | MConex has written no alarm today, or the alarm has no group (see **Incidents → Unrouted**) |
+| Alarm feed is fine but no incidents | MConex has written no alarm today, or the alarm has no group (see **Alarm groups → Summary**, *No group*) |
 | Message `failed` | Read the error on **Messages**. `Router not reachable`: network. `login failed`: router user or password |
 | `/healthz` returns 503 and Overview says `Searching` | The modem isn't registered, so SMS can't go out. Check the antennas and router position, then try the SIM in a phone |
 | SMS late, or stuck on `queued` with `The read operation timed out` | The router didn't answer within 15 s, usually a weak signal. The gateway retries after 30 s, 1, 2, 5 and 10 min, then marks it `failed`. Check the antennas and position |
@@ -243,7 +243,7 @@ Health: `GET /api/modems/status` once a minute.
 | Why didn't someone get an SMS? | Messages page: status, attempts, router error. Failed messages can be retried |
 | Received SMS | **Messages → Inbox**: live from the router's SIM. Delete one message or all of them, after a confirmation; it can't be undone |
 | SIM credit | **Settings → SIM credit → Check credit**, or put the SIM in a phone and dial `*888#` (Telkomsel) |
-| Reports | **Incidents** and **Messages** (every tab, Inbox too): filter, then *Export Excel*. Each incident has a *PDF report* |
+| Reports | **Incidents** and **Messages** (every tab, Inbox too): filter, then *Export Excel*. Each incident's detail page (from Overview or Messages) has a *PDF report* |
 | Old SMS log (2012 gateway) | **Settings → Import old SMS log**: upload the `sentitems.sql` export (unpack a `.rar` first). The SMS appear in **Messages** marked *old system*; filter a month to see its total |
 | Logs | `logs\gateway.log` next to the exe |
 
@@ -268,6 +268,7 @@ uv run pytest -q     # uses a temporary database and docs/samples/*.alh
 | `app/workers.py` | Watcher / tick / sender loops (threads), retry with backoff, health info |
 | `app/rut240.py` | Router REST client (login token, send, modem status) |
 | `app/web.py` + `templates/` | Admin pages, `/healthz` |
+| `app/alarm_history.py` | Incidents page: compiles the `.alh` files into one row per alarm |
 | `app/reports.py` | Incidents Excel export, incident PDF report |
 | `app/db.py`, `app/models.py` | SQLite connection and locking; tables |
 | `app/cli.py` | `init-db`, `create-user`, `router-status`, `simulate` |

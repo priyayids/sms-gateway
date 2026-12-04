@@ -399,6 +399,89 @@ def _report_data(s):
     return late, next_day
 
 
+def _alh(tag, raised, ack_pending, active, norm="", ack="", msg=None, typ=2):
+    d, t = raised.split()
+    nd, nt = norm.split() if norm else ("", "")
+    ad, at = ack.split() if ack else ("", "")
+    return (f"005|{d}|{t}|{tag}|{msg or tag + ' Hi'}|{ack_pending}|{active}|28.000000|1|0|a|{typ}|1|{nd}|{nt}|{ad}|{at}|"
+            f"support| |support|PC|28.000000|-420|0|1:0:0:{typ}| ||")
+
+
+@pytest.fixture
+def alarm_files(tmp_path, monkeypatch):
+    """30 Oct: rT2 normalized then acked, bDoor still active, =EVIL normalized only (acked on 31 Oct), rT2 again acked only.
+    31 Oct: rH2 Lo active. 1 Nov: an ack for bDoor (two days later, so never read for 30 Oct)."""
+    from app.settings import settings
+    def write(day, *lines):
+        (tmp_path / f"al{day}.alh").write_bytes(("﻿Alarm Summary\n" + "".join(x + "\n" for x in lines)).encode("utf-16-le"))
+    write("261030", _alh("rT2", "30/10/2026 08:00:00.000", 1, 1),
+          _alh("rT2", "30/10/2026 08:00:00.000", 1, 0, norm="30/10/2026 08:05:00.000"),
+          _alh("rT2", "30/10/2026 08:00:00.000", 0, 0, norm="30/10/2026 08:05:00.000", ack="30/10/2026 08:09:00.000"),
+          _alh("bDoor", "30/10/2026 09:00:00.000", 1, 1, msg="Door open"),
+          _alh("aEvil", "30/10/2026 23:30:00.000", 1, 1, msg="=HYPERLINK(1)"),
+          _alh("aEvil", "30/10/2026 23:30:00.000", 1, 0, msg="=HYPERLINK(1)", norm="30/10/2026 23:40:00.000"),
+          _alh("rT2", "30/10/2026 12:00:00.000", 1, 1), _alh("rT2", "30/10/2026 12:00:00.000", 0, 1, ack="30/10/2026 12:01:00.000"))
+    write("261031", _alh("aEvil", "30/10/2026 23:30:00.000", 0, 0, msg="=HYPERLINK(1)", norm="30/10/2026 23:40:00.000",
+                         ack="31/10/2026 07:00:00.000"),
+          _alh("rH2", "31/10/2026 00:30:00.000", 1, 1, msg="H2 Lo", typ=4))
+    write("261101", _alh("bDoor", "30/10/2026 09:00:00.000", 0, 1, msg="Door open", ack="01/11/2026 10:00:00.000"))
+    monkeypatch.setattr(settings, "alarm_dir", str(tmp_path))
+    return tmp_path
+
+
+def _rows(page):
+    body = page[page.index("<tbody"):page.index("</table>")]
+    return [r for r in body.split("<tr")[1:]]
+
+
+def test_incidents_compile_the_alarm_files(client, alarm_files):
+    login(client)
+    page = client.get("/incidents?from=2026-10-30&to=2026-10-30").text
+    rows = _rows(page)
+    assert len(rows) == 4 and "rH2" not in page  # rH2 became active on the 31st
+    times = [re.findall(r'<td class="time">([^<]*)</td>', r) for r in rows]  # active, normalized, acknowledged; blank = not yet
+    assert times == [["30 Oct 2026, 23:30:00", "30 Oct 2026, 23:40:00", "31 Oct 2026, 07:00:00"],  # ack from the next day's file
+                     ["30 Oct 2026, 12:00:00", "", "30 Oct 2026, 12:01:00"],  # acknowledged, still active
+                     ["30 Oct 2026, 09:00:00", "", ""],  # its ack is two days later: not read
+                     ["30 Oct 2026, 08:00:00", "30 Oct 2026, 08:05:00", "30 Oct 2026, 08:09:00"]]
+    assert "=HYPERLINK(1)" in rows[0] and "bDoor" in rows[2]
+    assert ">All<" not in page and "Status" not in page and ">Type<" not in page and "Active, acknowledged" not in page
+    assert 'value="2026-10-30"' in page and "from=2026-10-30" in page  # kept in the sort links and Excel link
+    assert client.get("/incidents?from=&to=").status_code == 200  # the form sends empty fields; default is today
+
+
+def test_incidents_sort_by_column(client, alarm_files):
+    login(client)
+    base = "/incidents?from=2026-10-30&to=2026-10-31"
+    def tags(q):
+        return [r.split('class="tag">')[1].split("<")[0] for r in _rows(client.get(base + q).text) if 'class="tag">' in r]
+    assert tags("&sort=active&dir=asc") == ["rT2", "bDoor", "rT2", "aEvil", "rH2"]
+    assert tags("&sort=message&dir=asc")[:2] == ["aEvil", "bDoor"]  # "=HYPERLINK(1)", "Door open"
+    norm = tags("&sort=normalized&dir=desc")
+    assert norm[:2] == ["aEvil", "rT2"] and set(norm[2:]) == {"bDoor", "rT2", "rH2"}  # not normalized yet: last, either way
+    assert tags("&sort=normalized&dir=asc")[:2] == ["rT2", "aEvil"]
+
+
+def test_incidents_grouped_by_tag(client, alarm_files):
+    login(client)
+    page = client.get("/incidents?from=2026-10-30&to=2026-10-31&sort=tag&dir=asc").text
+    heads = [h.split("<b>")[1].split("</b>")[0] for h in page.split('class="tag-toggle"')[1:]]
+    assert heads == ["aEvil", "bDoor", "rH2", "rT2"]
+    t2 = page[page.index("<b>rT2</b>"):]
+    assert "2 alarms" in t2[:t2.index("</button>")] and "Expand all" in page and "of 4 tags" in page
+    assert page.count('class="tag-rows" hidden') == 4  # collapsed until clicked
+    page = client.get("/incidents?from=2026-10-30&to=2026-10-31&sort=tag&dir=desc").text
+    assert [h.split("<b>")[1].split("</b>")[0] for h in page.split('class="tag-toggle"')[1:]] == ["rT2", "rH2", "bDoor", "aEvil"]
+
+
+def test_incidents_warn_about_missing_files(client, alarm_files, tmp_path):
+    from app.settings import settings
+    login(client)
+    assert "No alarm file for 2 days" in client.get("/incidents?from=2026-10-28&to=2026-10-30").text
+    settings.alarm_dir = str(tmp_path / "nowhere")
+    assert "Alarm folder not found" in client.get("/incidents").text
+
+
 def _xlsx_rows(client, query=""):
     r = client.get("/incidents/export" + query)
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/vnd.openxmlformats")
@@ -407,39 +490,92 @@ def _xlsx_rows(client, query=""):
     return list(sheet.iter_rows())
 
 
-def test_incident_date_filter_uses_local_days(client, s):
-    late, next_day = _report_data(s)
-    login(client)
-    page = client.get("/incidents?from=2026-10-30&to=2026-10-30").text
-    assert f"/incidents/{late.id}" in page and f"/incidents/{next_day.id}" not in page
-    assert 'value="2026-10-30"' in page and "from=2026-10-30" in page  # kept in the tabs and the Excel link
-    page = client.get("/incidents?from=2026-10-31&state=closed").text
-    assert f"/incidents/{late.id}" not in page
-    assert client.get("/incidents?from=&to=").status_code == 200  # the form sends empty fields
-
-
-def test_excel_export(client, s):
-    late, next_day = _report_data(s)
+def test_excel_export(client, alarm_files):
     assert client.get("/incidents/export", follow_redirects=False).status_code == 303  # needs login
     login(client)
-    rows = _xlsx_rows(client)
-    assert [c.value for c in rows[0]] == ["ID", "Tag", "Message", "Value", "Raised", "Normalized", "Status", "SMS sent", "SMS failed"]
-    assert len(rows) == 3 and rows[1][0].value == next_day.id  # newest first
-    row = rows[2]
+    rows = _xlsx_rows(client, "?from=2026-10-30&to=2026-10-30")
+    assert [c.value for c in rows[0]] == ["No.", "Tag", "Alarm message", "Active time", "Normalized time", "Acknowledged time"]
+    assert len(rows) == 5
+    row = rows[1]  # newest first, like the page
     assert row[2].value == "=HYPERLINK(1)" and row[2].data_type == "s"  # text from the log never runs as a formula
-    assert row[3].value == 28.0 and row[4].value == datetime(2026, 10, 30, 23, 30) and row[5].value == datetime(2026, 10, 30, 23, 40)
-    assert (row[6].value, row[7].value, row[8].value) == ("Normal", 1, 1)
-    assert len(_xlsx_rows(client, "?state=closed")) == 2
-    assert len(_xlsx_rows(client, "?from=2026-10-31&to=2026-10-31")) == 2
+    assert [c.value for c in row[3:]] == [datetime(2026, 10, 30, 23, 30), datetime(2026, 10, 30, 23, 40), datetime(2026, 10, 31, 7, 0)]
+    assert row[3].number_format == "dd/mm/yyyy hh:mm:ss"
+    assert [c.value for c in rows[3][3:]] == [datetime(2026, 10, 30, 9, 0), None, None]  # blank until it happens
+    assert [r[1].value for r in _xlsx_rows(client, "?from=2026-10-30&to=2026-10-31&sort=tag&dir=asc")[1:]] == [
+        "aEvil", "bDoor", "rH2", "rT2", "rT2"]  # follows the page's sort
 
 
-def test_excel_is_not_limited_to_the_page(client, s):
-    t0 = datetime(2026, 10, 1, tzinfo=timezone.utc)
-    s.add_all([Incident(tag="t", message="m", raised_at=t0 + timedelta(seconds=i), state="closed") for i in range(305)])
-    s.commit()
+def _wait_for_export(client, job_id):
+    import time
+    for _ in range(200):
+        s = client.get(f"/incidents/export/{job_id}/status").json()
+        if s["state"] != "running":
+            return s
+        time.sleep(0.05)
+    raise AssertionError("export never finished")
+
+
+def test_background_export_with_progress(client, alarm_files):
     login(client)
-    assert "1–25 of 305" in client.get("/incidents").text
-    assert len(_xlsx_rows(client)) == 306
+    r = client.post("/incidents/export/start", data={"from": "2026-10-30", "to": "2026-10-31", "sort": "tag", "dir": "asc"})
+    assert r.status_code == 200 and r.json()["state"] == "running"
+    job = r.json()["id"]
+    s = _wait_for_export(client, job)
+    assert (s["state"], s["percent"], s["step"]) == ("done", 100, "Done")
+    r = client.get(f"/incidents/export/{job}/download")
+    assert r.headers["content-type"].startswith("application/vnd.openxmlformats") and "incidents-" in r.headers["content-disposition"]
+    rows = list(load_workbook(BytesIO(r.content)).active.iter_rows(values_only=True))
+    assert [x[1] for x in rows[1:]] == ["aEvil", "bDoor", "rH2", "rT2", "rT2"]
+    assert [x[3] for x in rows[-2:]] == [datetime(2026, 10, 30, 12), datetime(2026, 10, 30, 8)]  # newest first inside a tag
+    again = client.get(f"/incidents/export/{job}/download", follow_redirects=False)  # fetched once, then freed
+    assert again.status_code == 303 and "no+longer" in again.headers["location"].replace("%20", "+")
+    assert client.get("/incidents/export/nope/status").status_code == 404
+
+
+def test_export_jobs_belong_to_their_user_and_can_be_cancelled():
+    from app import export_jobs
+    import threading
+    gate = threading.Event()
+    def work(job):
+        gate.wait(5)
+        job.report(50, "half")  # raises once Cancel was pressed
+        return b"x"
+    job = export_jobs.start("ana", "f.xlsx", work)
+    assert export_jobs.get(job.id, "budi") is None and export_jobs.get(job.id, "ana") is job
+    job.cancel = True
+    gate.set()
+    for _ in range(100):
+        if job.state != "running":
+            break
+        threading.Event().wait(0.02)
+    assert job.state == "cancelled" and export_jobs.take(job.id, "ana") is None
+
+
+def test_export_covers_a_year_while_the_page_shows_a_month(client, tmp_path, monkeypatch):
+    from app.settings import settings
+    for day, tag in (("251201", "first"), ("260115", "january"), ("261130", "last")):
+        d = f"{day[4:]}/{day[2:4]}/20{day[:2]}"
+        (tmp_path / f"al{day}.alh").write_text(f"Alarm Summary\n{_alh(tag, d + ' 08:00:00.000', 1, 1)}\n", encoding="utf-8-sig")
+    monkeypatch.setattr(settings, "alarm_dir", str(tmp_path))
+    login(client)
+    page = client.get("/incidents?from=2025-12-01&to=2026-11-30").text
+    assert ">first<" in page and ">january<" not in page and ">last<" not in page  # the table: first 31 days
+    assert "covers all 365 days" in page
+    rows = _xlsx_rows(client, "?from=2025-12-01&to=2026-11-30")
+    assert sorted(r[1].value for r in rows[1:]) == ["first", "january", "last"]
+    assert "covers the first 366 days" in client.get("/incidents?from=2025-01-01&to=2026-11-30").text
+
+
+def test_excel_is_not_limited_to_the_page(client, tmp_path, monkeypatch):
+    from app.settings import settings
+    lines = [_alh(f"t{i:03}", f"30/10/2026 08:{i // 60:02}:{i % 60:02}.000", 1, 1) for i in range(305)]
+    (tmp_path / "al261030.alh").write_text("Alarm Summary\n" + "\n".join(lines) + "\n", encoding="utf-8-sig")
+    monkeypatch.setattr(settings, "alarm_dir", str(tmp_path))
+    login(client)
+    page = client.get("/incidents?from=2026-10-30").text
+    assert "1–200 of 305 alarms" in page and 'class="tabs"' not in page  # 200 a page, no lone "All" tab
+    assert "1–200 of 305 tags" in client.get("/incidents?from=2026-10-30&sort=tag&dir=asc").text
+    assert len(_xlsx_rows(client, "?from=2026-10-30&to=2026-10-30")) == 306
 
 
 def test_incident_pdf(client, s):
@@ -892,27 +1028,44 @@ def test_alarm_summary_export(client, s):
 
 
 def test_notified_counts_real_messages(client, s):
-    late, next_day = _report_data(s)  # late: 1 sent + 1 failed; next_day: none
-    s.add(Message(incident_id=late.id, phone="+6283333333333", body="x", status="queued"))
+    """Overview's active alarms show how many SMS each one got."""
+    late, next_day = _report_data(s)  # next_day is open
+    quiet = Incident(tag="rQ", message="Q Hi", state="open", raised_at=next_day.raised_at)
+    s.add(quiet)
+    s.add_all([Message(incident_id=next_day.id, phone="+6283333333333", body="x", status=st) for st in ("sent", "queued", "failed")])
     s.commit()
     login(client)
-    page = client.get("/incidents").text
-    row = page[page.index(f"/incidents/{late.id}\""):]
+    page = client.get("/").text
+    row = page[page.index(f"/incidents/{next_day.id}\""):]
     row = row[:row.index("</tr>")]
     assert "1 sent" in row and "1 queued" in row and "1 failed" in row and "× sent" not in row
-    row = page[page.index(f"/incidents/{next_day.id}\""):]
+    row = page[page.index(f"/incidents/{quiet.id}\""):]
     assert "no SMS" in row[:row.index("</tr>")]
 
 
 def test_states_show_as_active_and_normal(client, s):
     late, next_day = _report_data(s)  # closed, and open without a rule
-    s.add(Incident(tag="rX", message="X Hi", state="unrouted", raised_at=next_day.raised_at))
+    unrouted = Incident(tag="rX", message="X Hi", state="unrouted", raised_at=next_day.raised_at)
+    s.add(unrouted)
     s.commit()
     login(client)
-    page = client.get("/incidents").text
-    assert ">Normal</span>" in page and ">Active</span>" in page and ">Active (no SMS)</span>" in page
-    assert page.count('>Details</a>') == 3  # unrouted rows keep a way into the detail page
     assert ">Normal</span>" in client.get(f"/incidents/{late.id}").text
+    assert ">Active</span>" in client.get(f"/incidents/{next_day.id}").text
+    assert ">Active (no SMS)</span>" in client.get(f"/incidents/{unrouted.id}").text
+
+
+def test_overview_active_alarms_are_all_not_normalized(client, s):
+    """Texted or not, every alarm still waiting for normal is listed and counted; the separate no-SMS box is gone."""
+    late, next_day = _report_data(s)  # closed, and open
+    unrouted = Incident(tag="rX", message="X Hi", state="unrouted", raised_at=next_day.raised_at)
+    s.add(unrouted)
+    s.commit()
+    login(client)
+    page = client.get("/").text
+    assert f"/incidents/{next_day.id}\"" in page and f"/incidents/{unrouted.id}\"" in page and f"/incidents/{late.id}\"" not in page
+    stat = page[page.index("Active alarms</span>"):]
+    assert re.search(r'class="value[^"]*">2</span>', stat[:stat.index("</a>")]) and "not normalized yet" in stat
+    assert "Active (no SMS)</span><span" not in page and "no group, nobody texted" not in page
 
 
 def test_rename_contact_and_group(client, s):
@@ -927,3 +1080,46 @@ def test_rename_contact_and_group(client, s):
     assert "already+exists" in r.headers["location"] or "already%20exists" in r.headers["location"]
     s.expire_all()
     assert s.get(Contact, c.id).name == "Ana B" and s.get(Group, g.id).name == "Ops night"
+
+
+def test_reorder_groups_sets_alarm_group_columns(client, s):
+    """Groups keep the order set on Contacts; Alarm groups shows them left to right in that order."""
+    from app.models import Contact, Group, Rule
+    login(client)
+    for name in ("Zulu", "Alpha", "Mike"):  # new groups go to the bottom, not alphabetical
+        client.post("/groups", data={"name": name})
+    order = lambda: [g.name for g in s.scalars(select(Group).order_by(Group.position, Group.name))]
+    assert order() == ["Zulu", "Alpha", "Mike"]
+    zulu, alpha, mike = (s.scalar(select(Group).where(Group.name == n)) for n in ("Zulu", "Alpha", "Mike"))
+    client.post(f"/groups/{mike.id}/move", data={"direction": "up"})
+    client.post(f"/groups/{zulu.id}/move", data={"direction": "up"})  # already first: nothing happens
+    client.post(f"/groups/{zulu.id}/move", data={"direction": "down"})
+    s.expire_all()
+    assert order() == ["Mike", "Zulu", "Alpha"]
+
+    c, r = Contact(name="Ana", phone="+6281111111111"), Rule(tag="T1", message="Hi")
+    c.groups, r.groups = [s.get(Group, alpha.id), s.get(Group, mike.id)], [s.get(Group, alpha.id), s.get(Group, mike.id)]
+    s.add_all([c, r])
+    s.commit()
+    s.expire_all()
+    assert [g.name for g in s.get(Contact, c.id).groups] == ["Mike", "Alpha"]
+    assert [g.name for g in s.get(Rule, r.id).groups] == ["Mike", "Alpha"]
+    page = client.get("/alarm-groups").text
+    head = page[page.find("Alarm message"):page.find("</thead>")]
+    assert head.find("Mike") < head.find("Zulu") < head.find("Alpha")
+    people = client.get("/people").text
+    assert people.find("<h2>Mike") < people.find("<h2>Zulu") < people.find("<h2>Alpha")
+
+
+def test_groups_without_order_stay_alphabetical(client, s):
+    """Databases from before ordering existed have every group at position 0: keep showing them by name."""
+    from app.models import Group
+    s.add_all([Group(name="B"), Group(name="A")])
+    s.commit()
+    login(client)
+    b = s.scalar(select(Group).where(Group.name == "B"))
+    page = client.get("/people").text
+    assert page.find("<h2>A") < page.find("<h2>B")
+    client.post(f"/groups/{b.id}/move", data={"direction": "up"})
+    page = client.get("/people").text
+    assert page.find("<h2>B") < page.find("<h2>A")

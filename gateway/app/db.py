@@ -38,7 +38,7 @@ def init_db() -> None:
     # columns added after go-live: create_all won't add them to an existing table
     with engine.begin() as c:
         for table, column, ddl in (("rules", "alarm_type", "INTEGER"), ("users", "role", "VARCHAR(20) NOT NULL DEFAULT 'admin'"),
-                                   ("messages", "legacy_id", "INTEGER")):
+                                   ("messages", "legacy_id", "INTEGER"), ("groups", "position", "INTEGER NOT NULL DEFAULT 0")):
             if column not in {row[1] for row in c.exec_driver_sql(f"PRAGMA table_info({table})")}:
                 c.exec_driver_sql(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}")
         c.exec_driver_sql("CREATE UNIQUE INDEX IF NOT EXISTS ix_messages_legacy_id ON messages (legacy_id)")  # same name create_all uses
