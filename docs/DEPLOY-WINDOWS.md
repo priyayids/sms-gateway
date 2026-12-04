@@ -17,7 +17,7 @@ The install steps are in [gateway/README.md](../gateway/README.md#install-on-win
 
 ## 1. Prepare
 
-1. Get `sms-gateway.exe` version 2026-11-29: [deploy/2026-11-29](../deploy/2026-11-29). Other ways: [README Step 1](../gateway/README.md#step-1-get-the-exe). Also bring the previous exe from [deploy/2026-11-26](../deploy/2026-11-26), in case you need to roll back.
+1. Get `sms-gateway.exe` version 2026-12-04: [deploy/2026-12-04](../deploy/2026-12-04). Other ways: [README Step 1](../gateway/README.md#step-1-get-the-exe). Also bring the previous exe from [deploy/2026-11-29](../deploy/2026-11-29), in case you need to roll back.
 2. Get the list of people, phone numbers and which alarms each one should receive.
 
 ## 2. Check on the server
@@ -62,7 +62,7 @@ Only after Step 4 passes:
 
 ## Rollback
 
-**To the previous version (2026-11-09, DJP design):** double-click the old `sms-gateway.exe` and answer **Yes**. It installs over the new one; data and settings stay: 2026-11-26 only added database columns that 2026-11-09 ignores. 2026-11-09 defaults to port 8000, so set `web_port` in `config.json` first if XAMPP holds 8000. Press Ctrl+F5 in the browser. Steps: `INSTALL.txt` → *ROLL BACK TO THE PREVIOUS VERSION*.
+**To the previous version (2026-11-29, QA fixes):** double-click the old `sms-gateway.exe` and answer **Yes**. It installs over the new one; data and settings stay: 2026-12-04 only added a group order column that older versions ignore. Going back as far as 2026-11-09: it defaults to port 8000, so set `web_port` in `config.json` first if XAMPP holds 8000. Press Ctrl+F5 in the browser. Steps: `INSTALL.txt` → *ROLL BACK TO THE PREVIOUS VERSION*.
 
 **To the old 2012 gateway:** Start Menu → **SMS Gateway → Uninstall SMS Gateway**. This stops it and removes the startup task, firewall rule and shortcuts. Move the old startup shortcuts back from `legacy-startup-backup\` and reboot. The old gateway is back as it was.
 
